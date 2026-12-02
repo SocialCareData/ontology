@@ -644,7 +644,7 @@ ref:PersonRelationshipShape a sh:NodeShape ;
 ref:PersonShape a sh:NodeShape ;
     rdfs:comment "The top-level record describing an individual. Consolidates the core identity attributes required to distinguish one person from another and to record relationships between individuals. This is the canonical base Person; the two conformance profiles tighten the cardinalities below." ;
     sh:closed false ;
-    sh:ignoredProperties ( ref:isAwareOfReferral rdf:type ref:intakeNotes ) ;
+    sh:ignoredProperties ( rdf:type ref:isAwareOfReferral ref:intakeNotes ) ;
     sh:property [ sh:datatype xsd:boolean ;
             sh:description "Whether the person is deceased." ;
             sh:maxCount 1 ;

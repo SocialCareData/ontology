@@ -1,0 +1,2560 @@
+{
+    "$defs": {
+        "Address": {
+            "additionalProperties": false,
+            "description": "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation.",
+            "properties": {
+                "UPRN": {
+                    "description": "Unique Property Reference Number of the address.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "USRN": {
+                    "description": "Unique Street Reference Number of the address.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "addressUse": {
+                    "$ref": "#/$defs/AddressUseCode",
+                    "description": "How this address is used - home, work, temp, etc."
+                },
+                "city": {
+                    "description": "City, town, or village.",
+                    "type": "string"
+                },
+                "line1": {
+                    "description": "Street address (e.g. \"1 High Street\") or care-of line.",
+                    "type": "string"
+                },
+                "line2": {
+                    "description": "Apartment, suite, unit, building, floor, etc.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "postcode": {
+                    "description": "UK postcode in standard format (e.g. AB1 2CD).",
+                    "pattern": "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "line1",
+                "city",
+                "postcode"
+            ],
+            "title": "Address",
+            "type": "object"
+        },
+        "AddressUseCode": {
+            "description": "How an address is used. Aligned with the FHIR address-use value set.",
+            "enum": [
+                "home",
+                "work",
+                "temp",
+                "old",
+                "billing"
+            ],
+            "title": "AddressUseCode",
+            "type": "string"
+        },
+        "AnswerType": {
+            "description": "Indicates how the answer to a question should be parsed and represented.",
+            "enum": [
+                "String",
+                "Boolean",
+                "Date",
+                "Number",
+                "Enum"
+            ],
+            "title": "AnswerType",
+            "type": "string"
+        },
+        "Any": {
+            "additionalProperties": true,
+            "description": "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object.",
+            "title": "Any",
+            "type": [
+                "null",
+                "boolean",
+                "object",
+                "number",
+                "string"
+            ]
+        },
+        "AssessmentQuestion": {
+            "additionalProperties": false,
+            "description": "A generic Question-and-Answer model used to represent both statutory and local, personalised questions.",
+            "properties": {
+                "answer": {
+                    "description": "The answer to the question.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "answerType": {
+                    "$ref": "#/$defs/AnswerType",
+                    "description": "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text."
+                },
+                "category": {
+                    "description": "The domain/category of the question.",
+                    "type": "string"
+                },
+                "questionId": {
+                    "description": "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "questionText": {
+                    "description": "The exact wording of the question as it appears on the form.",
+                    "type": "string"
+                },
+                "required": {
+                    "description": "Whether this question was mandatory on the form.",
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "category",
+                "questionText",
+                "answer",
+                "answerType",
+                "required"
+            ],
+            "title": "AssessmentQuestion",
+            "type": "object"
+        },
+        "Communication": {
+            "additionalProperties": false,
+            "description": "Professional recording of a person's communication requirements and language proficiencies.",
+            "properties": {
+                "language": {
+                    "description": "Specific language(s) spoken or understood by the person, optionally annotated with proficiency.",
+                    "items": {
+                        "$ref": "#/$defs/Language"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "specialCommunicationNeeds": {
+                    "description": "Free-text describing professionally recorded communication needs or reasonable adjustments (e.g. BSL interpreter needed, uses communication board).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Communication",
+            "type": "object"
+        },
+        "ConcernCode": {
+            "description": "The nature of the concern raised in a referral. The child codes are the four categories of abuse and neglect that Working Together to Safeguard Children 2023 uses for the significant harm threshold in the Children Act 1989, plus extra-familial harm. The adult codes are the types of abuse and neglect in the Care and Support Statutory Guidance under the Care Act 2014, plus care and support needs, for referrals where no abuse or neglect is suspected. Each group has an Other code for concerns outside these categories. UNASSIGNED marks a concern that was not classified when the referral was made, either by the referrer's choice or because the form did not ask, to be assigned at triage.",
+            "enum": [
+                "UNASSIGNED",
+                "child.physicalAbuse",
+                "child.sexualAbuse",
+                "child.emotionalAbuse",
+                "child.neglect",
+                "child.extrafamilialHarm",
+                "child.other",
+                "adult.physicalAbuse",
+                "adult.domesticAbuse",
+                "adult.sexualAbuse",
+                "adult.emotionalAbuse",
+                "adult.financialAbuse",
+                "adult.modernSlavery",
+                "adult.discriminatoryAbuse",
+                "adult.organisationalAbuse",
+                "adult.neglect",
+                "adult.selfNeglect",
+                "adult.careAndSupportNeeds",
+                "adult.other"
+            ],
+            "title": "ConcernCode",
+            "type": "string"
+        },
+        "ConcernDetail": {
+            "additionalProperties": false,
+            "description": "A concern raised in a referral: a keyword type and the referrer's description of it. The type may be left UNASSIGNED in the initial referral (by referrer's choice, or by not presenting them an option in the user-facing form) and assigned at triage.",
+            "properties": {
+                "concernDescription": {
+                    "description": "Free-text description of the concern, in the referrer's own words. When the type is UNASSIGNED, triage by professionals relies on this description.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "concernType": {
+                    "$ref": "#/$defs/ConcernCode",
+                    "description": "The type of concern, or UNASSIGNED if no type was given when the referral was made. An UNASSIGNED concern is assigned a type at triage."
+                }
+            },
+            "required": [
+                "concernType"
+            ],
+            "title": "ConcernDetail",
+            "type": "object"
+        },
+        "Contact": {
+            "additionalProperties": false,
+            "description": "Contact details, such as a home, work, or other contact channel grouping.",
+            "properties": {
+                "contactName": {
+                    "description": "Name of the contact type (for example, \"Home\", \"Work\", \"Other\").",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "email": {
+                    "description": "One or more email addresses.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "telephone": {
+                    "description": "One or more telephone numbers.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Contact",
+            "type": "object"
+        },
+        "DocumentReference": {
+            "additionalProperties": false,
+            "description": "Reference to an attached document or evidence supporting the referral or request.",
+            "properties": {
+                "documentDescription": {
+                    "description": "Text description of the document.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "documentId": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Unique identifier for the document."
+                },
+                "documentMimeType": {
+                    "description": "Media type / MIME type of the document.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "documentTitle": {
+                    "description": "Title or display name of the document.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "documentUrl": {
+                    "description": "Web address or storage URI where the document can be retrieved.",
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "DocumentReference",
+            "type": "object"
+        },
+        "EpisodeCode": {
+            "description": "Codes to indicate the type of service episode.",
+            "enum": [
+                "assessment",
+                "assessment.early-help",
+                "assessment.section-47",
+                "assessment.adult-safeguarding",
+                "assessment.care-act-assessment",
+                "assessment.other-assessment",
+                "assessment.MASH-review",
+                "assessment.referral-review",
+                "plan",
+                "plan.ehcp",
+                "plan.family-court-order",
+                "plan.cin-plan",
+                "plan.cp-plan",
+                "plan.CAMHS-plan",
+                "plan.child-looked-after",
+                "plan.care-plan",
+                "plan.other-plan",
+                "provision",
+                "provision.face-to-face-contact",
+                "provision.remote-contact",
+                "provision.direct-provision",
+                "provision.indirect-provision",
+                "provision.admin",
+                "provision.miscellaneous",
+                "request",
+                "request.notification",
+                "request.service",
+                "request.child-early-help",
+                "request.child-cin",
+                "request.child-s47",
+                "request.child-emergency"
+            ],
+            "title": "EpisodeCode",
+            "type": "string"
+        },
+        "EpisodeOutcome": {
+            "description": "Codes to indicate the outcome of the episode for the subject. From the Adult Social Care Client Level Data specification.",
+            "enum": [
+                "reablement",
+                "assessment",
+                "hospital",
+                "continuation",
+                "planning",
+                "NFA-planned",
+                "NFA-moved",
+                "NFA-NHS-referral",
+                "NFA-disregard",
+                "NFA-local-referral",
+                "NFA-declined",
+                "NFA-info",
+                "NFA-deceased",
+                "NFA-no-offer-other",
+                "NFA-ended-other",
+                "NFA-other",
+                "referral",
+                "request",
+                "quality-of-care-concern"
+            ],
+            "title": "EpisodeOutcome",
+            "type": "string"
+        },
+        "EthnicityCode": {
+            "description": "The person's stated ethnicity. Uses ONS Census 2021 Ethnic group classification 20b codes.",
+            "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "-8"
+            ],
+            "title": "EthnicityCode",
+            "type": "string"
+        },
+        "EventCode": {
+            "description": "Codes to indicate the type of life event.",
+            "enum": [
+                "birth",
+                "death",
+                "ae-attendance",
+                "school-exclusion",
+                "school-suspension",
+                "missing-person",
+                "safeguarding-concern",
+                "referral",
+                "referral.child-safeguarding",
+                "referral.child-info-request",
+                "referral.child-cross-service",
+                "referral.adult-general",
+                "referral.adult-safeguarding",
+                "referral.adult-independent-living",
+                "referral.adult-care-act-assessment",
+                "referral.adult-info-request",
+                "referral.adult-cross-service",
+                "quality-of-care-concern",
+                "homeless"
+            ],
+            "title": "EventCode",
+            "type": "string"
+        },
+        "Finding": {
+            "additionalProperties": false,
+            "description": "An observation or measurement made during the course of a service episode about the subject and their circumstances. May be recorded as a structured Observation, a quantitative Measurement, and/or free text.",
+            "properties": {
+                "measurement": {
+                    "description": "Quantitative measurement(s) about the subject or their circumstances.",
+                    "items": {
+                        "$ref": "#/$defs/Measurement"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "observation": {
+                    "description": "Qualitative observation(s) about the subject or their circumstances.",
+                    "items": {
+                        "$ref": "#/$defs/Observation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "text": {
+                    "description": "A finding that cannot be represented as an Observation or Measurement.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Finding",
+            "type": "object"
+        },
+        "GenderCode": {
+            "description": "A person's stated gender identity, as distinct from biological sex. Aligned with NHS PERSON_STATED_GENDER_CODE.",
+            "enum": [
+                "1",
+                "2",
+                "9",
+                "X"
+            ],
+            "title": "GenderCode",
+            "type": "string"
+        },
+        "Identifier": {
+            "additionalProperties": false,
+            "description": "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition.",
+            "properties": {
+                "system": {
+                    "description": "The URI of the system or namespace within which the identifier is unique (e.g. https://fhir.nhs.uk/Id/nhs-number).",
+                    "format": "uri",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "The identifier value, unique within the issuing system.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "value",
+                "system"
+            ],
+            "title": "Identifier",
+            "type": "object"
+        },
+        "IntakePerson": {
+            "additionalProperties": false,
+            "description": "A person as first recorded when their details enter social care, for example as the subject of a referral. Every Person field is optional, because the referrer may know only some details (only an address, or only a name), and a free-text note can capture an overall account where very little else is known.\nGuidance for implementers: * A record should carry at least one detail, but this is not enforced by the model. * Record how the person can be contacted with the Person contact and address fields. Anything else about contacting them (when or how it is safe to, or what to avoid) belongs in notes. * Where the person is not aware of the referral, record why in notes. * Once the person has been matched to an existing record, such as their record in the case management system, add a reference to it in matchedPersonRef. This is usually done at triage. * Referrals submitted by professionals (like social workers, teachers, and doctors) should generally be held to a higher standard, requiring more data than a referral from, say, a member of the public.",
+            "properties": {
+                "aboutMe": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "A reference pointing to the person's self-reported \"About Me\" profile (an in-use standard across health and care allowing individuals to record their wants and needs). Uses the Identifier structure."
+                },
+                "address": {
+                    "description": "Physical addresses where the person can be contacted.",
+                    "items": {
+                        "$ref": "#/$defs/Address"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "communication": {
+                    "description": "Professional recording of a person's communication requirements and language proficiencies.",
+                    "items": {
+                        "$ref": "#/$defs/Communication"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contact": {
+                    "description": "The person's contact information.",
+                    "items": {
+                        "$ref": "#/$defs/Contact"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "dateOfBirth": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PartialDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The person's date of birth, with an optional accuracy indicator."
+                },
+                "deceasedDate": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PartialDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
+                },
+                "ethnicityCode": {
+                    "$ref": "#/$defs/EthnicityCode",
+                    "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
+                },
+                "genderCode": {
+                    "$ref": "#/$defs/GenderCode",
+                    "description": "The person's stated gender."
+                },
+                "identifier": {
+                    "description": "Unique identifiers associated with the person (e.g. NHS number, internal case-management system ID).",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "intakeNotes": {
+                    "description": "Free-text notes about the person to convey identifying information where little else is known (eg. where they have been seen in the local area). Also the location to record anything about how to contact the person safely, and why they are not aware of the referral, if they are not.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "isAwareOfReferral": {
+                    "description": "Does this person know that the referral or concern is being made? This is about awareness of the referral itself, not of the problem it describes, and is not the same as consent. If not, say why in notes.",
+                    "type": "boolean"
+                },
+                "isDeceased": {
+                    "description": "Whether the person is deceased.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "matchedPersonRef": {
+                    "description": "References to existing records for this person, such as their record in the local authority's case management system, once they have been matched. This is how a person named in a referral is connected to any prior involvement with care. Most likely to be added at triage, not by the referrer. Unlike identifier, which holds identifiers the referrer gave (eg. an NHS number), it records the outcome of matching.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "One or more names for the person, each with a usage indicating its purpose (usual, maiden, nickname, etc.).",
+                    "items": {
+                        "$ref": "#/$defs/Name"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "primaryContactProfessional": {
+                    "description": "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value).",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedPerson": {
+                    "description": "References to other people related to this person, with the kind of relationship.",
+                    "items": {
+                        "$ref": "#/$defs/PersonRelationship"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "sexCode": {
+                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "description": "Observed phenotypic sex, where recorded."
+                }
+            },
+            "required": [
+                "isAwareOfReferral"
+            ],
+            "title": "IntakePerson",
+            "type": "object"
+        },
+        "Language": {
+            "additionalProperties": false,
+            "description": "A specific language the person is proficient in, including proficiency level.",
+            "properties": {
+                "languageCode": {
+                    "description": "A code or name representing the language (e.g., 'en', 'eng', 'bsl', 'British Sign Language').",
+                    "type": "string"
+                },
+                "proficiencyLevel": {
+                    "description": "The level of proficiency or fluency in the language (e.g., 'fluent', 'native', 'basic').",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "languageCode"
+            ],
+            "title": "Language",
+            "type": "object"
+        },
+        "LifeEvent": {
+            "additionalProperties": false,
+            "description": "A significant, time-bound occurrence in an individual's life that may have implications for their safety, wellbeing or development - for example attendance at A&E, a child being reported as missing, or an exclusion from school. Life events are not inherently positive or negative but can signal levels of risk, vulnerability or changing need.",
+            "properties": {
+                "eventType": {
+                    "description": "Code(s) for the type of life event.",
+                    "items": {
+                        "$ref": "#/$defs/EventCode"
+                    },
+                    "type": "array"
+                },
+                "linkedRecord": {
+                    "description": "Other records linked to this one, such as related referrals, requests, quality-of-care concerns, responses, assessments or plans.",
+                    "items": {
+                        "$ref": "#/$defs/LinkedRecord"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "location": {
+                    "description": "Details about the location of the episode or life event.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedProfessionalObj": {
+                    "description": "References to the Professional(s) involved, qualified by involvement.",
+                    "items": {
+                        "$ref": "#/$defs/RelatedProfessional"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedServiceRef": {
+                    "description": "References (by Identifier) to Services associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "sgIdentifier": {
+                    "description": "Unique identifiers associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "subjectPerson": {
+                    "description": "References to the Person(s) the episode or life event concerns.",
+                    "items": {
+                        "$ref": "#/$defs/SubjectPerson"
+                    },
+                    "type": "array"
+                },
+                "timeInformation": {
+                    "description": "Details about the timing of the episode or life event.",
+                    "items": {
+                        "$ref": "#/$defs/Timing"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "sgIdentifier",
+                "eventType",
+                "subjectPerson"
+            ],
+            "title": "LifeEvent",
+            "type": "object"
+        },
+        "LinkedRecord": {
+            "additionalProperties": false,
+            "description": "A reference to an associated external or cross-standard record (such as a referral, service request, quality-of-care concern, response, care needs assessment, or care plan).",
+            "properties": {
+                "recordId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "The unique identifier of the linked record."
+                },
+                "recordRelationship": {
+                    "$ref": "#/$defs/RecordRelationshipCode",
+                    "description": "How this record relates to the linked record, for example as an escalation of it or a follow-up to it."
+                },
+                "recordType": {
+                    "$ref": "#/$defs/RecordTypeCode",
+                    "description": "The type of the linked record."
+                }
+            },
+            "required": [
+                "recordId",
+                "recordType"
+            ],
+            "title": "LinkedRecord",
+            "type": "object"
+        },
+        "Measurement": {
+            "additionalProperties": false,
+            "description": "A quantitative measurement of something related to the subject or their circumstances (for example \"Authorised Absences\" or \"Referrals\").",
+            "properties": {
+                "measurementType": {
+                    "$ref": "#/$defs/MeasurementType",
+                    "description": "The type of measurement."
+                },
+                "measurementUnit": {
+                    "$ref": "#/$defs/MeasurementUnit",
+                    "description": "The unit of measurement."
+                },
+                "measurementValue": {
+                    "description": "A decimal number representing the value of the measurement.",
+                    "type": "number"
+                }
+            },
+            "required": [
+                "measurementValue",
+                "measurementUnit",
+                "measurementType"
+            ],
+            "title": "Measurement",
+            "type": "object"
+        },
+        "MeasurementType": {
+            "description": "Codes to indicate the type of measurement.",
+            "enum": [
+                "Attendance",
+                "Authorised Absences",
+                "Unauthorised Absences",
+                "caring-hours-per-week"
+            ],
+            "title": "MeasurementType",
+            "type": "string"
+        },
+        "MeasurementUnit": {
+            "description": "Codes to indicate the unit of measurement.",
+            "enum": [
+                "count",
+                "pct"
+            ],
+            "title": "MeasurementUnit",
+            "type": "string"
+        },
+        "Name": {
+            "additionalProperties": false,
+            "description": "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses.",
+            "properties": {
+                "familyName": {
+                    "description": "The surname or family name. Multi-valued to support compound or hyphenated family names recorded as separate parts.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "givenName": {
+                    "description": "The first name and any middle names.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "nameUse": {
+                    "$ref": "#/$defs/NameUseCode",
+                    "description": "The purpose of this name instance - usual, official, former, etc."
+                },
+                "preferredName": {
+                    "description": "Any preferred given or middle name used by the person - for example, \"Joe\" where their legal first name is \"Joseph\".",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "familyName",
+                "givenName"
+            ],
+            "title": "Name",
+            "type": "object"
+        },
+        "NameUseCode": {
+            "description": "The intended purpose of a person's name. Aligned with the FHIR name-use value set.",
+            "enum": [
+                "usual",
+                "official",
+                "temp",
+                "nickname",
+                "anonymous",
+                "old",
+                "maiden"
+            ],
+            "title": "NameUseCode",
+            "type": "string"
+        },
+        "Observation": {
+            "additionalProperties": false,
+            "description": "A qualitative observation that represents an attribute of the subject or their circumstances (for example \"NEET\" or \"free-school-meals\").",
+            "properties": {
+                "observationEndDate": {
+                    "description": "The date at which this observation was made false (if now outdated).",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "observationStartDate": {
+                    "description": "The date at which this observation was first true, as an ISO 8601 date-time.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "observationType": {
+                    "description": "The type of observation, drawn from the Observation Type Vocabulary (e.g. NEET, free-school-meals, SEND.SpLD). The vocabulary is extensible (some codes carry dynamic sub-parts such as EAL.<ISO 639-1 code>), so it is modelled as an open string rather than a closed enumeration. See the ObservationType enum for the reference list of codes.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "observationType",
+                "observationStartDate"
+            ],
+            "title": "Observation",
+            "type": "object"
+        },
+        "ObservationType": {
+            "description": "Codes to indicate the type of qualitative observation.",
+            "enum": [
+                "SEND",
+                "SEND.SpLD",
+                "SEND.MLD",
+                "SEND.SLD",
+                "SEND.PMLD",
+                "SEND.SLCN",
+                "SEND.ASC",
+                "SEND.SEMH",
+                "SEND.VI",
+                "SEND.HI",
+                "SEND.MSI",
+                "SEND.PD",
+                "SEND.DS",
+                "SEND.OTH",
+                "SEND.NSA",
+                "EAL",
+                "EAL.<ISO 639-1 code>",
+                "free-school-meals",
+                "NEET",
+                "non-accidental-injury",
+                "persistent-school-absences",
+                "pupil-premium",
+                "religion",
+                "religion.<HL7 code>",
+                "access-or-safety-issues",
+                "temp-accomodation",
+                "accommodation-status",
+                "accommodation-status.owner-occupier",
+                "accommodation-status.tenant-social",
+                "accommodation-status.tenant-private",
+                "accommodation-status.settled-mainstream-family",
+                "accommodation-status.supported-accommodation",
+                "accommodation-status.shared-lives",
+                "accommodation-status.approved-premises",
+                "accommodation-status.sheltered-housing",
+                "accommodation-status.mobile-accommodation",
+                "accommodation-status.rough-sleeping",
+                "accommodation-status.night-shelter",
+                "accommodation-status.refuge",
+                "accommodation-status.temp-accommodation-council",
+                "accommodation-status.staying-family-friends-short",
+                "accommodation-status.healthcare-facility",
+                "accommodation-status.registered-care-home",
+                "accommodation-status.registered-nursing-home",
+                "accommodation-status.prison-detention",
+                "accommodation-status.other-temporary",
+                "accommodation-status.unknown",
+                "asd-diagnosis",
+                "client-funding-status",
+                "client-funding-status.fully-client-funded",
+                "client-funding-status.joint-funded",
+                "client-funding-status.fully-social-care-funded",
+                "client-funding-status.unknown",
+                "dbs-check",
+                "digital-keysafe",
+                "dementia-diagnosis",
+                "employment-status",
+                "employment-status.paid-under-16h",
+                "employment-status.paid-16h-plus",
+                "employment-status.paid-hours-unknown",
+                "employment-status.seeking-work",
+                "employment-status.not-seeking-or-retired",
+                "employment-status.voluntary-only",
+                "employment-status.unknown",
+                "has-unpaid-carer",
+                "hearing-impairment",
+                "hearing-impairment.deaf-with-speech",
+                "hearing-impairment.deaf-without-speech",
+                "hearing-impairment.hard-of-hearing",
+                "hearing-impairment.no-impairment",
+                "hearing-impairment.severity-unknown",
+                "hearing-impairment.unknown",
+                "known-to-be-abusive",
+                "known-to-MARAC",
+                "known-to-MAPPA",
+                "legal-status",
+                "legal-status.lasting-power-of-attorney",
+                "legal-status.court-appointed-health-welfare",
+                "legal-status.court-appointed-property-finances",
+                "legal-status.deprivation-of-liberty-safeguards",
+                "legal-status.section-117",
+                "no-recourse-to-public-funds",
+                "pets",
+                "risk",
+                "risk.modern-day-slavery",
+                "risk.exploitation",
+                "risk.falling",
+                "slow-to-react",
+                "support-reason",
+                "support-reason.physical-access-mobility",
+                "support-reason.physical-personal-care",
+                "support-reason.sensory-visual",
+                "support-reason.sensory-hearing",
+                "support-reason.sensory-dual",
+                "support-reason.memory-cognition",
+                "support-reason.learning-disability",
+                "support-reason.mental-health",
+                "support-reason.substance-misuse",
+                "support-reason.asylum-seeker",
+                "support-reason.social-isolation-other",
+                "support-reason.unpaid-carer",
+                "support-reason.unknown",
+                "visual-impairment",
+                "visual-impairment.blind",
+                "visual-impairment.partially-sighted",
+                "visual-impairment.no-impairment",
+                "visual-impairment.severity-unknown",
+                "visual-impairment.unknown"
+            ],
+            "title": "ObservationType",
+            "type": "string"
+        },
+        "Organisation": {
+            "additionalProperties": false,
+            "description": "An organisation involved in the safeguarding or wellbeing of a person - for example a local authority, an NHS trust, a school, or an education authority. Aligns with the FHIR Organization resource.",
+            "properties": {
+                "active": {
+                    "description": "Code for the entity's status - whether it is currently active.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "alias": {
+                    "description": "Other names the entity is known by.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contactMulti": {
+                    "description": "Contact information for the organisation.",
+                    "items": {
+                        "$ref": "#/$defs/Contact"
+                    },
+                    "type": "array"
+                },
+                "entityName": {
+                    "description": "The official name of the organisation or service.",
+                    "type": "string"
+                },
+                "organisationType": {
+                    "description": "Code(s) for the kind of organisation.",
+                    "items": {
+                        "$ref": "#/$defs/OrganisationCode"
+                    },
+                    "type": "array"
+                },
+                "relatedProfessionalRef": {
+                    "description": "References (by Identifier) to Professionals associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedServiceRef": {
+                    "description": "References to Services the organisation provides or contributes to.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "sgAddress": {
+                    "description": "Physical location(s) of the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Address"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "sgIdentifier": {
+                    "description": "Unique identifiers associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "sgIdentifier",
+                "entityName",
+                "organisationType",
+                "contactMulti",
+                "relatedServiceRef"
+            ],
+            "title": "Organisation",
+            "type": "object"
+        },
+        "OrganisationCode": {
+            "description": "Codes to indicate the type of organisation.",
+            "enum": [
+                "local-authority",
+                "nhs-trust",
+                "police-force"
+            ],
+            "title": "OrganisationCode",
+            "type": "string"
+        },
+        "PartialDate": {
+            "additionalProperties": false,
+            "description": "Container for a date that may not be fully known or precise, extended with an accuracy indicator. Used for dates of birth and dates of death.",
+            "properties": {
+                "accuracyIndicator": {
+                    "description": "A three-character code in day-month-year order indicating which parts of the date are accurate (A), estimated (E), or unknown (U).",
+                    "pattern": "^[AEU]{3}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "date": {
+                    "description": "ISO 8601-formatted date (YYYY-MM-DD).",
+                    "format": "date",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "date"
+            ],
+            "title": "PartialDate",
+            "type": "object"
+        },
+        "Person": {
+            "additionalProperties": false,
+            "description": "The top-level record describing an individual. Consolidates the core identity attributes required to distinguish one person from another and to record relationships between individuals. This is the canonical base Person; the two conformance profiles tighten the cardinalities below.",
+            "properties": {
+                "aboutMe": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "A reference pointing to the person's self-reported \"About Me\" profile (an in-use standard across health and care allowing individuals to record their wants and needs). Uses the Identifier structure."
+                },
+                "address": {
+                    "description": "Physical addresses where the person can be contacted.",
+                    "items": {
+                        "$ref": "#/$defs/Address"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "communication": {
+                    "description": "Professional recording of a person's communication requirements and language proficiencies.",
+                    "items": {
+                        "$ref": "#/$defs/Communication"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contact": {
+                    "description": "The person's contact information.",
+                    "items": {
+                        "$ref": "#/$defs/Contact"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "dateOfBirth": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PartialDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The person's date of birth, with an optional accuracy indicator."
+                },
+                "deceasedDate": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PartialDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
+                },
+                "ethnicityCode": {
+                    "$ref": "#/$defs/EthnicityCode",
+                    "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
+                },
+                "genderCode": {
+                    "$ref": "#/$defs/GenderCode",
+                    "description": "The person's stated gender."
+                },
+                "identifier": {
+                    "description": "Unique identifiers associated with the person (e.g. NHS number, internal case-management system ID).",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "isDeceased": {
+                    "description": "Whether the person is deceased.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "matchedPersonRef": {
+                    "description": "References to other Person records where a cross-system match has been identified. Uses the Identifier structure.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "One or more names for the person, each with a usage indicating its purpose (usual, maiden, nickname, etc.).",
+                    "items": {
+                        "$ref": "#/$defs/Name"
+                    },
+                    "type": "array"
+                },
+                "primaryContactProfessional": {
+                    "description": "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value).",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedPerson": {
+                    "description": "References to other people related to this person, with the kind of relationship.",
+                    "items": {
+                        "$ref": "#/$defs/PersonRelationship"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "sexCode": {
+                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "description": "Observed phenotypic sex, where recorded."
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "Person",
+            "type": "object"
+        },
+        "PersonRelationship": {
+            "additionalProperties": false,
+            "description": "A typed reference from one person to another. The reference is by Identifier (so the related person may live in a different system) and is qualified by one or more relationship codes.",
+            "properties": {
+                "identifier": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Reference to the related person's Identifier (system + value)."
+                },
+                "relationship": {
+                    "description": "One or more codes describing the kind of relationship.",
+                    "items": {
+                        "$ref": "#/$defs/PersonRelationshipCode"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "identifier",
+                "relationship"
+            ],
+            "title": "PersonRelationship",
+            "type": "object"
+        },
+        "PersonRelationshipCode": {
+            "description": "HL7 v3 PersonalRelationshipRoleType concepts describing personal relationships between individuals (family, spousal, foster, adoptive, other).",
+            "enum": [
+                "FAMMEMB",
+                "CHILD",
+                "NCHILD",
+                "CHLDADOPT",
+                "DAUADOPT",
+                "SONADOPT",
+                "CHLDFOST",
+                "DAUFOST",
+                "SONFOST",
+                "DAUC",
+                "DAU",
+                "STPDAU",
+                "SON",
+                "SONC",
+                "STPSON",
+                "STPCHLD",
+                "EXT",
+                "AUNT",
+                "MAUNT",
+                "PAUNT",
+                "UNCLE",
+                "MUNCLE",
+                "PUNCLE",
+                "COUSN",
+                "MCOUSN",
+                "PCOUSN",
+                "NIENEPH",
+                "NEPHEW",
+                "NIECE",
+                "GGRPRN",
+                "GGRFTH",
+                "MGGRFTH",
+                "PGGRFTH",
+                "GGRMTH",
+                "MGGRMTH",
+                "PGGRMTH",
+                "MGGRPRN",
+                "PGGRPRN",
+                "GRPRN",
+                "GRFTH",
+                "MGRFTH",
+                "PGRFTH",
+                "GRMTH",
+                "MGRMTH",
+                "PGRMTH",
+                "MGRPRN",
+                "PGRPRN",
+                "GRNDCHILD",
+                "GRNDDAU",
+                "GRNDSON",
+                "INLAW",
+                "CHLDINLAW",
+                "DAUINLAW",
+                "SONINLAW",
+                "PRNINLAW",
+                "FTHINLAW",
+                "MTHINLAW",
+                "SIBINLAW",
+                "BROINLAW",
+                "SISINLAW",
+                "PRN",
+                "NPRN",
+                "ADOPTP",
+                "ADOPTF",
+                "ADOPTM",
+                "PRNFOST",
+                "STPPRN",
+                "FTH",
+                "NFTH",
+                "FTHFOST",
+                "STPFTH",
+                "MTH",
+                "NMTH",
+                "GESTM",
+                "MTHFOST",
+                "STPMTH",
+                "SIB",
+                "NSIB",
+                "HSIB",
+                "STPSIB",
+                "BRO",
+                "NBRO",
+                "HBRO",
+                "STPBRO",
+                "SIS",
+                "NSIS",
+                "HSIS",
+                "STPSIS",
+                "TWIN",
+                "TWINBRO",
+                "TWINSIS",
+                "ITWIN",
+                "ITWINBRO",
+                "ITWINSIS",
+                "FTWIN",
+                "FTWINBRO",
+                "FTWINSIS",
+                "SPS",
+                "HUSB",
+                "WIFE",
+                "FMRSPS",
+                "DOMPART",
+                "SIGOTHR",
+                "FRND",
+                "NBOR",
+                "ROOM",
+                "ONESELF"
+            ],
+            "title": "PersonRelationshipCode",
+            "type": "string"
+        },
+        "PersonalNetworkMember": {
+            "additionalProperties": false,
+            "description": "Person in the subject's family, household, or broader personal support network (non-professionals only).",
+            "properties": {
+                "networkDescription": {
+                    "description": "Text description of the personal network relationship.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "networkPerson": {
+                    "$ref": "#/$defs/IntakePerson",
+                    "description": "Person in the personal network."
+                },
+                "networkRelationship": {
+                    "$ref": "#/$defs/PersonRelationshipCode",
+                    "description": "Relationship to the subject."
+                }
+            },
+            "required": [
+                "networkPerson",
+                "networkRelationship"
+            ],
+            "title": "PersonalNetworkMember",
+            "type": "object"
+        },
+        "PhenotypicSexCode": {
+            "description": "Observed phenotypic sex where recorded, representing biological characteristics rather than gender identity. Aligned with NHS PDS PERSON_PHENOTYPIC_SEX.",
+            "enum": [
+                "1",
+                "2",
+                "9",
+                "X"
+            ],
+            "title": "PhenotypicSexCode",
+            "type": "string"
+        },
+        "Professional": {
+            "additionalProperties": false,
+            "description": "An individual acting in a formal role within an organisation who has responsibilities relating to a person's safety, wellbeing, care or support - for example undertaking assessments, creating and monitoring plans, or sharing information in a multi-agency context.",
+            "properties": {
+                "contactSingle": {
+                    "$ref": "#/$defs/Contact",
+                    "description": "The professional's contact information (exactly one)."
+                },
+                "professionalName": {
+                    "$ref": "#/$defs/Name",
+                    "description": "The professional's name."
+                },
+                "relatedOrganisationRef": {
+                    "description": "References (by Identifier) to Organisations associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedServiceRef": {
+                    "description": "References (by Identifier) to Services associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "role": {
+                    "description": "Text describing the professional's occupational role.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "sgIdentifier": {
+                    "description": "Unique identifiers associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "workingStatus": {
+                    "description": "The professional's current working status.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "sgIdentifier",
+                "professionalName",
+                "role",
+                "contactSingle"
+            ],
+            "title": "Professional",
+            "type": "object"
+        },
+        "QocConcernCode": {
+            "description": "The nature of a quality-of-care concern about a care provider or service. Each type is one of the fundamental standards in Regulations 9 to 20 of the Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, which every CQC-registered provider must meet: a concern of that type is a concern that the provider is not meeting that regulation. One incident may relate to several regulations (a missed home-care visit, for example, may concern Regulations 9, 12 and 18), in which case record a concern for each. UNASSIGNED marks a concern that was not classified when it was raised, to be assigned at triage.",
+            "enum": [
+                "UNASSIGNED",
+                "personCentredCare",
+                "dignityAndRespect",
+                "needForConsent",
+                "safeCareAndTreatment",
+                "safeguarding",
+                "nutritionAndHydration",
+                "premisesAndEquipment",
+                "complaints",
+                "goodGovernance",
+                "staffing",
+                "fitAndProperPersons",
+                "dutyOfCandour",
+                "other"
+            ],
+            "title": "QocConcernCode",
+            "type": "string"
+        },
+        "QocConcernDetail": {
+            "additionalProperties": false,
+            "description": "A concern raised about a care provider or service: a keyword type and a description of it. The type may be left UNASSIGNED when the concern is raised (by the choice of the person raising it, or by not presenting them an option in the user-facing form) and assigned at triage.",
+            "properties": {
+                "qocConcernDescription": {
+                    "description": "Free-text description of the concern, in the words of the person raising it. This is what triage relies on when the type is UNASSIGNED.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "qocConcernType": {
+                    "$ref": "#/$defs/QocConcernCode",
+                    "description": "The type of concern, or UNASSIGNED if no type was given when the concern was raised. An UNASSIGNED concern is assigned a type at triage."
+                }
+            },
+            "required": [
+                "qocConcernType"
+            ],
+            "title": "QocConcernDetail",
+            "type": "object"
+        },
+        "QocService": {
+            "additionalProperties": false,
+            "description": "The care provider or service a quality-of-care concern is about, as far as the person raising the concern can describe it. Every property is optional, because they may not know the service's name or identifier, and the service may not be recorded in the local authority's system. Triage can complete the details and update the record later.\nGuidance for implementers: * A record should carry at least one detail (most likely, the description), but this is not enforced by the model.",
+            "properties": {
+                "qocServiceDescription": {
+                    "description": "Free-text description of the service (not the concern), in the words of the person raising the concern. For example, \"the carers that visit my dad in the mornings\".",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "qocServiceIdentifier": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Identifier for the service, if known, such as its Care Quality Commission location ID or its identifier in the local authority's system."
+                },
+                "qocServiceName": {
+                    "description": "The name of the service, if known.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "QocService",
+            "type": "object"
+        },
+        "QualityOfCareConcern": {
+            "additionalProperties": false,
+            "description": "Quality-of-care concern raised about a care provider or service.",
+            "properties": {
+                "attachment": {
+                    "description": "Attachments and reference to documents.",
+                    "items": {
+                        "$ref": "#/$defs/DocumentReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "linkedRecord": {
+                    "description": "Other records linked to this one, such as related referrals, requests, quality-of-care concerns, responses, assessments or plans.",
+                    "items": {
+                        "$ref": "#/$defs/LinkedRecord"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qocConcern": {
+                    "description": "What is the concern? Initially, this may be left UNASSIGNED, to be assigned at triage by professionals.",
+                    "items": {
+                        "$ref": "#/$defs/QocConcernDetail"
+                    },
+                    "type": "array"
+                },
+                "qocRecipient": {
+                    "description": "Who was this concern sent to? Generally the local authority and the Care Quality Commission.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "qocReferrer": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ReferrerDetails"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Who is the referrer? (Optional for anonymisation)."
+                },
+                "qocService": {
+                    "$ref": "#/$defs/QocService",
+                    "description": "Which care provider or service is the concern about?"
+                },
+                "qocSubject": {
+                    "description": "Who is the person? (Optional for anonymisation).",
+                    "items": {
+                        "$ref": "#/$defs/IntakePerson"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "refAssessmentQuestion": {
+                    "description": "Atypical, locally configured questions.",
+                    "items": {
+                        "$ref": "#/$defs/ReferralAssessmentQuestion"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "refDateCompleted": {
+                    "description": "Date completed.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "refIdentifier": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Identifier for this referral, request, concern, or response."
+                }
+            },
+            "required": [
+                "qocRecipient",
+                "qocService",
+                "qocConcern"
+            ],
+            "title": "QualityOfCareConcern",
+            "type": "object"
+        },
+        "RecordRelationshipCode": {
+            "description": "Relationship types between linked referrals, requests, or concerns.",
+            "enum": [
+                "escalationOf",
+                "deescalationOf",
+                "followupTo",
+                "reactivationOf",
+                "concurrentWith"
+            ],
+            "title": "RecordRelationshipCode",
+            "type": "string"
+        },
+        "RecordTypeCode": {
+            "description": "Codes to indicate the type of linked record.",
+            "enum": [
+                "referral",
+                "request",
+                "quality-of-care-concern",
+                "response",
+                "assessment",
+                "plan"
+            ],
+            "title": "RecordTypeCode",
+            "type": "string"
+        },
+        "Referral": {
+            "additionalProperties": false,
+            "description": "Inward, person-centric, point-of-entry referral into social services. A referral is not the way to report an emergency: where someone is in immediate danger, the emergency services should be called on 999 first.",
+            "properties": {
+                "attachment": {
+                    "description": "Attachments and reference to documents.",
+                    "items": {
+                        "$ref": "#/$defs/DocumentReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "concern": {
+                    "description": "What is the concern? Initially, this may be left UNASSIGNED, to be assigned at triage by professionals.",
+                    "items": {
+                        "$ref": "#/$defs/ConcernDetail"
+                    },
+                    "type": "array"
+                },
+                "linkedRecord": {
+                    "description": "Other records linked to this one, such as related referrals, requests, quality-of-care concerns, responses, assessments or plans.",
+                    "items": {
+                        "$ref": "#/$defs/LinkedRecord"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "personalNetwork": {
+                    "description": "Who is in the person's family, household, or personal network?",
+                    "items": {
+                        "$ref": "#/$defs/PersonalNetworkMember"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "refAssessmentQuestion": {
+                    "description": "Atypical, locally configured questions.",
+                    "items": {
+                        "$ref": "#/$defs/ReferralAssessmentQuestion"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "refDateCompleted": {
+                    "description": "Date completed.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "refIdentifier": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Identifier for this referral, request, concern, or response."
+                },
+                "refInvolvement": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ReferralInvolvement"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "What have you or others done so far?"
+                },
+                "refRecipient": {
+                    "description": "Who was this referral sent to?",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "refReferrer": {
+                    "$ref": "#/$defs/ReferrerDetails",
+                    "description": "Who is the referrer?"
+                },
+                "refSubject": {
+                    "description": "Who is the person?",
+                    "items": {
+                        "$ref": "#/$defs/IntakePerson"
+                    },
+                    "type": "array"
+                },
+                "referralType": {
+                    "$ref": "#/$defs/ReferralTypeCode",
+                    "description": "Type of referral."
+                }
+            },
+            "required": [
+                "referralType",
+                "refSubject",
+                "refReferrer",
+                "concern",
+                "refRecipient"
+            ],
+            "title": "Referral",
+            "type": "object"
+        },
+        "ReferralAssessmentQuestion": {
+            "additionalProperties": false,
+            "description": "A generic Question-and-Answer model used to represent atypical, locally configured questions.",
+            "properties": {
+                "answer": {
+                    "description": "The answer to the question.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "answerType": {
+                    "$ref": "#/$defs/AnswerType",
+                    "description": "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text."
+                },
+                "category": {
+                    "$ref": "#/$defs/ReferralQuestionCategory",
+                    "description": "The domain of the question."
+                },
+                "questionId": {
+                    "description": "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "questionText": {
+                    "description": "The exact wording of the question as it appears on the form.",
+                    "type": "string"
+                },
+                "required": {
+                    "description": "Whether this question was mandatory on the form.",
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "category",
+                "questionText",
+                "answer",
+                "answerType",
+                "required"
+            ],
+            "title": "ReferralAssessmentQuestion",
+            "type": "object"
+        },
+        "ReferralInvolvement": {
+            "additionalProperties": false,
+            "description": "Actions taken so far and parties involved.",
+            "properties": {
+                "involvementActorId": {
+                    "description": "Identifier(s) of the professional or actor involved.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "involvementActorType": {
+                    "$ref": "#/$defs/ReferrerTypeCode",
+                    "description": "Category of the actor involved (e.g. Self, Professional)."
+                },
+                "involvementDescription": {
+                    "description": "Free text description of involvement.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "ReferralInvolvement",
+            "type": "object"
+        },
+        "ReferralQuestionCategory": {
+            "description": "Categories for atypical, locally-configured questions.",
+            "enum": [
+                "REFERRAL_TYPE_ROUTING",
+                "REFERRER_DETAILS",
+                "SUBJECT.CONSENT_CAPACITY",
+                "SUBJECT.DEMOGRAPHICS",
+                "SUBJECT.ASSESSED_STATUS",
+                "CONCERN",
+                "RISK_HARM_SAFETY",
+                "FAMILY_NETWORK",
+                "IMPACT_DAILY_LIFE",
+                "SUBJECT.VOICE_WISHES",
+                "SUBJECT.SERVICES_NETWORK",
+                "STRENGTHS_POSITIVES",
+                "ACTIONS_TAKEN",
+                "REQUESTED_SERVICE",
+                "COMMUNICATION_ACCESSIBILITY",
+                "ATTACHMENTS",
+                "SUBMISSION_WORKFLOW"
+            ],
+            "title": "ReferralQuestionCategory",
+            "type": "string"
+        },
+        "ReferralTypeCode": {
+            "description": "Codes representing the type of inward referral.",
+            "enum": [
+                "child.safeguarding",
+                "child.infoRequest",
+                "child.crossService",
+                "child.returningCareLeaver",
+                "adult.general",
+                "adult.safeguarding",
+                "adult.independentLiving",
+                "adult.careActAssessment",
+                "adult.infoRequest",
+                "adult.crossService"
+            ],
+            "title": "ReferralTypeCode",
+            "type": "string"
+        },
+        "ReferrerDetails": {
+            "additionalProperties": false,
+            "description": "Details of the referrer initiating the referral or concern.",
+            "properties": {
+                "referrerPerson": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Person"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The person referring, when a non-professional."
+                },
+                "referrerProfessional": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Professional"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Professional object for the referrer."
+                },
+                "referrerProfessionalId": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Lightweight identifier reference for a professional referrer."
+                },
+                "referrerRelationshipCode": {
+                    "$ref": "#/$defs/PersonRelationshipCode",
+                    "description": "Relationship code of the referrer to the subject."
+                },
+                "referrerType": {
+                    "$ref": "#/$defs/ReferrerTypeCode",
+                    "description": "The type of referrer."
+                },
+                "relationshipDescription": {
+                    "description": "Relationship description of referrer.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "referrerType"
+            ],
+            "title": "ReferrerDetails",
+            "type": "object"
+        },
+        "ReferrerTypeCode": {
+            "description": "Nature of the referrer's relationship to the subject or process.",
+            "enum": [
+                "Self",
+                "FamilyMember",
+                "Professional",
+                "MemberOfThePublic"
+            ],
+            "title": "ReferrerTypeCode",
+            "type": "string"
+        },
+        "RelatedProfessional": {
+            "additionalProperties": false,
+            "description": "A typed reference to a Professional involved in a service episode or life event.",
+            "properties": {
+                "involvement": {
+                    "description": "Code for the nature of the involvement. Uses an [HL7 v3 ParticipationType code](https://terminology.hl7.org/5.2.0/CodeSystem-v3-ParticipationType.html) directly (e.g. SBJ, PPRF); not defined by this standard, so modelled as an open string.",
+                    "type": "string"
+                },
+                "professional": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "A reference (by Identifier) to a Professional record involved in the episode or life event."
+                }
+            },
+            "required": [
+                "professional",
+                "involvement"
+            ],
+            "title": "RelatedProfessional",
+            "type": "object"
+        },
+        "Request": {
+            "additionalProperties": false,
+            "description": "Outward request for services for a person already known to social care. A request can be the outcome of a Multi-Agency Safeguarding Hub (MASH) decision in children's services or a front-door decision in adult social care. However, it is most commonly any request made from social services to another service (like CAMHS or an advocacy provider), for both children and adults.",
+            "properties": {
+                "attachment": {
+                    "description": "Attachments and reference to documents.",
+                    "items": {
+                        "$ref": "#/$defs/DocumentReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "linkedRecord": {
+                    "description": "Other records linked to this one, such as related referrals, requests, quality-of-care concerns, responses, assessments or plans.",
+                    "items": {
+                        "$ref": "#/$defs/LinkedRecord"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "purpose": {
+                    "$ref": "#/$defs/RequestPurposeCode",
+                    "description": "What kind of request is this? The function this request serves."
+                },
+                "refAssessmentQuestion": {
+                    "description": "Atypical, locally configured questions.",
+                    "items": {
+                        "$ref": "#/$defs/ReferralAssessmentQuestion"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "refDateCompleted": {
+                    "description": "Date completed.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "refIdentifier": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Identifier for this referral, request, concern, or response."
+                },
+                "requestRecipient": {
+                    "description": "What service is requested? (Organisation / Service identifier).",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "requestReferrer": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Who is the referrer? (Identifier object)."
+                },
+                "requestSubject": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Who is the person? (Person identifier)."
+                }
+            },
+            "required": [
+                "requestSubject",
+                "requestReferrer",
+                "requestRecipient",
+                "purpose"
+            ],
+            "title": "Request",
+            "type": "object"
+        },
+        "RequestPurposeCode": {
+            "description": "The purpose of an outward request for services. Requests are made at any stage of a person's involvement with social care: some carry out a front-door decision (such as a MASH decision in children's services), others come from ongoing work, such as asking for specialist support alongside a plan. Where a purpose has a statutory basis or implies urgency (such as escalation to a section 47 or section 42 enquiry), the code carries it. A request may go to a team within the same local authority (for example, the team that carries out child in need assessments) as well as to an outside service, such as CAMHS, an advocacy provider or a community organisation. notification and service are general purposes, used for any kind of service which is identified by the request's recipient. The other purposes are specific front-door or statutory decisions. This list is likely to change as safeguarding practice and workflows change, and will be updated accordingly, most likely by adding new purposes.",
+            "enum": [
+                "notification",
+                "service",
+                "child.earlyHelp",
+                "child.CIN",
+                "child.s47",
+                "child.emergency",
+                "adult.prevention",
+                "adult.needsAssessment",
+                "adult.s42Enquiry"
+            ],
+            "title": "RequestPurposeCode",
+            "type": "string"
+        },
+        "Response": {
+            "additionalProperties": false,
+            "description": "A record, held in a case management system, that describes a response to a referral, request or quality-of-care concern that has been sent or received. It confirms receipt and gives basic information about its contents. It is not necessarily a message between the parties, it does not capture the full response, and counterparty services that receive referrals, requests and concerns are not obliged to send one. Each response is a separate record of what happened at a point in time, so a referral that is acknowledged and later accepted has two responses.",
+            "properties": {
+                "attachment": {
+                    "description": "Attachments and reference to documents.",
+                    "items": {
+                        "$ref": "#/$defs/DocumentReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "linkedRecord": {
+                    "description": "Other records linked to this one, such as related referrals, requests, quality-of-care concerns, responses, assessments or plans.",
+                    "items": {
+                        "$ref": "#/$defs/LinkedRecord"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "refIdentifier": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Identifier for this referral, request, concern, or response."
+                },
+                "responder": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "The organisation, service or professional that responded. Shows the direction of the response, for example whether a local authority sent it or received it."
+                },
+                "respondsTo": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "The referral, request or quality-of-care concern being responded to."
+                },
+                "respondsToType": {
+                    "$ref": "#/$defs/RecordTypeCode",
+                    "description": "The type of record being responded to (referral, request or quality-of-care concern). Helps where the identifier alone is ambiguous."
+                },
+                "responseDateTimeReceived": {
+                    "description": "When the response was received by the party it was sent to. For a response the record holder sent, where the time it was received is not known, use the time it was sent.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "responseDescription": {
+                    "description": "Free-text summary of what the responder said.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "responseStatus": {
+                    "$ref": "#/$defs/ResponseStatusCode",
+                    "description": "What was the response?"
+                }
+            },
+            "required": [
+                "respondsTo",
+                "responder",
+                "responseDateTimeReceived",
+                "responseStatus"
+            ],
+            "title": "Response",
+            "type": "object"
+        },
+        "ResponseStatusCode": {
+            "description": "What a response to a referral, request or quality-of-care concern says. Each status is what the responder said at one point in time; a later response may give a different status.",
+            "enum": [
+                "acknowledged",
+                "information-requested",
+                "accepted",
+                "accepted.waitlisted",
+                "delayed",
+                "redirected",
+                "declined",
+                "declined.ineligible",
+                "closed"
+            ],
+            "title": "ResponseStatusCode",
+            "type": "string"
+        },
+        "Service": {
+            "additionalProperties": false,
+            "description": "A service involved in the safeguarding or wellbeing of a person - the specific intervention or package of support delivered by one or more organisations (e.g. local authority social care, an emergency department, a general practice, or a school).",
+            "properties": {
+                "active": {
+                    "description": "Code for the entity's status - whether it is currently active.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "alias": {
+                    "description": "Other names the entity is known by.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contactMulti": {
+                    "description": "Contact information for the service.",
+                    "items": {
+                        "$ref": "#/$defs/Contact"
+                    },
+                    "type": "array"
+                },
+                "costFrequency": {
+                    "$ref": "#/$defs/ServiceCostFrequency",
+                    "description": "The frequency at which the unit cost occurs."
+                },
+                "delivery": {
+                    "description": "The way the service is delivered.",
+                    "items": {
+                        "$ref": "#/$defs/ServiceDelivery"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "entityName": {
+                    "description": "The official name of the organisation or service.",
+                    "type": "string"
+                },
+                "relatedOrganisationRef": {
+                    "description": "References (by Identifier) to Organisations associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedProfessionalRef": {
+                    "description": "References (by Identifier) to Professionals associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "serviceType": {
+                    "description": "Code(s) for the kind of service.",
+                    "items": {
+                        "$ref": "#/$defs/ServiceCode"
+                    },
+                    "type": "array"
+                },
+                "sgAddress": {
+                    "description": "Physical location(s) of the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Address"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "sgIdentifier": {
+                    "description": "Unique identifiers associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "sgIdentifier",
+                "entityName",
+                "serviceType",
+                "contactMulti",
+                "costFrequency"
+            ],
+            "title": "Service",
+            "type": "object"
+        },
+        "ServiceCode": {
+            "description": "Codes to indicate the type of service.",
+            "enum": [
+                "youth-offending",
+                "primary-school",
+                "high-school",
+                "SEN-primary-school",
+                "SEN-high-school",
+                "alternative-provision-school",
+                "social-care",
+                "social-care.children",
+                "social-care.adults",
+                "family-court",
+                "CAMHS",
+                "reablement",
+                "short-term-nursing-care",
+                "short-term-residential-care",
+                "long-term-nursing-care",
+                "long-term-residential-care",
+                "home-support-domiciliary",
+                "day-support",
+                "meals",
+                "transport",
+                "equipment",
+                "direct-payment",
+                "shared-lives",
+                "community-supported-living",
+                "extra-care-housing",
+                "social-worker-support",
+                "other-professional-support",
+                "learning-education-employment",
+                "end-of-life-care",
+                "emergency-support",
+                "other-short-term-support",
+                "other-long-term-support",
+                "carer-respite",
+                "carer-sitting-service",
+                "carer-universal-services",
+                "other-carer-support",
+                "leaving-care",
+                "MASH",
+                "early-help",
+                "education-welfare",
+                "home-adaptations",
+                "occupational-therapy",
+                "CHC",
+                "CMHT",
+                "s117-aftercare",
+                "DoLS",
+                "D2A",
+                "sensory-team",
+                "advocacy",
+                "adult-front-door",
+                "adult-safeguarding",
+                "information-and-advice",
+                "hospital-social-work",
+                "telecare",
+                "AMHP",
+                "emergency-duty-team",
+                "LGA.<LGA Taxonomy Code>"
+            ],
+            "title": "ServiceCode",
+            "type": "string"
+        },
+        "ServiceCostFrequency": {
+            "description": "Codes to indicate the payment schedule a service adheres to. From the Adult Social Care Client Level Data specification.",
+            "enum": [
+                "none",
+                "per-session",
+                "hourly",
+                "daily",
+                "weekly",
+                "fortnightly",
+                "four-weekly",
+                "monthly",
+                "quarterly",
+                "annually",
+                "one-off"
+            ],
+            "title": "ServiceCostFrequency",
+            "type": "string"
+        },
+        "ServiceDelivery": {
+            "description": "Codes to indicate the way a service is delivered. From the Adult Social Care Client Level Data specification.",
+            "enum": [
+                "st-max",
+                "ongoing-low",
+                "other-short-term",
+                "nursing",
+                "residential",
+                "community",
+                "prison",
+                "unpaid-carer-direct",
+                "unpaid-carer-support"
+            ],
+            "title": "ServiceDelivery",
+            "type": "string"
+        },
+        "ServiceEpisode": {
+            "additionalProperties": false,
+            "description": "A bounded period during which an individual receives a defined service, intervention, or package of support from a service or professional. It has a recognisable start and end point, though duration may vary from a single contact to sustained involvement over time.",
+            "properties": {
+                "episodeOutcome": {
+                    "$ref": "#/$defs/EpisodeOutcome",
+                    "description": "Outcome of the episode for the subject."
+                },
+                "episodeType": {
+                    "description": "Code(s) for the type of service episode.",
+                    "items": {
+                        "$ref": "#/$defs/EpisodeCode"
+                    },
+                    "type": "array"
+                },
+                "finding": {
+                    "description": "Observations or measurements made during the course of the episode.",
+                    "items": {
+                        "$ref": "#/$defs/Finding"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "linkedRecord": {
+                    "description": "Other records linked to this one, such as related referrals, requests, quality-of-care concerns, responses, assessments or plans.",
+                    "items": {
+                        "$ref": "#/$defs/LinkedRecord"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "location": {
+                    "description": "Details about the location of the episode.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "relatedProfessionalObj": {
+                    "description": "References to the Professional(s) involved, qualified by involvement.",
+                    "items": {
+                        "$ref": "#/$defs/RelatedProfessional"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedServiceRef": {
+                    "description": "References to the Services involved in the episode.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "sgIdentifier": {
+                    "description": "Unique identifiers associated with the entity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": "array"
+                },
+                "subjectPerson": {
+                    "description": "References to the Person(s) the episode or life event concerns.",
+                    "items": {
+                        "$ref": "#/$defs/SubjectPerson"
+                    },
+                    "type": "array"
+                },
+                "timeInformation": {
+                    "description": "Details about the timing of the episode.",
+                    "items": {
+                        "$ref": "#/$defs/Timing"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "sgIdentifier",
+                "episodeType",
+                "subjectPerson",
+                "relatedServiceRef",
+                "timeInformation",
+                "location"
+            ],
+            "title": "ServiceEpisode",
+            "type": "object"
+        },
+        "SubjectPerson": {
+            "additionalProperties": false,
+            "description": "A typed reference to a Person involved in a service episode or life event.",
+            "properties": {
+                "involvement": {
+                    "description": "Code for the nature of the involvement. Uses an [HL7 v3 ParticipationType code](https://terminology.hl7.org/5.2.0/CodeSystem-v3-ParticipationType.html) directly (e.g. SBJ, PPRF); not defined by this standard, so modelled as an open string.",
+                    "type": "string"
+                },
+                "person": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "A reference (by Identifier) to a Person record involved in the episode or life event."
+                }
+            },
+            "required": [
+                "person",
+                "involvement"
+            ],
+            "title": "SubjectPerson",
+            "type": "object"
+        },
+        "Timing": {
+            "additionalProperties": false,
+            "description": "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs.",
+            "properties": {
+                "endDateTime": {
+                    "description": "The end of the activity, episode or event (or the last date it was performed), as an ISO 8601 date-time.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "frequency": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Any"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How frequently the activity, episode or event recurs, expressed as a [FHIR Timing](https://build.fhir.org/datatypes.html#Timing) datatype. This model does not define or validate its structure; the value is an arbitrary JSON object conforming to FHIR Timing."
+                },
+                "startDateTime": {
+                    "description": "The start of the activity, episode or event (or the first date it was scheduled to be performed), as an ISO 8601 date-time.",
+                    "format": "date-time",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "startDateTime"
+            ],
+            "title": "Timing",
+            "type": "object"
+        }
+    },
+    "$id": "https://ns.socialcaredata.io/referrals",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": true,
+    "metamodel_version": "1.11.0",
+    "title": "referrals",
+    "type": "object",
+    "version": "1.0.0"
+}
