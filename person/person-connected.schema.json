@@ -19,7 +19,14 @@
                     ]
                 },
                 "addressUse": {
-                    "$ref": "#/$defs/AddressUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AddressUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "How this address is used - home, work, temp, etc."
                 },
                 "city": {
@@ -292,7 +299,14 @@
                     "type": "array"
                 },
                 "nameUse": {
-                    "$ref": "#/$defs/NameUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/NameUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The purpose of this name instance - usual, official, former, etc."
                 },
                 "preferredName": {
@@ -417,11 +431,25 @@
                     "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
                 },
                 "ethnicityCode": {
-                    "$ref": "#/$defs/EthnicityCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EthnicityCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
                 },
                 "genderCode": {
-                    "$ref": "#/$defs/GenderCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/GenderCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The person's stated gender."
                 },
                 "identifier": {
@@ -480,7 +508,14 @@
                     "description": "Connected Person may have at most one relatedPerson reference."
                 },
                 "sexCode": {
-                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhenotypicSexCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Observed phenotypic sex, where recorded."
                 }
             },
@@ -676,9 +711,9 @@
     },
     "$id": "https://ns.socialcaredata.io/person-connected",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
-    "additionalProperties": true,
+    "additionalProperties": false,
     "description": "A person recorded as connected to a subject of care. All demographic data is optional; only a Name is mandatory.",
-    "metamodel_version": "1.11.0",
+    "metamodel_version": "1.12.0",
     "properties": {
         "aboutMe": {
             "anyOf": [
@@ -745,11 +780,25 @@
             "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
         },
         "ethnicityCode": {
-            "$ref": "#/$defs/EthnicityCode",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/EthnicityCode"
+                },
+                {
+                    "type": "null"
+                }
+            ],
             "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
         },
         "genderCode": {
-            "$ref": "#/$defs/GenderCode",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/GenderCode"
+                },
+                {
+                    "type": "null"
+                }
+            ],
             "description": "The person's stated gender."
         },
         "identifier": {
@@ -808,7 +857,14 @@
             "description": "Connected Person may have at most one relatedPerson reference."
         },
         "sexCode": {
-            "$ref": "#/$defs/PhenotypicSexCode",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/PhenotypicSexCode"
+                },
+                {
+                    "type": "null"
+                }
+            ],
             "description": "Observed phenotypic sex, where recorded."
         }
     },

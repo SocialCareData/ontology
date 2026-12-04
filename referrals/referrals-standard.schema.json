@@ -19,7 +19,14 @@
                     ]
                 },
                 "addressUse": {
-                    "$ref": "#/$defs/AddressUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AddressUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "How this address is used - home, work, temp, etc."
                 },
                 "city": {
@@ -543,11 +550,25 @@
                     "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
                 },
                 "ethnicityCode": {
-                    "$ref": "#/$defs/EthnicityCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EthnicityCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
                 },
                 "genderCode": {
-                    "$ref": "#/$defs/GenderCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/GenderCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The person's stated gender."
                 },
                 "identifier": {
@@ -619,7 +640,14 @@
                     ]
                 },
                 "sexCode": {
-                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhenotypicSexCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Observed phenotypic sex, where recorded."
                 }
             },
@@ -744,7 +772,14 @@
                     "description": "The unique identifier of the linked record."
                 },
                 "recordRelationship": {
-                    "$ref": "#/$defs/RecordRelationshipCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RecordRelationshipCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "How this record relates to the linked record, for example as an escalation of it or a follow-up to it."
                 },
                 "recordType": {
@@ -823,7 +858,14 @@
                     "type": "array"
                 },
                 "nameUse": {
-                    "$ref": "#/$defs/NameUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/NameUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The purpose of this name instance - usual, official, former, etc."
                 },
                 "preferredName": {
@@ -1185,11 +1227,25 @@
                     "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
                 },
                 "ethnicityCode": {
-                    "$ref": "#/$defs/EthnicityCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EthnicityCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
                 },
                 "genderCode": {
-                    "$ref": "#/$defs/GenderCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/GenderCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The person's stated gender."
                 },
                 "identifier": {
@@ -1247,7 +1303,14 @@
                     ]
                 },
                 "sexCode": {
-                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhenotypicSexCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Observed phenotypic sex, where recorded."
                 }
             },
@@ -1871,7 +1934,14 @@
                     ]
                 },
                 "involvementActorType": {
-                    "$ref": "#/$defs/ReferrerTypeCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ReferrerTypeCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Category of the actor involved (e.g. Self, Professional)."
                 },
                 "involvementDescription": {
@@ -1964,7 +2034,14 @@
                     "description": "Lightweight identifier reference for a professional referrer."
                 },
                 "referrerRelationshipCode": {
-                    "$ref": "#/$defs/PersonRelationshipCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PersonRelationshipCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Relationship code of the referrer to the subject."
                 },
                 "referrerType": {
@@ -2158,7 +2235,14 @@
                     "description": "The referral, request or quality-of-care concern being responded to."
                 },
                 "respondsToType": {
-                    "$ref": "#/$defs/RecordTypeCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RecordTypeCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The type of record being responded to (referral, request or quality-of-care concern). Helps where the identifier alone is ambiguous."
                 },
                 "responseDateTimeReceived": {
@@ -2407,7 +2491,14 @@
             "description": "A bounded period during which an individual receives a defined service, intervention, or package of support from a service or professional. It has a recognisable start and end point, though duration may vary from a single contact to sustained involvement over time.",
             "properties": {
                 "episodeOutcome": {
-                    "$ref": "#/$defs/EpisodeOutcome",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EpisodeOutcome"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Outcome of the episode for the subject."
                 },
                 "episodeType": {
@@ -2552,8 +2643,8 @@
     },
     "$id": "https://ns.socialcaredata.io/referrals",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
-    "additionalProperties": true,
-    "metamodel_version": "1.11.0",
+    "additionalProperties": false,
+    "metamodel_version": "1.12.0",
     "title": "referrals",
     "type": "object",
     "version": "1.0.0"

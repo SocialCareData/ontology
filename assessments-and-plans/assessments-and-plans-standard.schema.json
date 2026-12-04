@@ -19,7 +19,14 @@
                     ]
                 },
                 "addressUse": {
-                    "$ref": "#/$defs/AddressUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AddressUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "How this address is used - home, work, temp, etc."
                 },
                 "city": {
@@ -175,7 +182,14 @@
                     ]
                 },
                 "outcome": {
-                    "$ref": "#/$defs/CareActOutcome",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CareActOutcome"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Care Act outcome that this care component is aiming to help the subject person achieve."
                 }
             },
@@ -626,7 +640,14 @@
                     "type": "array"
                 },
                 "nameUse": {
-                    "$ref": "#/$defs/NameUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/NameUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The purpose of this name instance - usual, official, former, etc."
                 },
                 "preferredName": {
@@ -768,7 +789,7 @@
     "$id": "https://ns.socialcaredata.io/assessments-and-plans",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "additionalProperties": true,
-    "metamodel_version": "1.11.0",
+    "metamodel_version": "1.12.0",
     "title": "assessments-and-plans",
     "type": "object",
     "version": "1.0.0"

@@ -19,7 +19,14 @@
                     ]
                 },
                 "addressUse": {
-                    "$ref": "#/$defs/AddressUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AddressUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "How this address is used - home, work, temp, etc."
                 },
                 "city": {
@@ -409,7 +416,14 @@
                     "description": "The unique identifier of the linked record."
                 },
                 "recordRelationship": {
-                    "$ref": "#/$defs/RecordRelationshipCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RecordRelationshipCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "How this record relates to the linked record, for example as an escalation of it or a follow-up to it."
                 },
                 "recordType": {
@@ -488,7 +502,14 @@
                     "type": "array"
                 },
                 "nameUse": {
-                    "$ref": "#/$defs/NameUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/NameUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The purpose of this name instance - usual, official, former, etc."
                 },
                 "preferredName": {
@@ -1070,7 +1091,14 @@
             "description": "A bounded period during which an individual receives a defined service, intervention, or package of support from a service or professional. It has a recognisable start and end point, though duration may vary from a single contact to sustained involvement over time.",
             "properties": {
                 "episodeOutcome": {
-                    "$ref": "#/$defs/EpisodeOutcome",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EpisodeOutcome"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Outcome of the episode for the subject."
                 },
                 "episodeType": {
@@ -1216,7 +1244,7 @@
     "$id": "https://ns.socialcaredata.io/safeguarding",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "additionalProperties": true,
-    "metamodel_version": "1.11.0",
+    "metamodel_version": "1.12.0",
     "title": "safeguarding",
     "type": "object",
     "version": "1.1.0"

@@ -53,7 +53,7 @@ sc:AddressShape a sh:NodeShape ;
         [ sh:datatype xsd:string ;
             sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
             sh:maxCount 1 ;
-            sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`."^^xsd:string ;
+            sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 3 ;
