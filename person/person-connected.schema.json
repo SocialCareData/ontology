@@ -1,0 +1,822 @@
+{
+    "$defs": {
+        "Address": {
+            "additionalProperties": false,
+            "description": "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation.",
+            "properties": {
+                "UPRN": {
+                    "description": "Unique Property Reference Number of the address.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "USRN": {
+                    "description": "Unique Street Reference Number of the address.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "addressUse": {
+                    "$ref": "#/$defs/AddressUseCode",
+                    "description": "How this address is used - home, work, temp, etc."
+                },
+                "city": {
+                    "description": "City, town, or village.",
+                    "type": "string"
+                },
+                "line1": {
+                    "description": "Street address (e.g. \"1 High Street\") or care-of line.",
+                    "type": "string"
+                },
+                "line2": {
+                    "description": "Apartment, suite, unit, building, floor, etc.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "postcode": {
+                    "description": "UK postcode in standard format (e.g. AB1 2CD).",
+                    "pattern": "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "line1",
+                "city",
+                "postcode"
+            ],
+            "title": "Address",
+            "type": "object"
+        },
+        "AddressUseCode": {
+            "description": "How an address is used. Aligned with the FHIR address-use value set.",
+            "enum": [
+                "home",
+                "work",
+                "temp",
+                "old",
+                "billing"
+            ],
+            "title": "AddressUseCode",
+            "type": "string"
+        },
+        "AnswerType": {
+            "description": "Indicates how the answer to a question should be parsed and represented.",
+            "enum": [
+                "String",
+                "Boolean",
+                "Date",
+                "Number",
+                "Enum"
+            ],
+            "title": "AnswerType",
+            "type": "string"
+        },
+        "Any": {
+            "additionalProperties": true,
+            "description": "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object.",
+            "title": "Any",
+            "type": [
+                "null",
+                "boolean",
+                "object",
+                "number",
+                "string"
+            ]
+        },
+        "AssessmentQuestion": {
+            "additionalProperties": false,
+            "description": "A generic Question-and-Answer model used to represent both statutory and local, personalised questions.",
+            "properties": {
+                "answer": {
+                    "description": "The answer to the question.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "answerType": {
+                    "$ref": "#/$defs/AnswerType",
+                    "description": "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text."
+                },
+                "category": {
+                    "description": "The domain/category of the question.",
+                    "type": "string"
+                },
+                "questionId": {
+                    "description": "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "questionText": {
+                    "description": "The exact wording of the question as it appears on the form.",
+                    "type": "string"
+                },
+                "required": {
+                    "description": "Whether this question was mandatory on the form.",
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "category",
+                "questionText",
+                "answer",
+                "answerType",
+                "required"
+            ],
+            "title": "AssessmentQuestion",
+            "type": "object"
+        },
+        "Communication": {
+            "additionalProperties": false,
+            "description": "Professional recording of a person's communication requirements and language proficiencies.",
+            "properties": {
+                "language": {
+                    "description": "Specific language(s) spoken or understood by the person, optionally annotated with proficiency.",
+                    "items": {
+                        "$ref": "#/$defs/Language"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "specialCommunicationNeeds": {
+                    "description": "Free-text describing professionally recorded communication needs or reasonable adjustments (e.g. BSL interpreter needed, uses communication board).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Communication",
+            "type": "object"
+        },
+        "Contact": {
+            "additionalProperties": false,
+            "description": "Contact details, such as a home, work, or other contact channel grouping.",
+            "properties": {
+                "contactName": {
+                    "description": "Name of the contact type (for example, \"Home\", \"Work\", \"Other\").",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "email": {
+                    "description": "One or more email addresses.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "telephone": {
+                    "description": "One or more telephone numbers.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Contact",
+            "type": "object"
+        },
+        "EthnicityCode": {
+            "description": "The person's stated ethnicity. Uses ONS Census 2021 Ethnic group classification 20b codes.",
+            "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18",
+                "19",
+                "-8"
+            ],
+            "title": "EthnicityCode",
+            "type": "string"
+        },
+        "GenderCode": {
+            "description": "A person's stated gender identity, as distinct from biological sex. Aligned with NHS PERSON_STATED_GENDER_CODE.",
+            "enum": [
+                "1",
+                "2",
+                "9",
+                "X"
+            ],
+            "title": "GenderCode",
+            "type": "string"
+        },
+        "Identifier": {
+            "additionalProperties": false,
+            "description": "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition.",
+            "properties": {
+                "system": {
+                    "description": "The URI of the system or namespace within which the identifier is unique (e.g. https://fhir.nhs.uk/Id/nhs-number).",
+                    "format": "uri",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "The identifier value, unique within the issuing system.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "value",
+                "system"
+            ],
+            "title": "Identifier",
+            "type": "object"
+        },
+        "Language": {
+            "additionalProperties": false,
+            "description": "A specific language the person is proficient in, including proficiency level.",
+            "properties": {
+                "languageCode": {
+                    "description": "A code or name representing the language (e.g., 'en', 'eng', 'bsl', 'British Sign Language').",
+                    "type": "string"
+                },
+                "proficiencyLevel": {
+                    "description": "The level of proficiency or fluency in the language (e.g., 'fluent', 'native', 'basic').",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "languageCode"
+            ],
+            "title": "Language",
+            "type": "object"
+        },
+        "Name": {
+            "additionalProperties": false,
+            "description": "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses.",
+            "properties": {
+                "familyName": {
+                    "description": "The surname or family name. Multi-valued to support compound or hyphenated family names recorded as separate parts.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "givenName": {
+                    "description": "The first name and any middle names.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "nameUse": {
+                    "$ref": "#/$defs/NameUseCode",
+                    "description": "The purpose of this name instance - usual, official, former, etc."
+                },
+                "preferredName": {
+                    "description": "Any preferred given or middle name used by the person - for example, \"Joe\" where their legal first name is \"Joseph\".",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "familyName",
+                "givenName"
+            ],
+            "title": "Name",
+            "type": "object"
+        },
+        "NameUseCode": {
+            "description": "The intended purpose of a person's name. Aligned with the FHIR name-use value set.",
+            "enum": [
+                "usual",
+                "official",
+                "temp",
+                "nickname",
+                "anonymous",
+                "old",
+                "maiden"
+            ],
+            "title": "NameUseCode",
+            "type": "string"
+        },
+        "PartialDate": {
+            "additionalProperties": false,
+            "description": "Container for a date that may not be fully known or precise, extended with an accuracy indicator. Used for dates of birth and dates of death.",
+            "properties": {
+                "accuracyIndicator": {
+                    "description": "A three-character code in day-month-year order indicating which parts of the date are accurate (A), estimated (E), or unknown (U).",
+                    "pattern": "^[AEU]{3}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "date": {
+                    "description": "ISO 8601-formatted date (YYYY-MM-DD).",
+                    "format": "date",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "date"
+            ],
+            "title": "PartialDate",
+            "type": "object"
+        },
+        "Person": {
+            "additionalProperties": false,
+            "description": "A person recorded as connected to a subject of care. All demographic data is optional; only a Name is mandatory.",
+            "properties": {
+                "aboutMe": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "A reference pointing to the person's self-reported \"About Me\" profile (an in-use standard across health and care allowing individuals to record their wants and needs). Uses the Identifier structure."
+                },
+                "address": {
+                    "description": "Physical addresses where the person can be contacted.",
+                    "items": {
+                        "$ref": "#/$defs/Address"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "communication": {
+                    "description": "Professional recording of a person's communication requirements and language proficiencies.",
+                    "items": {
+                        "$ref": "#/$defs/Communication"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contact": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Contact"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Connected Person may have at most one Contact."
+                },
+                "dateOfBirth": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PartialDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The person's date of birth, with an optional accuracy indicator."
+                },
+                "deceasedDate": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PartialDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
+                },
+                "ethnicityCode": {
+                    "$ref": "#/$defs/EthnicityCode",
+                    "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
+                },
+                "genderCode": {
+                    "$ref": "#/$defs/GenderCode",
+                    "description": "The person's stated gender."
+                },
+                "identifier": {
+                    "description": "Identifiers (multi-valued, optional).",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "isDeceased": {
+                    "description": "Whether the person is deceased.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "matchedPersonRef": {
+                    "description": "References to other Person records where a cross-system match has been identified. Uses the Identifier structure.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "Connected Person must have at least one Name.",
+                    "items": {
+                        "$ref": "#/$defs/Name"
+                    },
+                    "type": "array"
+                },
+                "primaryContactProfessional": {
+                    "description": "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value).",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "relatedPerson": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PersonRelationship"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Connected Person may have at most one relatedPerson reference."
+                },
+                "sexCode": {
+                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "description": "Observed phenotypic sex, where recorded."
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "Person",
+            "type": "object"
+        },
+        "PersonRelationship": {
+            "additionalProperties": false,
+            "description": "A typed reference from one person to another. The reference is by Identifier (so the related person may live in a different system) and is qualified by one or more relationship codes.",
+            "properties": {
+                "identifier": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Reference to the related person's Identifier (system + value)."
+                },
+                "relationship": {
+                    "description": "One or more codes describing the kind of relationship.",
+                    "items": {
+                        "$ref": "#/$defs/PersonRelationshipCode"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "identifier",
+                "relationship"
+            ],
+            "title": "PersonRelationship",
+            "type": "object"
+        },
+        "PersonRelationshipCode": {
+            "description": "HL7 v3 PersonalRelationshipRoleType concepts describing personal relationships between individuals (family, spousal, foster, adoptive, other).",
+            "enum": [
+                "FAMMEMB",
+                "CHILD",
+                "NCHILD",
+                "CHLDADOPT",
+                "DAUADOPT",
+                "SONADOPT",
+                "CHLDFOST",
+                "DAUFOST",
+                "SONFOST",
+                "DAUC",
+                "DAU",
+                "STPDAU",
+                "SON",
+                "SONC",
+                "STPSON",
+                "STPCHLD",
+                "EXT",
+                "AUNT",
+                "MAUNT",
+                "PAUNT",
+                "UNCLE",
+                "MUNCLE",
+                "PUNCLE",
+                "COUSN",
+                "MCOUSN",
+                "PCOUSN",
+                "NIENEPH",
+                "NEPHEW",
+                "NIECE",
+                "GGRPRN",
+                "GGRFTH",
+                "MGGRFTH",
+                "PGGRFTH",
+                "GGRMTH",
+                "MGGRMTH",
+                "PGGRMTH",
+                "MGGRPRN",
+                "PGGRPRN",
+                "GRPRN",
+                "GRFTH",
+                "MGRFTH",
+                "PGRFTH",
+                "GRMTH",
+                "MGRMTH",
+                "PGRMTH",
+                "MGRPRN",
+                "PGRPRN",
+                "GRNDCHILD",
+                "GRNDDAU",
+                "GRNDSON",
+                "INLAW",
+                "CHLDINLAW",
+                "DAUINLAW",
+                "SONINLAW",
+                "PRNINLAW",
+                "FTHINLAW",
+                "MTHINLAW",
+                "SIBINLAW",
+                "BROINLAW",
+                "SISINLAW",
+                "PRN",
+                "NPRN",
+                "ADOPTP",
+                "ADOPTF",
+                "ADOPTM",
+                "PRNFOST",
+                "STPPRN",
+                "FTH",
+                "NFTH",
+                "FTHFOST",
+                "STPFTH",
+                "MTH",
+                "NMTH",
+                "GESTM",
+                "MTHFOST",
+                "STPMTH",
+                "SIB",
+                "NSIB",
+                "HSIB",
+                "STPSIB",
+                "BRO",
+                "NBRO",
+                "HBRO",
+                "STPBRO",
+                "SIS",
+                "NSIS",
+                "HSIS",
+                "STPSIS",
+                "TWIN",
+                "TWINBRO",
+                "TWINSIS",
+                "ITWIN",
+                "ITWINBRO",
+                "ITWINSIS",
+                "FTWIN",
+                "FTWINBRO",
+                "FTWINSIS",
+                "SPS",
+                "HUSB",
+                "WIFE",
+                "FMRSPS",
+                "DOMPART",
+                "SIGOTHR",
+                "FRND",
+                "NBOR",
+                "ROOM",
+                "ONESELF"
+            ],
+            "title": "PersonRelationshipCode",
+            "type": "string"
+        },
+        "PhenotypicSexCode": {
+            "description": "Observed phenotypic sex where recorded, representing biological characteristics rather than gender identity. Aligned with NHS PDS PERSON_PHENOTYPIC_SEX.",
+            "enum": [
+                "1",
+                "2",
+                "9",
+                "X"
+            ],
+            "title": "PhenotypicSexCode",
+            "type": "string"
+        },
+        "Timing": {
+            "additionalProperties": false,
+            "description": "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs.",
+            "properties": {
+                "endDateTime": {
+                    "description": "The end of the activity, episode or event (or the last date it was performed), as an ISO 8601 date-time.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "frequency": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Any"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How frequently the activity, episode or event recurs, expressed as a [FHIR Timing](https://build.fhir.org/datatypes.html#Timing) datatype. This model does not define or validate its structure; the value is an arbitrary JSON object conforming to FHIR Timing."
+                },
+                "startDateTime": {
+                    "description": "The start of the activity, episode or event (or the first date it was scheduled to be performed), as an ISO 8601 date-time.",
+                    "format": "date-time",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "startDateTime"
+            ],
+            "title": "Timing",
+            "type": "object"
+        }
+    },
+    "$id": "https://ns.socialcaredata.io/person-connected",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": true,
+    "description": "A person recorded as connected to a subject of care. All demographic data is optional; only a Name is mandatory.",
+    "metamodel_version": "1.11.0",
+    "properties": {
+        "aboutMe": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/Identifier"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "A reference pointing to the person's self-reported \"About Me\" profile (an in-use standard across health and care allowing individuals to record their wants and needs). Uses the Identifier structure."
+        },
+        "address": {
+            "description": "Physical addresses where the person can be contacted.",
+            "items": {
+                "$ref": "#/$defs/Address"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "communication": {
+            "description": "Professional recording of a person's communication requirements and language proficiencies.",
+            "items": {
+                "$ref": "#/$defs/Communication"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "contact": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/Contact"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Connected Person may have at most one Contact."
+        },
+        "dateOfBirth": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/PartialDate"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "The person's date of birth, with an optional accuracy indicator."
+        },
+        "deceasedDate": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/PartialDate"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date."
+        },
+        "ethnicityCode": {
+            "$ref": "#/$defs/EthnicityCode",
+            "description": "The person's stated ethnicity, using the ONS 18+1 categories from the 2021 census. Statutorily required in adult social care; optional elsewhere."
+        },
+        "genderCode": {
+            "$ref": "#/$defs/GenderCode",
+            "description": "The person's stated gender."
+        },
+        "identifier": {
+            "description": "Identifiers (multi-valued, optional).",
+            "items": {
+                "$ref": "#/$defs/Identifier"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "isDeceased": {
+            "description": "Whether the person is deceased.",
+            "type": [
+                "boolean",
+                "null"
+            ]
+        },
+        "matchedPersonRef": {
+            "description": "References to other Person records where a cross-system match has been identified. Uses the Identifier structure.",
+            "items": {
+                "$ref": "#/$defs/Identifier"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "name": {
+            "description": "Connected Person must have at least one Name.",
+            "items": {
+                "$ref": "#/$defs/Name"
+            },
+            "type": "array"
+        },
+        "primaryContactProfessional": {
+            "description": "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value).",
+            "items": {
+                "$ref": "#/$defs/Identifier"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "relatedPerson": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/PersonRelationship"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Connected Person may have at most one relatedPerson reference."
+        },
+        "sexCode": {
+            "$ref": "#/$defs/PhenotypicSexCode",
+            "description": "Observed phenotypic sex, where recorded."
+        }
+    },
+    "required": [
+        "name"
+    ],
+    "title": "person-connected",
+    "type": "object",
+    "version": "1.0.0"
+}
+

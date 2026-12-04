@@ -1,0 +1,595 @@
+{
+    "$defs": {
+        "ActualPlacement": {
+            "additionalProperties": false,
+            "description": "The placement actually arranged for the child, including weekly cost, location, provider URN, sibling co-placement and educational continuity. Optional - a Placement may not (yet) have one.",
+            "properties": {
+                "costIncludesAdditionalPackages": {
+                    "description": "Indicates whether the total weekly cost includes charges for support or services beyond the core placement fee, such as additional staffing (e.g. 2:1 or waking night cover), therapeutic or clinical input, education provision, or other bespoke support agreed for the child.",
+                    "type": "boolean"
+                },
+                "isEducationContinuous": {
+                    "description": "Whether the child's education was continuous (i.e., not disrupted) as a result of this placement.",
+                    "type": "boolean"
+                },
+                "isLocationPreferred": {
+                    "description": "Whether the actual placement location was a preferred location.",
+                    "type": "boolean"
+                },
+                "nonPreferredLocationReason": {
+                    "$ref": "#/$defs/NonPreferredLocationReason",
+                    "description": "The reason the placement was not found in the preferred location. Use 'Not applicable' when the placement was in the preferred location."
+                },
+                "placementLocation": {
+                    "description": "First 3-4 characters of the postcode (UK outward code) for the actual placement location.",
+                    "pattern": "^[A-Z]{1,2}[0-9][0-9A-Z]?$",
+                    "type": "string"
+                },
+                "placementSource": {
+                    "$ref": "#/$defs/PlacementSource",
+                    "description": "How the placement was sourced."
+                },
+                "placementStartDate": {
+                    "description": "The date the placement started.",
+                    "format": "date",
+                    "type": "string"
+                },
+                "placementType": {
+                    "$ref": "#/$defs/PlacementType",
+                    "description": "The type of placement the child received."
+                },
+                "providerURN": {
+                    "description": "Provider Unique Reference Number, linked to Ofsted registration. Allows the placement to be linked to Ofsted data about the provider.",
+                    "type": "string"
+                },
+                "siblingsPlacedTogether": {
+                    "description": "How many siblings were actually placed together.",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "totalWeeklyCost": {
+                    "description": "Total weekly fee paid for the placement, excluding VAT. Expected to be between \u00a3100 and \u00a3100,000.",
+                    "maximum": 100000,
+                    "minimum": 100,
+                    "type": "number"
+                }
+            },
+            "required": [
+                "placementType",
+                "placementStartDate",
+                "placementSource",
+                "providerURN",
+                "placementLocation",
+                "isLocationPreferred",
+                "nonPreferredLocationReason",
+                "isEducationContinuous",
+                "siblingsPlacedTogether",
+                "totalWeeklyCost",
+                "costIncludesAdditionalPackages"
+            ],
+            "title": "ActualPlacement",
+            "type": "object"
+        },
+        "CommunicationNeed": {
+            "description": "Controlled vocabulary for specific communication and language requirements.",
+            "enum": [
+                "ESOL",
+                "BSL",
+                "Makaton",
+                "Other",
+                "None"
+            ],
+            "title": "CommunicationNeed",
+            "type": "string"
+        },
+        "CulturalNeed": {
+            "description": "Controlled vocabulary for whether a child has specific cultural needs.",
+            "enum": [
+                "Required",
+                "Not Required",
+                "Not Known",
+                "Other"
+            ],
+            "title": "CulturalNeed",
+            "type": "string"
+        },
+        "LivingArrangement": {
+            "description": "Controlled vocabulary describing who the child can be cared for alongside.",
+            "enum": [
+                "Solo placement recommended",
+                "With other children recommended",
+                "Only with other older children",
+                "Only with other younger children",
+                "No preference"
+            ],
+            "title": "LivingArrangement",
+            "type": "string"
+        },
+        "NeedsAssessmentMethod": {
+            "description": "Controlled vocabulary for how the child's needs were assessed.",
+            "enum": [
+                "BERRI",
+                "CANS",
+                "Other formalised tool",
+                "Other social worker assessment"
+            ],
+            "title": "NeedsAssessmentMethod",
+            "type": "string"
+        },
+        "NonPreferredLocationReason": {
+            "description": "Controlled vocabulary for the reason a placement was not found in the preferred location.",
+            "enum": [
+                "CYP or parental preference",
+                "Safeguarding requirement",
+                "Provision within distance exists but is not available",
+                "Provision within distance does not exist",
+                "Carer moving out of area",
+                "Legal reasons",
+                "Not applicable"
+            ],
+            "title": "NonPreferredLocationReason",
+            "type": "string"
+        },
+        "PetsAllowance": {
+            "description": "Controlled vocabulary describing whether a child can or must live in a home with pets/animals.",
+            "enum": [
+                "Yes-must",
+                "Yes-can",
+                "False",
+                "Not known"
+            ],
+            "title": "PetsAllowance",
+            "type": "string"
+        },
+        "Placement": {
+            "additionalProperties": false,
+            "description": "The top-level placement record for a looked-after child, linking together the referral availability, the child's requirements, the social-worker recommendation, the risk assessment, the quality-assurance metadata and (optionally) the placement actually arranged.",
+            "properties": {
+                "actualPlacement": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ActualPlacement"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Links a Placement to the ActualPlacement that was arranged. Optional - a referral may exist without (yet) having an actual placement."
+                },
+                "childId": {
+                    "description": "Identifier unique to each child within the LA, allowing linking between multiple referrals for the same child.",
+                    "type": "string"
+                },
+                "placementAvailability": {
+                    "$ref": "#/$defs/PlacementAvailability",
+                    "description": "Links a Placement to its PlacementAvailability (referral) record."
+                },
+                "placementId": {
+                    "description": "The unique identifier of the placement record within the LA case management system.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "placementRecommendation": {
+                    "$ref": "#/$defs/PlacementRecommendation",
+                    "description": "Links a Placement to its PlacementRecommendation."
+                },
+                "placementRequirements": {
+                    "$ref": "#/$defs/PlacementRequirements",
+                    "description": "Links a Placement to its PlacementRequirements."
+                },
+                "qualityAssurance": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QualityAssurance"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Links a Placement to its QualityAssurance metadata."
+                },
+                "riskAssessment": {
+                    "$ref": "#/$defs/RiskAssessment",
+                    "description": "Links a Placement to its RiskAssessment."
+                }
+            },
+            "required": [
+                "childId",
+                "placementAvailability",
+                "placementRequirements",
+                "placementRecommendation",
+                "riskAssessment"
+            ],
+            "title": "Placement",
+            "type": "object"
+        },
+        "PlacementAvailability": {
+            "additionalProperties": false,
+            "description": "The referral request details: how urgently the child needs to be placed, how many siblings should be placed together, whether the preferred location is local, and (if out of area) why.",
+            "properties": {
+                "neededBy": {
+                    "$ref": "#/$defs/PlacementUrgency",
+                    "description": "When the child needs to be placed by. Captures urgency rather than an absolute date."
+                },
+                "siblingCount": {
+                    "description": "How many siblings the child should ideally be placed with according to the care plan. 0 if the child has no siblings or is not to be placed with siblings.",
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "uascStatus": {
+                    "$ref": "#/$defs/UASCStatus",
+                    "description": "Whether the child is an unaccompanied asylum-seeking child (UASC)."
+                }
+            },
+            "required": [
+                "neededBy",
+                "uascStatus"
+            ],
+            "title": "PlacementAvailability",
+            "type": "object"
+        },
+        "PlacementRecommendation": {
+            "additionalProperties": false,
+            "description": "The social worker's recommendation of which categories of placement (foster, residential, supported accommodation) are preferred, suitable but not preferred, unsuitable, or unspecified.",
+            "properties": {
+                "fosterCareSuitability": {
+                    "$ref": "#/$defs/SuitabilityLevel",
+                    "description": "Suitability of foster care for this child, as judged by the social worker."
+                },
+                "residentialCareSuitability": {
+                    "$ref": "#/$defs/SuitabilityLevel",
+                    "description": "Suitability of residential care for this child."
+                },
+                "supportedAccommodationSuitability": {
+                    "$ref": "#/$defs/SuitabilityLevel",
+                    "description": "Suitability of supported accommodation for this child."
+                }
+            },
+            "required": [
+                "fosterCareSuitability",
+                "residentialCareSuitability",
+                "supportedAccommodationSuitability"
+            ],
+            "title": "PlacementRecommendation",
+            "type": "object"
+        },
+        "PlacementRequirements": {
+            "additionalProperties": false,
+            "description": "The child's needs that the placement must accommodate: communication, cultural, living companions, pets, additional support, deprivation of liberty and home adaptation.",
+            "properties": {
+                "additionalSupport": {
+                    "description": "Additional support provision required (e.g., additional supervision, therapeutic support, taxis to school).",
+                    "items": {
+                        "$ref": "#/$defs/SupportType"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "communicationNeeds": {
+                    "$ref": "#/$defs/PresenceStatus",
+                    "description": "Whether the child has any communication, language or learning needs."
+                },
+                "culturalNeeds": {
+                    "$ref": "#/$defs/CulturalNeed",
+                    "description": "Whether the placement must accommodate specific cultural needs (e.g., access to places of worship)."
+                },
+                "deprivationOfLiberty": {
+                    "description": "Whether the child has a Deprivation of Liberty Order (DOL).",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "homeAdaptationRequired": {
+                    "description": "Whether adaptations to the home are required to accommodate the child's needs.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "livingCompanions": {
+                    "$ref": "#/$defs/LivingArrangement",
+                    "description": "Recommendation as to who the child can be cared for alongside (e.g., solo placement, with other children, only older children)."
+                },
+                "needsAssessmentMethod": {
+                    "$ref": "#/$defs/NeedsAssessmentMethod",
+                    "description": "How the child's needs were assessed."
+                },
+                "pets": {
+                    "$ref": "#/$defs/PetsAllowance",
+                    "description": "Whether the child can or must live in a home with pets/animals."
+                },
+                "specificCommunicationRequirement": {
+                    "description": "Specific communication or language requirement (ESOL, BSL, Makaton, Other, None). Multi-valued: a placement may have several.",
+                    "items": {
+                        "$ref": "#/$defs/CommunicationNeed"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "communicationNeeds",
+                "specificCommunicationRequirement",
+                "culturalNeeds",
+                "livingCompanions",
+                "pets",
+                "needsAssessmentMethod"
+            ],
+            "title": "PlacementRequirements",
+            "type": "object"
+        },
+        "PlacementSource": {
+            "description": "Controlled vocabulary for how the placement was sourced.",
+            "enum": [
+                "RCC contract",
+                "Other regional contract",
+                "Direct award off framework",
+                "Local contract or framework",
+                "Block contract",
+                "Remand",
+                "Secure Welfare Hub"
+            ],
+            "title": "PlacementSource",
+            "type": "string"
+        },
+        "PlacementType": {
+            "description": "Controlled vocabulary for the type of placement a child receives.",
+            "enum": [
+                "Foster",
+                "Residential",
+                "Supported Accommodation"
+            ],
+            "title": "PlacementType",
+            "type": "string"
+        },
+        "PlacementUrgency": {
+            "description": "Controlled vocabulary for the urgency of a placement request.",
+            "enum": [
+                "Today",
+                "< 5 days",
+                "> 5 days"
+            ],
+            "title": "PlacementUrgency",
+            "type": "string"
+        },
+        "PresenceStatus": {
+            "description": "Three-valued data presence status (affirmative, negative, unspecified).",
+            "enum": [
+                "True",
+                "False",
+                "Not specified"
+            ],
+            "title": "PresenceStatus",
+            "type": "string"
+        },
+        "QualityAssurance": {
+            "additionalProperties": false,
+            "description": "Metadata about who recorded each part of the placement record (referral, placement, cost) and when. Supports LA-internal review of data-entry practices; not intended to be shared beyond the recording LA.",
+            "properties": {
+                "costDate": {
+                    "description": "Date when placement cost data was captured on the Case Management System.",
+                    "format": "date",
+                    "type": "string"
+                },
+                "costOfficerName": {
+                    "description": "Name of the officer who recorded the placement cost data.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "placementDateAdmin": {
+                    "description": "Date of agreed placement start captured on the Case Management System.",
+                    "format": "date",
+                    "type": "string"
+                },
+                "placementOfficerName": {
+                    "description": "Name of the officer who recorded the actual placement information.",
+                    "type": "string"
+                },
+                "referralDate": {
+                    "description": "Date of when referral was captured on the Case Management System.",
+                    "format": "date",
+                    "type": "string"
+                },
+                "referralOfficerName": {
+                    "description": "Name of the officer who recorded the referral information. LA-internal QA only.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "referralDate",
+                "placementDateAdmin",
+                "placementOfficerName",
+                "costDate"
+            ],
+            "title": "QualityAssurance",
+            "type": "object"
+        },
+        "RiskAssessment": {
+            "additionalProperties": false,
+            "description": "Assessment of risks the child is exposed to and risks the child poses to others or property. Each risk is recorded as 'no known risk' or 'risk present'.",
+            "properties": {
+                "riskCriminalExploitation": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether the child is known to be at risk of criminal exploitation."
+                },
+                "riskDrugAlcohol": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether the child is known to be at risk of drug and alcohol use."
+                },
+                "riskEatingDisorder": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether the child is known to be at risk of an eating disorder."
+                },
+                "riskMissing": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether the child is known to be at risk of going missing."
+                },
+                "riskSelfHarm": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether the child is known to be at risk of self-harm."
+                },
+                "riskSexualExploitation": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether the child is known to be at risk of sexual exploitation."
+                },
+                "riskToOthersAnimals": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether there is a known risk of harm to animals."
+                },
+                "riskToOthersCriminal": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether there is a known risk of criminal exploitation for others in the home."
+                },
+                "riskToOthersFire": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether there is a known risk of fire-setting."
+                },
+                "riskToOthersPhysical": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether there is a known risk of physical harm to others."
+                },
+                "riskToOthersSexual": {
+                    "$ref": "#/$defs/RiskLevel",
+                    "description": "Whether there is a known risk of sexual harm to others."
+                }
+            },
+            "required": [
+                "riskSelfHarm",
+                "riskCriminalExploitation",
+                "riskDrugAlcohol",
+                "riskEatingDisorder",
+                "riskMissing",
+                "riskSexualExploitation",
+                "riskToOthersPhysical",
+                "riskToOthersSexual",
+                "riskToOthersFire",
+                "riskToOthersAnimals",
+                "riskToOthersCriminal"
+            ],
+            "title": "RiskAssessment",
+            "type": "object"
+        },
+        "RiskLevel": {
+            "description": "Binary controlled vocabulary recording whether a particular risk is present.",
+            "enum": [
+                "No known risk",
+                "Risk present"
+            ],
+            "title": "RiskLevel",
+            "type": "string"
+        },
+        "SuitabilityLevel": {
+            "description": "Controlled vocabulary for how suitable a placement category is for a child.",
+            "enum": [
+                "Preferred",
+                "Suitable but not preferred",
+                "Unsuitable",
+                "Not specified"
+            ],
+            "title": "SuitabilityLevel",
+            "type": "string"
+        },
+        "SupportType": {
+            "description": "Controlled vocabulary for additional support provision required alongside a placement.",
+            "enum": [
+                "Additional supervision",
+                "Therapeutic support",
+                "A worker for respite",
+                "Taxis to school",
+                "NA",
+                "Other"
+            ],
+            "title": "SupportType",
+            "type": "string"
+        },
+        "UASCStatus": {
+            "description": "Whether the child is an unaccompanied asylum-seeking child (UASC).",
+            "enum": [
+                "True",
+                "False",
+                "Not Applicable"
+            ],
+            "title": "UASCStatus",
+            "type": "string"
+        }
+    },
+    "$id": "https://ns.socialcaredata.io/placements",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": true,
+    "description": "The top-level placement record for a looked-after child, linking together the referral availability, the child's requirements, the social-worker recommendation, the risk assessment, the quality-assurance metadata and (optionally) the placement actually arranged.",
+    "metamodel_version": "1.11.0",
+    "properties": {
+        "actualPlacement": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/ActualPlacement"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Links a Placement to the ActualPlacement that was arranged. Optional - a referral may exist without (yet) having an actual placement."
+        },
+        "childId": {
+            "description": "Identifier unique to each child within the LA, allowing linking between multiple referrals for the same child.",
+            "type": "string"
+        },
+        "placementAvailability": {
+            "$ref": "#/$defs/PlacementAvailability",
+            "description": "Links a Placement to its PlacementAvailability (referral) record."
+        },
+        "placementId": {
+            "description": "The unique identifier of the placement record within the LA case management system.",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "placementRecommendation": {
+            "$ref": "#/$defs/PlacementRecommendation",
+            "description": "Links a Placement to its PlacementRecommendation."
+        },
+        "placementRequirements": {
+            "$ref": "#/$defs/PlacementRequirements",
+            "description": "Links a Placement to its PlacementRequirements."
+        },
+        "qualityAssurance": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/QualityAssurance"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Links a Placement to its QualityAssurance metadata."
+        },
+        "riskAssessment": {
+            "$ref": "#/$defs/RiskAssessment",
+            "description": "Links a Placement to its RiskAssessment."
+        }
+    },
+    "required": [
+        "childId",
+        "placementAvailability",
+        "placementRequirements",
+        "placementRecommendation",
+        "riskAssessment"
+    ],
+    "title": "placements",
+    "type": "object",
+    "version": "2.0.0"
+}
+

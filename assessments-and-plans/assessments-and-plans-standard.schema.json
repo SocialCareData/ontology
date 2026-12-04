@@ -1,0 +1,776 @@
+{
+    "$defs": {
+        "Address": {
+            "additionalProperties": false,
+            "description": "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation.",
+            "properties": {
+                "UPRN": {
+                    "description": "Unique Property Reference Number of the address.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "USRN": {
+                    "description": "Unique Street Reference Number of the address.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "addressUse": {
+                    "$ref": "#/$defs/AddressUseCode",
+                    "description": "How this address is used - home, work, temp, etc."
+                },
+                "city": {
+                    "description": "City, town, or village.",
+                    "type": "string"
+                },
+                "line1": {
+                    "description": "Street address (e.g. \"1 High Street\") or care-of line.",
+                    "type": "string"
+                },
+                "line2": {
+                    "description": "Apartment, suite, unit, building, floor, etc.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "postcode": {
+                    "description": "UK postcode in standard format (e.g. AB1 2CD).",
+                    "pattern": "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "line1",
+                "city",
+                "postcode"
+            ],
+            "title": "Address",
+            "type": "object"
+        },
+        "AddressUseCode": {
+            "description": "How an address is used. Aligned with the FHIR address-use value set.",
+            "enum": [
+                "home",
+                "work",
+                "temp",
+                "old",
+                "billing"
+            ],
+            "title": "AddressUseCode",
+            "type": "string"
+        },
+        "AnswerType": {
+            "description": "Indicates how the answer to a question should be parsed and represented.",
+            "enum": [
+                "String",
+                "Boolean",
+                "Date",
+                "Number",
+                "Enum"
+            ],
+            "title": "AnswerType",
+            "type": "string"
+        },
+        "Any": {
+            "additionalProperties": true,
+            "description": "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object.",
+            "title": "Any",
+            "type": [
+                "null",
+                "boolean",
+                "object",
+                "number",
+                "string"
+            ]
+        },
+        "AssessmentQuestion": {
+            "additionalProperties": false,
+            "description": "A generic Question-and-Answer model used to represent both statutory and local, personalised questions.",
+            "properties": {
+                "answer": {
+                    "description": "The answer to the question.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "answerType": {
+                    "$ref": "#/$defs/AnswerType",
+                    "description": "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text."
+                },
+                "category": {
+                    "description": "The domain/category of the question.",
+                    "type": "string"
+                },
+                "questionId": {
+                    "description": "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "questionText": {
+                    "description": "The exact wording of the question as it appears on the form.",
+                    "type": "string"
+                },
+                "required": {
+                    "description": "Whether this question was mandatory on the form.",
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "category",
+                "questionText",
+                "answer",
+                "answerType",
+                "required"
+            ],
+            "title": "AssessmentQuestion",
+            "type": "object"
+        },
+        "CareActEligibilityStatus": {
+            "description": "Vocabulary for Care Act 2014 eligibility assessment under CA-ELIGIBILITY-01.",
+            "enum": [
+                "Eligible needs identified",
+                "Non-eligible needs identified",
+                "No needs identified"
+            ],
+            "title": "CareActEligibilityStatus",
+            "type": "string"
+        },
+        "CareActOutcome": {
+            "description": "The 10 outcomes defined under the Care Act 2014 that a Care Plan component can help a person to achieve.",
+            "enum": [
+                "CA-NUTRITION",
+                "CA-HYGIENE",
+                "CA-TOILET",
+                "CA-CLOTHING",
+                "CA-HOMESAFETY",
+                "CA-HABITABLEHOME",
+                "CA-RELATIONSHIPS",
+                "CA-WTEV",
+                "CA-COMMUNITY",
+                "CA-CARINGOTHERS"
+            ],
+            "title": "CareActOutcome",
+            "type": "string"
+        },
+        "CareActivity": {
+            "additionalProperties": false,
+            "description": "The description and details of the care component activity.",
+            "properties": {
+                "activityDescription": {
+                    "description": "Text description of the care component.",
+                    "type": "string"
+                },
+                "directPayment": {
+                    "description": "Flag whether this component is paid via direct payment.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "outcome": {
+                    "$ref": "#/$defs/CareActOutcome",
+                    "description": "Care Act outcome that this care component is aiming to help the subject person achieve."
+                }
+            },
+            "required": [
+                "activityDescription"
+            ],
+            "title": "CareActivity",
+            "type": "object"
+        },
+        "CareActor": {
+            "additionalProperties": false,
+            "description": "The actor performing a care component.",
+            "properties": {
+                "actorId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "The ID of the person performing the item of the plan (Person ID, professional ID, or service ID)."
+                },
+                "actorType": {
+                    "$ref": "#/$defs/CareActorType",
+                    "description": "The type of person performing the component of the plan."
+                }
+            },
+            "required": [
+                "actorType",
+                "actorId"
+            ],
+            "title": "CareActor",
+            "type": "object"
+        },
+        "CareActorType": {
+            "description": "The type of actor delivering a care component in a plan.",
+            "enum": [
+                "Self",
+                "Family",
+                "Friend",
+                "Community",
+                "Other unpaid carer",
+                "Professional services"
+            ],
+            "title": "CareActorType",
+            "type": "string"
+        },
+        "CareAssessmentQuestion": {
+            "additionalProperties": false,
+            "description": "A generic Question-and-Answer model used to represent both statutory Care Act questions and local, personalised fields.",
+            "properties": {
+                "answer": {
+                    "description": "The answer to the question.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "answerType": {
+                    "$ref": "#/$defs/AnswerType",
+                    "description": "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text."
+                },
+                "category": {
+                    "$ref": "#/$defs/QuestionCategory",
+                    "description": "The domain/category of the question."
+                },
+                "questionId": {
+                    "description": "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "questionText": {
+                    "description": "The exact wording of the question as it appears on the form.",
+                    "type": "string"
+                },
+                "required": {
+                    "description": "Whether this question was mandatory on the form.",
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "category",
+                "questionText",
+                "answer",
+                "answerType",
+                "required"
+            ],
+            "title": "CareAssessmentQuestion",
+            "type": "object"
+        },
+        "CareComponent": {
+            "additionalProperties": false,
+            "description": "A specific component of a Care Plan, capturing who does what, when, and to achieve which outcomes.",
+            "properties": {
+                "activity": {
+                    "$ref": "#/$defs/CareActivity",
+                    "description": "The activity details of this component of the plan."
+                },
+                "actor": {
+                    "description": "The actors performing this component of the plan.",
+                    "items": {
+                        "$ref": "#/$defs/CareActor"
+                    },
+                    "type": "array"
+                },
+                "time": {
+                    "$ref": "#/$defs/Timing",
+                    "description": "The schedule and timing information of this component of the plan."
+                }
+            },
+            "required": [
+                "actor",
+                "time",
+                "activity"
+            ],
+            "title": "CareComponent",
+            "type": "object"
+        },
+        "CareNeedsAssessment": {
+            "additionalProperties": false,
+            "description": "A Care Needs Assessment record, completed when an adult contacts or is referred to a local authority's social services team.",
+            "properties": {
+                "advocateRequired": {
+                    "description": "Does the person require an advocate to complete this assessment / plan?",
+                    "type": "boolean"
+                },
+                "apIdentifier": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for this assessment / plan."
+                },
+                "assessmentQuestion": {
+                    "description": "The set of assessment questions and answers.",
+                    "items": {
+                        "$ref": "#/$defs/CareAssessmentQuestion"
+                    },
+                    "type": "array"
+                },
+                "capacityToCompleteAssessment": {
+                    "description": "Does the person have the mental and physical capacity to complete this assessment / plan?",
+                    "type": "boolean"
+                },
+                "consentToInformationSharing": {
+                    "description": "Does the person consent to information sharing?",
+                    "type": "boolean"
+                },
+                "dateCompleted": {
+                    "description": "Date and time that the assessment / plan was completed.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "personId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for the subject person."
+                },
+                "planId": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Any care plan linked to this assessment. Quick signpost that a) a plan was made (ie the person was determined to be eligible) and b) where the plan is (so you don't need to search for it)."
+                },
+                "professionalId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for the professional that authored the assessment/plan. Note that we don't need a serviceID, because you can find the service through the professional."
+                },
+                "review": {
+                    "description": "List of reviews.",
+                    "items": {
+                        "$ref": "#/$defs/Review"
+                    },
+                    "type": "array"
+                },
+                "serviceEpisodeId": {
+                    "description": "Identifier for the safeguarding or care service episode during which this assessment / plan was completed.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "$ref": "#/$defs/DocumentStatus",
+                    "description": "Status of the document. Lifted from FHIR CarePlan status."
+                }
+            },
+            "required": [
+                "status",
+                "assessmentQuestion",
+                "apIdentifier",
+                "personId",
+                "professionalId",
+                "dateCompleted",
+                "capacityToCompleteAssessment",
+                "advocateRequired",
+                "consentToInformationSharing",
+                "review"
+            ],
+            "title": "CareNeedsAssessment",
+            "type": "object"
+        },
+        "CarePlan": {
+            "additionalProperties": false,
+            "description": "A Care Plan record, created immediately after an assessment if the person is found to be eligible.",
+            "properties": {
+                "advocateRequired": {
+                    "description": "Does the person require an advocate to complete this assessment / plan?",
+                    "type": "boolean"
+                },
+                "apIdentifier": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for this assessment / plan."
+                },
+                "assessmentId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Assessment that led to this plan."
+                },
+                "capacityToCompleteAssessment": {
+                    "description": "Does the person have the mental and physical capacity to complete this assessment / plan?",
+                    "type": "boolean"
+                },
+                "careComponent": {
+                    "description": "Components of the care package.",
+                    "items": {
+                        "$ref": "#/$defs/CareComponent"
+                    },
+                    "type": "array"
+                },
+                "consentToInformationSharing": {
+                    "description": "Does the person consent to information sharing?",
+                    "type": "boolean"
+                },
+                "dateCompleted": {
+                    "description": "Date and time that the assessment / plan was completed.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "personId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for the subject person."
+                },
+                "professionalId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for the professional that authored the assessment/plan. Note that we don't need a serviceID, because you can find the service through the professional."
+                },
+                "review": {
+                    "description": "List of reviews.",
+                    "items": {
+                        "$ref": "#/$defs/Review"
+                    },
+                    "type": "array"
+                },
+                "serviceEpisodeId": {
+                    "description": "Identifier for the safeguarding or care service episode during which this assessment / plan was completed.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "$ref": "#/$defs/DocumentStatus",
+                    "description": "Status of the document. Lifted from FHIR CarePlan status."
+                }
+            },
+            "required": [
+                "assessmentId",
+                "status",
+                "careComponent",
+                "apIdentifier",
+                "personId",
+                "professionalId",
+                "dateCompleted",
+                "capacityToCompleteAssessment",
+                "advocateRequired",
+                "consentToInformationSharing",
+                "review"
+            ],
+            "title": "CarePlan",
+            "type": "object"
+        },
+        "ClientFundingStatus": {
+            "description": "Vocabulary for potential client funding status under STAT-FINANCE-01.",
+            "enum": [
+                "Fully client funded",
+                "Joint client and social care funded",
+                "Fully social care funded",
+                "Unknown"
+            ],
+            "title": "ClientFundingStatus",
+            "type": "string"
+        },
+        "Contact": {
+            "additionalProperties": false,
+            "description": "Contact details, such as a home, work, or other contact channel grouping.",
+            "properties": {
+                "contactName": {
+                    "description": "Name of the contact type (for example, \"Home\", \"Work\", \"Other\").",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "email": {
+                    "description": "One or more email addresses.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "telephone": {
+                    "description": "One or more telephone numbers.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Contact",
+            "type": "object"
+        },
+        "DocumentStatus": {
+            "description": "Status of the care plan or care needs assessment document. Lifted from FHIR CarePlan status.",
+            "enum": [
+                "draft",
+                "active",
+                "on-hold",
+                "entered-in-error",
+                "ended",
+                "completed",
+                "revoked",
+                "unknown"
+            ],
+            "title": "DocumentStatus",
+            "type": "string"
+        },
+        "FoundationalInformation": {
+            "additionalProperties": false,
+            "description": "Information that is relevant across both assessments and plans.",
+            "properties": {
+                "advocateRequired": {
+                    "description": "Does the person require an advocate to complete this assessment / plan?",
+                    "type": "boolean"
+                },
+                "apIdentifier": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for this assessment / plan."
+                },
+                "capacityToCompleteAssessment": {
+                    "description": "Does the person have the mental and physical capacity to complete this assessment / plan?",
+                    "type": "boolean"
+                },
+                "consentToInformationSharing": {
+                    "description": "Does the person consent to information sharing?",
+                    "type": "boolean"
+                },
+                "dateCompleted": {
+                    "description": "Date and time that the assessment / plan was completed.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "personId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for the subject person."
+                },
+                "professionalId": {
+                    "$ref": "#/$defs/Identifier",
+                    "description": "Identifier for the professional that authored the assessment/plan. Note that we don't need a serviceID, because you can find the service through the professional."
+                },
+                "review": {
+                    "description": "List of reviews.",
+                    "items": {
+                        "$ref": "#/$defs/Review"
+                    },
+                    "type": "array"
+                },
+                "serviceEpisodeId": {
+                    "description": "Identifier for the safeguarding or care service episode during which this assessment / plan was completed.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "apIdentifier",
+                "personId",
+                "professionalId",
+                "dateCompleted",
+                "capacityToCompleteAssessment",
+                "advocateRequired",
+                "consentToInformationSharing",
+                "review"
+            ],
+            "title": "FoundationalInformation",
+            "type": "object"
+        },
+        "Identifier": {
+            "additionalProperties": false,
+            "description": "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition.",
+            "properties": {
+                "system": {
+                    "description": "The URI of the system or namespace within which the identifier is unique (e.g. https://fhir.nhs.uk/Id/nhs-number).",
+                    "format": "uri",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "The identifier value, unique within the issuing system.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "value",
+                "system"
+            ],
+            "title": "Identifier",
+            "type": "object"
+        },
+        "Name": {
+            "additionalProperties": false,
+            "description": "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses.",
+            "properties": {
+                "familyName": {
+                    "description": "The surname or family name. Multi-valued to support compound or hyphenated family names recorded as separate parts.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "givenName": {
+                    "description": "The first name and any middle names.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "nameUse": {
+                    "$ref": "#/$defs/NameUseCode",
+                    "description": "The purpose of this name instance - usual, official, former, etc."
+                },
+                "preferredName": {
+                    "description": "Any preferred given or middle name used by the person - for example, \"Joe\" where their legal first name is \"Joseph\".",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "familyName",
+                "givenName"
+            ],
+            "title": "Name",
+            "type": "object"
+        },
+        "NameUseCode": {
+            "description": "The intended purpose of a person's name. Aligned with the FHIR name-use value set.",
+            "enum": [
+                "usual",
+                "official",
+                "temp",
+                "nickname",
+                "anonymous",
+                "old",
+                "maiden"
+            ],
+            "title": "NameUseCode",
+            "type": "string"
+        },
+        "QuestionCategory": {
+            "description": "Categories/domains under which Care Act assessments and custom local authority questions sit.",
+            "enum": [
+                "PersonalContext",
+                "Health",
+                "Housing",
+                "Finance",
+                "Communication needs",
+                "CA.nutrition",
+                "CA.hygiene",
+                "CA.toilet",
+                "CA.clothing",
+                "CA.homeSafety",
+                "CA.habitableHome",
+                "CA.maintainingRelationships",
+                "CA.WTEV",
+                "CA.communityServices",
+                "CA.responsibilityForOthers",
+                "Eligibility",
+                "Emergencies",
+                "Other"
+            ],
+            "title": "QuestionCategory",
+            "type": "string"
+        },
+        "Review": {
+            "additionalProperties": false,
+            "description": "Review information associated with an assessment or care plan.",
+            "properties": {
+                "isReview": {
+                    "description": "Whether this is a review of a previous assessment / plan or not.",
+                    "type": "boolean"
+                },
+                "previousId": {
+                    "description": "A link to the previous assessment / plan that is being reviewed.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "isReview"
+            ],
+            "title": "Review",
+            "type": "object"
+        },
+        "StatutoryQuestionId": {
+            "description": "The official dictionary/vocabulary of statutory question codes mandated by the Care Act 2014 or common assessment guidelines.",
+            "enum": [
+                "STAT-HEALTH-01",
+                "STAT-HOUSING-01",
+                "STAT-FINANCE-01",
+                "CA-NUTRITION-01",
+                "CA-HYGIENE-01",
+                "CA-TOILET-01",
+                "CA-CLOTHING-01",
+                "CA-HOMESAFETY-01",
+                "CA-HABITABLEHOME-01",
+                "CA-RELATIONSHIPS-01",
+                "CA-WTEV-01",
+                "CA-COMMUNITY-01",
+                "CA-CARINGOTHERS-01",
+                "CA-ELIGIBILITY-01"
+            ],
+            "title": "StatutoryQuestionId",
+            "type": "string"
+        },
+        "Timing": {
+            "additionalProperties": false,
+            "description": "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs.",
+            "properties": {
+                "endDateTime": {
+                    "description": "The end of the activity, episode or event (or the last date it was performed), as an ISO 8601 date-time.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "frequency": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Any"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How frequently the activity, episode or event recurs, expressed as a [FHIR Timing](https://build.fhir.org/datatypes.html#Timing) datatype. This model does not define or validate its structure; the value is an arbitrary JSON object conforming to FHIR Timing."
+                },
+                "startDateTime": {
+                    "description": "The start of the activity, episode or event (or the first date it was scheduled to be performed), as an ISO 8601 date-time.",
+                    "format": "date-time",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "startDateTime"
+            ],
+            "title": "Timing",
+            "type": "object"
+        }
+    },
+    "$id": "https://ns.socialcaredata.io/assessments-and-plans",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": true,
+    "metamodel_version": "1.11.0",
+    "title": "assessments-and-plans",
+    "type": "object",
+    "version": "1.0.0"
+}
+
