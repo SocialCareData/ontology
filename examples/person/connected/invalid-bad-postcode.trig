@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/invalid-bad-postcode.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+
+
+## Graph: fails Address.postcode (sh:pattern)
+<https://example.socialcaredata.io/person-connected-invalid-bad-postcode/0.1.0> {
+    ## Person
+    ex:person-connected-9100000009 a p:Person ;
+        p:address [ a p:Address ;
+                p:city "Nowhere" ;
+                p:line1 "12 Bad Lane" ;
+                p:postcode "ZZZZZZ" ] ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9100000009" ] ;
+        p:name [ a p:Name ;
+                p:familyName "West" ;
+                p:givenName "Cara" ;
+                p:use nuc:Official ] .
+}

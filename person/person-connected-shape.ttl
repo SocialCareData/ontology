@@ -1,11 +1,21 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix linkml: <https://w3id.org/linkml/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix p: <https://ns.socialcaredata.io/> .
+@prefix pav: <http://purl.org/pav/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://shapes.socialcaredata.io/person-connected/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-p:AddressShape a sh:NodeShape ;
+<https://shapes.socialcaredata.io/person-connected> a owl:Ontology ;
+    dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+    dcterms:title "Person Standard - Connected Person profile - SHACL shapes" ;
+    pav:version "1.0.0" ;
+    owl:versionIRI shapes:1.0.0 .
+
+shapes:AddressShape a sh:NodeShape ;
     rdfs:comment "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -58,17 +68,17 @@ p:AddressShape a sh:NodeShape ;
             sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ] ;
     sh:targetClass p:Address .
 
-p:AssessmentQuestionShape a sh:NodeShape ;
+shapes:AnyShape a sh:NodeShape ;
+    rdfs:comment "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass linkml:Any .
+
+shapes:AssessmentQuestionShape a sh:NodeShape ;
     rdfs:comment "A generic Question-and-Answer model used to represent both statutory and local, personalised questions." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path p:questionId ],
-        [ sh:datatype xsd:boolean ;
+    sh:property [ sh:datatype xsd:boolean ;
             sh:description "Whether this question was mandatory on the form." ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -76,18 +86,24 @@ p:AssessmentQuestionShape a sh:NodeShape ;
             sh:order 5 ;
             sh:path p:required ],
         [ sh:datatype xsd:string ;
-            sh:description "The exact wording of the question as it appears on the form." ;
+            sh:description "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank." ;
             sh:maxCount 1 ;
-            sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path p:questionText ],
+            sh:order 0 ;
+            sh:path p:questionId ],
         [ sh:description "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text." ;
             sh:in ( <https://ns.socialcaredata.io/answer-type#String> <https://ns.socialcaredata.io/answer-type#Boolean> <https://ns.socialcaredata.io/answer-type#Date> <https://ns.socialcaredata.io/answer-type#Number> <https://ns.socialcaredata.io/answer-type#Enum> ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:order 4 ;
             sh:path p:answerType ],
+        [ sh:datatype xsd:string ;
+            sh:description "The exact wording of the question as it appears on the form." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path p:questionText ],
         [ sh:datatype xsd:string ;
             sh:description "The answer to the question." ;
             sh:minCount 1 ;
@@ -103,24 +119,24 @@ p:AssessmentQuestionShape a sh:NodeShape ;
             sh:path p:category ] ;
     sh:targetClass p:AssessmentQuestion .
 
-p:CommunicationShape a sh:NodeShape ;
+shapes:CommunicationShape a sh:NodeShape ;
     rdfs:comment "Professional recording of a person's communication requirements and language proficiencies." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
+    sh:property [ sh:class p:Language ;
+            sh:description "Specific language(s) spoken or understood by the person, optionally annotated with proficiency." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path p:language ],
+        [ sh:datatype xsd:string ;
             sh:description "Free-text describing professionally recorded communication needs or reasonable adjustments (e.g. BSL interpreter needed, uses communication board)." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
-            sh:path p:specialCommunicationNeeds ],
-        [ sh:class p:Language ;
-            sh:description "Specific language(s) spoken or understood by the person, optionally annotated with proficiency." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 1 ;
-            sh:path p:language ] ;
+            sh:path p:specialCommunicationNeeds ] ;
     sh:targetClass p:Communication .
 
-p:ContactShape a sh:NodeShape ;
+shapes:ContactShape a sh:NodeShape ;
     rdfs:comment "Contact details, such as a home, work, or other contact channel grouping." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -143,7 +159,7 @@ p:ContactShape a sh:NodeShape ;
             sh:path p:email ] ;
     sh:targetClass p:Contact .
 
-p:IdentifierShape a sh:NodeShape ;
+shapes:IdentifierShape a sh:NodeShape ;
     rdfs:comment "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -162,7 +178,7 @@ p:IdentifierShape a sh:NodeShape ;
             sh:path p:system ] ;
     sh:targetClass p:Identifier .
 
-p:LanguageShape a sh:NodeShape ;
+shapes:LanguageShape a sh:NodeShape ;
     rdfs:comment "A specific language the person is proficient in, including proficiency level." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -181,7 +197,7 @@ p:LanguageShape a sh:NodeShape ;
             sh:path p:languageCode ] ;
     sh:targetClass p:Language .
 
-p:NameShape a sh:NodeShape ;
+shapes:NameShape a sh:NodeShape ;
     rdfs:comment "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -211,7 +227,7 @@ p:NameShape a sh:NodeShape ;
             sh:path p:familyName ] ;
     sh:targetClass p:Name .
 
-p:PartialDateShape a sh:NodeShape ;
+shapes:PartialDateShape a sh:NodeShape ;
     rdfs:comment "Container for a date that may not be fully known or precise, extended with an accuracy indicator. Used for dates of birth and dates of death." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -232,7 +248,7 @@ p:PartialDateShape a sh:NodeShape ;
             sh:pattern "^[AEU]{3}$" ] ;
     sh:targetClass p:PartialDate .
 
-p:PersonRelationshipShape a sh:NodeShape ;
+shapes:PersonRelationshipShape a sh:NodeShape ;
     rdfs:comment "A typed reference from one person to another. The reference is by Identifier (so the related person may live in a different system) and is qualified by one or more relationship codes." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -250,7 +266,7 @@ p:PersonRelationshipShape a sh:NodeShape ;
             sh:path p:identifier ] ;
     sh:targetClass p:PersonRelationship .
 
-p:PersonShape a sh:NodeShape ;
+shapes:PersonShape a sh:NodeShape ;
     rdfs:comment "A person recorded as connected to a subject of care. All demographic data is optional; only a Name is mandatory." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -270,11 +286,6 @@ p:PersonShape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:order 9 ;
             sh:path p:ethnicityCode ],
-        [ sh:description "Observed phenotypic sex, where recorded." ;
-            sh:in ( <https://ns.socialcaredata.io/phenotypic-sex-code#Male> <https://ns.socialcaredata.io/phenotypic-sex-code#Female> <https://ns.socialcaredata.io/phenotypic-sex-code#Indeterminate> <https://ns.socialcaredata.io/phenotypic-sex-code#NotKnown> ) ;
-            sh:maxCount 1 ;
-            sh:order 8 ;
-            sh:path p:sexCode ],
         [ sh:class p:Identifier ;
             sh:description "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value)." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
@@ -291,12 +302,11 @@ p:PersonShape a sh:NodeShape ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 6 ;
             sh:path p:contact ],
-        [ sh:class p:PersonRelationship ;
-            sh:description "Connected Person may have at most one relatedPerson reference." ;
+        [ sh:description "Observed phenotypic sex, where recorded." ;
+            sh:in ( <https://ns.socialcaredata.io/phenotypic-sex-code#Male> <https://ns.socialcaredata.io/phenotypic-sex-code#Female> <https://ns.socialcaredata.io/phenotypic-sex-code#Indeterminate> <https://ns.socialcaredata.io/phenotypic-sex-code#NotKnown> ) ;
             sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 10 ;
-            sh:path p:relatedPerson ],
+            sh:order 8 ;
+            sh:path p:sexCode ],
         [ sh:class p:Identifier ;
             sh:description "References to other Person records where a cross-system match has been identified. Uses the Identifier structure." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
@@ -312,6 +322,12 @@ p:PersonShape a sh:NodeShape ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 0 ;
             sh:path p:identifier ],
+        [ sh:class p:PersonRelationship ;
+            sh:description "Connected Person may have at most one relatedPerson reference." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 10 ;
+            sh:path p:relatedPerson ],
         [ sh:class p:Identifier ;
             sh:description "A reference pointing to the person's self-reported \"About Me\" profile (an in-use standard across health and care allowing individuals to record their wants and needs). Uses the Identifier structure." ;
             sh:maxCount 1 ;
@@ -338,7 +354,7 @@ p:PersonShape a sh:NodeShape ;
             sh:path p:deceasedDate ] ;
     sh:targetClass p:Person .
 
-p:TimingShape a sh:NodeShape ;
+shapes:TimingShape a sh:NodeShape ;
     rdfs:comment "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -360,10 +376,4 @@ p:TimingShape a sh:NodeShape ;
             sh:order 1 ;
             sh:path p:startDateTime ] ;
     sh:targetClass p:Timing .
-
-linkml:AnyShape a sh:NodeShape ;
-    rdfs:comment "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
-    sh:closed false ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:targetClass linkml:Any .
 

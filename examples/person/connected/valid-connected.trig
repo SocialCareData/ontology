@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/valid-connected.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix p: <https://ns.socialcaredata.io/> .
+
+
+## Graph: conforms to person-connected-shape.ttl
+<https://example.socialcaredata.io/person-connected-valid-connected/0.1.0> {
+    ## Person
+    ex:person-connected-9100000001 a p:Person ;
+        p:name [ a p:Name ;
+                p:familyName "Doe" ;
+                p:givenName "Mary" ] .
+}

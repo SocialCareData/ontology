@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/subject-of-care/valid-subject-of-care-full.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix auc: <https://ns.socialcaredata.io/address-use-code#> .
+@prefix ec: <https://ns.socialcaredata.io/ethnicity-code#> .
+@prefix ex: <https://id.example.org/> .
+@prefix gc: <https://ns.socialcaredata.io/gender-code#> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix prc: <https://ns.socialcaredata.io/person-relationship-code#> .
+@prefix psc: <https://ns.socialcaredata.io/phenotypic-sex-code#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to person-subject-of-care-shape.ttl
+<https://example.socialcaredata.io/person-subject-of-care-valid-subject-of-care-full/0.1.0> {
+    ## Person
+    ex:person-9002345678 a p:Person ;
+        p:aboutMe [ a p:Identifier ;
+                p:system <https://example.org/Id/about-me> ;
+                p:value "ABOUTME-9002345678" ] ;
+        p:address [ a p:Address ;
+                p:UPRN "100012345678" ;
+                p:USRN "12345678" ;
+                p:city "Anytown" ;
+                p:line1 "1 High Street" ;
+                p:line2 "Flat 3B" ;
+                p:postcode "AB1 2CD" ;
+                p:use auc:Home ],
+            [ a p:Address ;
+                p:city "Othertown" ;
+                p:line1 "12 Old Lane" ;
+                p:postcode "OT2 4XY" ;
+                p:use auc:Billing ] ;
+        p:communication [ a p:Communication ;
+                p:language [ a p:Language ;
+                        p:languageCode "bsl" ;
+                        p:proficiencyLevel "native" ],
+                    [ a p:Language ;
+                        p:languageCode "en" ;
+                        p:proficiencyLevel "fluent" ] ;
+                p:specialCommunicationNeeds "Requires British Sign Language (BSL) interpreter for assessments." ] ;
+        p:contact [ a p:Contact ;
+                p:contactName "Home" ;
+                p:email "sarah.smith@example.org" ;
+                p:telephone "+44 20 7946 0000" ],
+            [ a p:Contact ;
+                p:contactName "Work" ;
+                p:email "sarah.smith@work.example.org" ;
+                p:telephone "+44 20 7946 0001" ] ;
+        p:dateOfBirth [ a p:PartialDate ;
+                p:accuracyIndicator "UAA" ;
+                p:date "1972-01-15"^^xsd:date ] ;
+        p:deceasedDate [ a p:PartialDate ;
+                p:accuracyIndicator "AAA" ;
+                p:date "2025-11-30"^^xsd:date ] ;
+        p:ethnicityCode ec:WhiteBritish ;
+        p:genderCode gc:Female ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://example.org/Id/local-authority-id> ;
+                p:value "LA-12345" ],
+            [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9002345678" ] ;
+        p:isDeceased true ;
+        p:matchedPersonRef [ a p:Identifier ;
+                p:system <https://example.org/Id/lea-code> ;
+                p:value "EDU-987654" ] ;
+        p:name [ a p:Name ;
+                p:familyName "Smith" ;
+                p:givenName "Anne",
+                    "Sarah" ;
+                p:preferredName "Sarah" ;
+                p:use nuc:Official ] ;
+        p:primaryContactProfessional [ a p:Identifier ;
+                p:system <https://example.org/Id/gmc-number> ;
+                p:value "GMC-1234567" ] ;
+        p:relatedPerson [ a p:PersonRelationship ;
+                p:identifier [ a p:Identifier ;
+                        p:system <https://example.org/Id/local-authority-id> ;
+                        p:value "LA-67890" ] ;
+                p:relationship prc:HUSB,
+                    prc:SPS ],
+            [ a p:PersonRelationship ;
+                p:identifier [ a p:Identifier ;
+                        p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        p:value "9009999991" ] ;
+                p:relationship prc:MTH ] ;
+        p:sexCode psc:Female .
+}

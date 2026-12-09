@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/valid-response.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rs: <https://ns.socialcaredata.io/response-status#> .
+@prefix rtc: <https://ns.socialcaredata.io/record-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to referrals-standard-shape.ttl
+<https://example.socialcaredata.io/referrals-valid-response/0.1.0> {
+    ## Response
+    <https://example.org/responses/RES-2026-002> a ref:Response ;
+        ref:attachment [ a ref:DocumentReference ;
+                ref:documentMimeType "application/pdf" ;
+                ref:documentTitle "CAMHS triage outcome letter" ;
+                ref:documentUrl <https://example.org/documents/CAMHS-01-2026-0412.pdf> ] ;
+        ref:dateTimeReceived "2026-10-21T14:30:00+00:00"^^xsd:dateTime ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/responses> ;
+                ref:value "RES-2026-002" ] ;
+        ref:linkedRecord [ a ref:LinkedRecord ;
+                ref:recordId [ a ref:Identifier ;
+                        ref:system <https://example.org/camhs/referrals> ;
+                        ref:value "MHST-REF-2026-0412" ] ;
+                ref:recordType rtc:Referral ] ;
+        ref:responder [ a ref:Identifier ;
+                ref:system <https://example.org/services> ;
+                ref:value "CAMHS-01" ] ;
+        ref:respondsTo [ a ref:Identifier ;
+                ref:system <https://example.org/requests> ;
+                ref:value "REQ-2026-001" ] ;
+        ref:respondsToType rtc:Request ;
+        ref:responseDescription "Does not meet the threshold for specialist CAMHS. Passed to the mental health support team in the young person's school." ;
+        ref:responseStatus rs:Redirected .
+}

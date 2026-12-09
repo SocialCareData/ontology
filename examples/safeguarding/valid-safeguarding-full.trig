@@ -1,0 +1,174 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/safeguarding/valid-safeguarding-full.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix auc: <https://ns.socialcaredata.io/address-use-code#> .
+@prefix eo: <https://ns.socialcaredata.io/episode-outcome#> .
+@prefix epc: <https://ns.socialcaredata.io/episode-code#> .
+@prefix evc: <https://ns.socialcaredata.io/event-code#> .
+@prefix ex: <https://id.example.org/> .
+@prefix mt: <https://ns.socialcaredata.io/measurement-type#> .
+@prefix mu: <https://ns.socialcaredata.io/measurement-unit#> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix oc: <https://ns.socialcaredata.io/organisation-code#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
+@prefix rtc: <https://ns.socialcaredata.io/record-type#> .
+@prefix scf: <https://ns.socialcaredata.io/service-cost-frequency#> .
+@prefix sd: <https://ns.socialcaredata.io/service-delivery#> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+@prefix svc: <https://ns.socialcaredata.io/service-code#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to safeguarding-standard-shape.ttl
+<https://example.socialcaredata.io/safeguarding-valid-safeguarding-full/0.1.0> {
+    ## ServiceEpisode
+    ex:ep-2026-0001 a sg:ServiceEpisode ;
+        sg:episodeOutcome eo:Continuation ;
+        sg:episodeType epc:CinPlan ;
+        sg:finding [ a sg:Finding ;
+                sg:measurement [ a sg:Measurement ;
+                        sg:measurementType mt:AuthorisedAbsences ;
+                        sg:measurementValue 12.0 ;
+                        sg:unit mu:Count ] ;
+                sg:observation [ a sg:Observation ;
+                        sg:endDate "2026-06-30T10:20:00"^^xsd:dateTime ;
+                        sg:observationType "NEET" ;
+                        sg:startDate "2026-03-15T13:02:00"^^xsd:dateTime ],
+                    [ a sg:Observation ;
+                        sg:observationType "SEND.SpLD" ;
+                        sg:startDate "2026-03-15T13:02:00"^^xsd:dateTime ] ;
+                sg:text "Home environment observed to be stable and supportive." ] ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/episode> ;
+                sg:value "EP-2026-0001" ] ;
+        sg:linkedRecord [ a sg:LinkedRecord ;
+                sg:recordId [ a sg:Identifier ;
+                        sg:system <https://example.org/Id/request> ;
+                        sg:value "REQ-2026-001" ] ;
+                sg:recordRelationship rr:FollowupTo ;
+                sg:recordType rtc:Request ] ;
+        sg:location "Anytown Family Centre" ;
+        sg:relatedProfessional [ a sg:RelatedProfessional ;
+                sg:involvement "PPRF" ;
+                sg:professional [ a sg:Identifier ;
+                        sg:system <https://example.org/Id/registration> ;
+                        sg:value "SW1234567" ] ] ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:subjectPerson [ a sg:SubjectPerson ;
+                sg:involvement "SBJ" ;
+                sg:person [ a sg:Identifier ;
+                        sg:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        sg:value "9434765919" ] ] ;
+        sg:timeInformation [ a sg:Timing ;
+                sg:endDateTime "2026-05-01T11:00:00+00:00"^^xsd:dateTime ;
+                sg:frequency "{\"repeat\":{\"dayOfWeek\":[\"tue\"],\"frequency\":1,\"period\":1,\"periodUnit\":\"wk\"}}"^^rdf:JSON ;
+                sg:startDateTime "2026-05-01T09:30:00+00:00"^^xsd:dateTime ] .
+
+    ## LifeEvent
+    ex:le-2026-0007 a sg:LifeEvent ;
+        sg:eventType evc:MissingPerson ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/life-event> ;
+                sg:value "LE-2026-0007" ] ;
+        sg:location "Anytown town centre" ;
+        sg:relatedProfessional [ a sg:RelatedProfessional ;
+                sg:involvement "PPRF" ;
+                sg:professional [ a sg:Identifier ;
+                        sg:system <https://example.org/Id/registration> ;
+                        sg:value "SW1234567" ] ] ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:subjectPerson [ a sg:SubjectPerson ;
+                sg:involvement "SBJ" ;
+                sg:person [ a sg:Identifier ;
+                        sg:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        sg:value "9434765919" ] ] ;
+        sg:timeInformation [ a sg:Timing ;
+                sg:startDateTime "2026-05-01T09:30:00+00:00"^^xsd:dateTime ] .
+
+    ## Organisation
+    ex:org-anytown-la a sg:Organisation ;
+        sg:active true ;
+        sg:address [ a sg:Address ;
+                sg:UPRN "100012345678" ;
+                sg:USRN "12345678" ;
+                sg:city "Anytown" ;
+                sg:line1 "1 High Street" ;
+                sg:line2 "Civic Centre" ;
+                sg:postcode "AB1 2CD" ;
+                sg:use auc:Work ] ;
+        sg:alias "Anytown Council" ;
+        sg:contact [ a sg:Contact ;
+                sg:contactName "Main" ;
+                sg:email "contact@example.org" ;
+                sg:telephone "+44 7946 0000" ] ;
+        sg:entityName "Anytown Metropolitan Borough Council" ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://identifiers.company-information.service.gov.uk/company-number> ;
+                sg:value "12345678" ] ;
+        sg:organisationType oc:LocalAuthority ;
+        sg:relatedProfessional [ a sg:Identifier ;
+                sg:system <https://example.org/Id/professional> ;
+                sg:value "PRF-001" ] ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] .
+
+    ## Professional
+    ex:prf-001 a sg:Professional ;
+        sg:contact [ a sg:Contact ;
+                sg:contactName "Work" ;
+                sg:email "jane.doe@example.org" ;
+                sg:telephone "+44 7946 0000" ] ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/registration> ;
+                sg:value "SW1234567" ] ;
+        sg:name [ a sg:Name ;
+                sg:familyName "Doe" ;
+                sg:givenName "Elizabeth",
+                    "Jane" ;
+                sg:preferredName "Janie" ;
+                sg:use nuc:Official ] ;
+        sg:relatedOrganisation [ a sg:Identifier ;
+                sg:system <https://example.org/Id/example-organisation> ;
+                sg:value "12345678" ] ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:role "Social Worker",
+            "Team Lead - Referral & Assessment" ;
+        sg:workingStatus true .
+
+    ## Service
+    ex:svc-001 a sg:Service ;
+        sg:active true ;
+        sg:address [ a sg:Address ;
+                sg:city "Anytown" ;
+                sg:line1 "2 High Street" ;
+                sg:postcode "AB1 2CE" ;
+                sg:use auc:Work ] ;
+        sg:alias "Front Door" ;
+        sg:contact [ a sg:Contact ;
+                sg:contactName "Duty Desk" ;
+                sg:email "contact@example.org" ;
+                sg:telephone "+44 7946 0000" ] ;
+        sg:costFrequency scf:None ;
+        sg:delivery sd:Community ;
+        sg:entityName "Children's Social Care - Referral & Assessment" ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:relatedOrganisation [ a sg:Identifier ;
+                sg:system <https://example.org/Id/example-organisation> ;
+                sg:value "12345678" ] ;
+        sg:relatedProfessional [ a sg:Identifier ;
+                sg:system <https://example.org/Id/professional> ;
+                sg:value "PRF-001" ] ;
+        sg:serviceType svc:SocialWorkerSupport .
+}

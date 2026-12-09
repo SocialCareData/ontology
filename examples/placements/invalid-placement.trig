@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/placements/invalid-placement.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix ex: <https://id.example.org/> .
+@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
+@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
+@prefix nplr: <https://ns.socialcaredata.io/non-preferred-location-reason#> .
+@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix pl: <https://ns.socialcaredata.io/> .
+@prefix psr: <https://ns.socialcaredata.io/placement-source#> .
+@prefix pt: <https://ns.socialcaredata.io/placement-type#> .
+@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
+@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
+@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
+@prefix st: <https://ns.socialcaredata.io/support-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
+
+
+## Graph: fails ActualPlacement.placementStartDate (sh:datatype); PlacementAvailability.uascStatus (sh:minCount); PlacementRequirements.pets (sh:in)
+<https://example.socialcaredata.io/placements-invalid-placement/0.1.0> {
+    ## Placement
+    ex:MINIMAL-001 a pl:Placement ;
+        pl:actualPlacement <https://id.example.org/ABCD2012-001/actual> ;
+        pl:childId "MINIMAL001" ;
+        pl:placementAvailability <https://id.example.org/ABCD2012-001/availability> ;
+        pl:placementRecommendation <https://id.example.org/ABCD2012-001/recommendation> ;
+        pl:placementRequirements <https://id.example.org/ABCD2012-001/requirements> ;
+        pl:qualityAssurance <https://id.example.org/ABCD2012-001/qa> ;
+        pl:riskAssessment <https://id.example.org/ABCD2012-001/risk> .
+
+    ## ActualPlacement
+    <https://id.example.org/ABCD2012-001/actual> a pl:ActualPlacement ;
+        pl:costIncludesAdditionalPackages true ;
+        pl:isEducationContinuous false ;
+        pl:isLocationPreferred true ;
+        pl:nonPreferredLocationReason nplr:NotApplicable ;
+        pl:placementLocation "N18" ;
+        pl:placementSource psr:BlockContract ;
+        pl:placementStartDate "21/03/2024"^^xsd:date ;
+        pl:placementType pt:Residential ;
+        pl:providerURN "ABCD10293002" ;
+        pl:siblingsPlacedTogether "1"^^xsd:nonNegativeInteger ;
+        pl:totalWeeklyCost 4500.00 .
+
+    ## PlacementAvailability
+    <https://id.example.org/ABCD2012-001/availability> a pl:PlacementAvailability ;
+        pl:neededBy pu:MoreThanFiveDays ;
+        pl:siblingCount "2"^^xsd:nonNegativeInteger .
+
+    ## QualityAssurance
+    <https://id.example.org/ABCD2012-001/qa> a pl:QualityAssurance ;
+        pl:costDate "2024-03-25"^^xsd:date ;
+        pl:costOfficerName "Casey White" ;
+        pl:placementDateAdmin "2024-03-21"^^xsd:date ;
+        pl:placementOfficerName "Beth Green" ;
+        pl:referralDate "2024-02-12"^^xsd:date ;
+        pl:referralOfficerName "Alex Brown" .
+
+    ## PlacementRecommendation
+    <https://id.example.org/ABCD2012-001/recommendation> a pl:PlacementRecommendation ;
+        pl:fosterCareSuitability sl:Preferred ;
+        pl:residentialCareSuitability sl:SuitableButNotPreferred ;
+        pl:supportedAccommodationSuitability sl:Unsuitable .
+
+    ## PlacementRequirements
+    <https://id.example.org/ABCD2012-001/requirements> a pl:PlacementRequirements ;
+        pl:additionalSupport st:TaxisToSchool ;
+        pl:communicationNeeds yns:NotSpecified ;
+        pl:culturalNeeds cln:Required ;
+        pl:deprivationOfLiberty true ;
+        pl:livingCompanions la:OnlyWithYoungerChildren ;
+        pl:needsAssessmentMethod nam:OtherFormalisedTool ;
+        pl:pets pa:Maybe ;
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#ESOL> .
+
+    ## RiskAssessment
+    <https://id.example.org/ABCD2012-001/risk> a pl:RiskAssessment ;
+        pl:riskCriminalExploitation rl:NoKnownRisk ;
+        pl:riskDrugAlcohol rl:NoKnownRisk ;
+        pl:riskEatingDisorder rl:NoKnownRisk ;
+        pl:riskMissing rl:RiskPresent ;
+        pl:riskSelfHarm rl:RiskPresent ;
+        pl:riskSexualExploitation rl:NoKnownRisk ;
+        pl:riskToOthersAnimals rl:NoKnownRisk ;
+        pl:riskToOthersCriminal rl:NoKnownRisk ;
+        pl:riskToOthersFire rl:NoKnownRisk ;
+        pl:riskToOthersPhysical rl:NoKnownRisk ;
+        pl:riskToOthersSexual rl:NoKnownRisk .
+}

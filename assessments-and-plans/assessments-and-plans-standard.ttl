@@ -8,9 +8,12 @@
 @prefix linkml: <https://w3id.org/linkml/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix qc: <https://ns.socialcaredata.io/question-category#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sq: <https://ns.socialcaredata.io/statutory-question-id#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -754,5 +757,17 @@ ap:assessments-and-plans a owl:Ontology ;
     dct:title "Standards for Care Needs Assessments and Care Plans Data Model" ;
     pav:version "1.0.0" ;
     owl:imports ap:common ;
-    skos:definition "A single LinkML data model for the Care Needs Assessments and Care Plans Standard (PUB05). This standard defines the shared, back-end fields of information for assessments and care plans." .
+    owl:versionIRI <https://ns.socialcaredata.io/assessments-and-plans/1.0.0> ;
+    skos:definition "A single LinkML data model for the Care Needs Assessments and Care Plans Standard (PUB05). This standard defines the shared, back-end fields of information for assessments and care plans." ;
+    prof:hasResource [ a prof:ResourceDescriptor ;
+            dct:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+            dct:format <https://www.iana.org/assignments/media-types/application/trig> ;
+            prof:hasArtifact <https://test.socialcaredata.io/assessments-and-plans/0.1.0> ;
+            prof:hasRole role:validation ],
+        [ a prof:ResourceDescriptor ;
+            dct:conformsTo sh: ;
+            dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+            prof:hasArtifact <https://shapes.socialcaredata.io/assessments-and-plans/1.0.0> ;
+            prof:hasRole role:constraints ] ;
+    sh:shapesGraph <https://shapes.socialcaredata.io/assessments-and-plans/1.0.0> .
 

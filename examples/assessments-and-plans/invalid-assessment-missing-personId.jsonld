@@ -1,5 +1,5 @@
 {
-  "@context": "https://github.com/SocialCareData/ontology/releases/latest/download/context.jsonld",
+  "@context": "../../assessments-and-plans/context.jsonld",
   "@id": "ex:invalid-assessment-001",
   "@type": "CareNeedsAssessment",
   "identifier": {

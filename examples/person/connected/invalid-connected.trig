@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/invalid-connected.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix gc: <https://ns.socialcaredata.io/gender-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+
+
+## Graph: fails Address.postcode (sh:pattern); Person.genderCode (sh:in); Person.name (sh:minCount)
+<https://example.socialcaredata.io/person-connected-invalid-connected/0.1.0> {
+    ## Person
+    ex:person-connected-9100000001 a p:Person ;
+        p:address [ a p:Address ;
+                p:city "Anytown" ;
+                p:line1 "1 High Street" ;
+                p:postcode "AB1" ] ;
+        p:genderCode gc:7 .
+}

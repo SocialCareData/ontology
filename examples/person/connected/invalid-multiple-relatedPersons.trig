@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/invalid-multiple-relatedPersons.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix prc: <https://ns.socialcaredata.io/person-relationship-code#> .
+
+
+## Graph: fails Person.relatedPerson (sh:maxCount)
+<https://example.socialcaredata.io/person-connected-invalid-multiple-relatedPersons/0.1.0> {
+    ## Person
+    ex:person-connected-9100000007 a p:Person ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9100000007" ] ;
+        p:name [ a p:Name ;
+                p:familyName "Green" ;
+                p:givenName "Lee" ;
+                p:use nuc:Official ] ;
+        p:relatedPerson [ a p:PersonRelationship ;
+                p:identifier [ a p:Identifier ;
+                        p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        p:value "9100099998" ] ;
+                p:relationship prc:SIB ],
+            [ a p:PersonRelationship ;
+                p:identifier [ a p:Identifier ;
+                        p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        p:value "9100099997" ] ;
+                p:relationship prc:FRND ] .
+}

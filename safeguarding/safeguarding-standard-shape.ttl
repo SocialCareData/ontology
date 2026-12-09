@@ -1,3 +1,4 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix eo: <https://ns.socialcaredata.io/episode-outcome#> .
 @prefix epc: <https://ns.socialcaredata.io/episode-code#> .
 @prefix evc: <https://ns.socialcaredata.io/event-code#> .
@@ -5,6 +6,8 @@
 @prefix mt: <https://ns.socialcaredata.io/measurement-type#> .
 @prefix mu: <https://ns.socialcaredata.io/measurement-unit#> .
 @prefix oc: <https://ns.socialcaredata.io/organisation-code#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
@@ -13,10 +16,17 @@
 @prefix sd: <https://ns.socialcaredata.io/service-delivery#> .
 @prefix sg: <https://ns.socialcaredata.io/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://shapes.socialcaredata.io/safeguarding/> .
 @prefix svc: <https://ns.socialcaredata.io/service-code#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-sg:AddressShape a sh:NodeShape ;
+<https://shapes.socialcaredata.io/safeguarding> a owl:Ontology ;
+    dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+    dcterms:title "Safeguarding Standard Data Model - SHACL shapes" ;
+    pav:version "1.1.0" ;
+    owl:versionIRI shapes:1.1.0 .
+
+shapes:AddressShape a sh:NodeShape ;
     rdfs:comment "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -69,7 +79,13 @@ sg:AddressShape a sh:NodeShape ;
             sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ] ;
     sh:targetClass sg:Address .
 
-sg:AssessmentQuestionShape a sh:NodeShape ;
+shapes:AnyShape a sh:NodeShape ;
+    rdfs:comment "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass linkml:Any .
+
+shapes:AssessmentQuestionShape a sh:NodeShape ;
     rdfs:comment "A generic Question-and-Answer model used to represent both statutory and local, personalised questions." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -114,7 +130,7 @@ sg:AssessmentQuestionShape a sh:NodeShape ;
             sh:path sg:category ] ;
     sh:targetClass sg:AssessmentQuestion .
 
-sg:ContactShape a sh:NodeShape ;
+shapes:ContactShape a sh:NodeShape ;
     rdfs:comment "Contact details, such as a home, work, or other contact channel grouping." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -137,7 +153,7 @@ sg:ContactShape a sh:NodeShape ;
             sh:path sg:email ] ;
     sh:targetClass sg:Contact .
 
-sg:FindingShape a sh:NodeShape ;
+shapes:FindingShape a sh:NodeShape ;
     rdfs:comment "An observation or measurement made during the course of a service episode about the subject and their circumstances. May be recorded as a structured Observation, a quantitative Measurement, and/or free text." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -158,7 +174,7 @@ sg:FindingShape a sh:NodeShape ;
             sh:path sg:measurement ] ;
     sh:targetClass sg:Finding .
 
-sg:IdentifierShape a sh:NodeShape ;
+shapes:IdentifierShape a sh:NodeShape ;
     rdfs:comment "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -177,7 +193,7 @@ sg:IdentifierShape a sh:NodeShape ;
             sh:path sg:system ] ;
     sh:targetClass sg:Identifier .
 
-sg:LifeEventShape a sh:NodeShape ;
+shapes:LifeEventShape a sh:NodeShape ;
     rdfs:comment "A significant, time-bound occurrence in an individual's life that may have implications for their safety, wellbeing or development - for example attendance at A&E, a child being reported as missing, or an exclusion from school. Life events are not inherently positive or negative but can signal levels of risk, vulnerability or changing need." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -199,17 +215,17 @@ sg:LifeEventShape a sh:NodeShape ;
             sh:name "type" ;
             sh:order 1 ;
             sh:path sg:eventType ],
-        [ sh:class sg:Timing ;
-            sh:description "Details about the timing of the episode or life event." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path sg:timeInformation ],
         [ sh:class sg:Identifier ;
             sh:description "References (by Identifier) to Services associated with the entity." ;
             sh:name "relatedService" ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 4 ;
             sh:path sg:relatedService ],
+        [ sh:class sg:Timing ;
+            sh:description "Details about the timing of the episode or life event." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 5 ;
+            sh:path sg:timeInformation ],
         [ sh:class sg:SubjectPerson ;
             sh:description "References to the Person(s) the episode or life event concerns." ;
             sh:minCount 1 ;
@@ -230,7 +246,7 @@ sg:LifeEventShape a sh:NodeShape ;
             sh:path sg:relatedProfessional ] ;
     sh:targetClass sg:LifeEvent .
 
-sg:LinkedRecordShape a sh:NodeShape ;
+shapes:LinkedRecordShape a sh:NodeShape ;
     rdfs:comment "A reference to an associated external or cross-standard record (such as a referral, service request, quality-of-care concern, response, care needs assessment, or care plan)." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -257,18 +273,11 @@ sg:LinkedRecordShape a sh:NodeShape ;
             sh:path sg:recordId ] ;
     sh:targetClass sg:LinkedRecord .
 
-sg:MeasurementShape a sh:NodeShape ;
+shapes:MeasurementShape a sh:NodeShape ;
     rdfs:comment "A quantitative measurement of something related to the subject or their circumstances (for example \"Authorised Absences\" or \"Referrals\")." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:description "The unit of measurement." ;
-            sh:in ( mu:Count mu:Pct ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:name "unit" ;
-            sh:order 1 ;
-            sh:path sg:unit ],
-        [ sh:datatype xsd:decimal ;
+    sh:property [ sh:datatype xsd:decimal ;
             sh:description "A decimal number representing the value of the measurement." ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -282,10 +291,17 @@ sg:MeasurementShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:name "type" ;
             sh:order 2 ;
-            sh:path sg:measurementType ] ;
+            sh:path sg:measurementType ],
+        [ sh:description "The unit of measurement." ;
+            sh:in ( mu:Count mu:Pct ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:order 1 ;
+            sh:path sg:unit ] ;
     sh:targetClass sg:Measurement .
 
-sg:NameShape a sh:NodeShape ;
+shapes:NameShape a sh:NodeShape ;
     rdfs:comment "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -315,7 +331,7 @@ sg:NameShape a sh:NodeShape ;
             sh:path sg:familyName ] ;
     sh:targetClass sg:Name .
 
-sg:ObservationShape a sh:NodeShape ;
+shapes:ObservationShape a sh:NodeShape ;
     rdfs:comment "A qualitative observation that represents an attribute of the subject or their circumstances (for example \"NEET\" or \"free-school-meals\")." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -328,23 +344,23 @@ sg:ObservationShape a sh:NodeShape ;
             sh:order 0 ;
             sh:path sg:observationType ],
         [ sh:datatype xsd:dateTime ;
+            sh:description "The date at which this observation was made false (if now outdated)." ;
+            sh:maxCount 1 ;
+            sh:name "endDate" ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sg:endDate ],
+        [ sh:datatype xsd:dateTime ;
             sh:description "The date at which this observation was first true, as an ISO 8601 date-time." ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:name "startDate" ;
             sh:nodeKind sh:Literal ;
             sh:order 1 ;
-            sh:path sg:startDate ],
-        [ sh:datatype xsd:dateTime ;
-            sh:description "The date at which this observation was made false (if now outdated)." ;
-            sh:maxCount 1 ;
-            sh:name "endDate" ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path sg:endDate ] ;
+            sh:path sg:startDate ] ;
     sh:targetClass sg:Observation .
 
-sg:OrganisationShape a sh:NodeShape ;
+shapes:OrganisationShape a sh:NodeShape ;
     rdfs:comment "An organisation involved in the safeguarding or wellbeing of a person - for example a local authority, an NHS trust, a school, or an education authority. Aligns with the FHIR Organization resource." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -408,18 +424,11 @@ sg:OrganisationShape a sh:NodeShape ;
             sh:path sg:relatedService ] ;
     sh:targetClass sg:Organisation .
 
-sg:ProfessionalShape a sh:NodeShape ;
+shapes:ProfessionalShape a sh:NodeShape ;
     rdfs:comment "An individual acting in a formal role within an organisation who has responsibilities relating to a person's safety, wellbeing, care or support - for example undertaking assessments, creating and monitoring plans, or sharing information in a multi-agency context." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:boolean ;
-            sh:description "The professional's current working status." ;
-            sh:maxCount 1 ;
-            sh:name "status" ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path sg:workingStatus ],
-        [ sh:class sg:Identifier ;
+    sh:property [ sh:class sg:Identifier ;
             sh:description "Unique identifiers associated with the entity." ;
             sh:minCount 1 ;
             sh:name "identifier" ;
@@ -440,6 +449,13 @@ sg:ProfessionalShape a sh:NodeShape ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 4 ;
             sh:path sg:contact ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "The professional's current working status." ;
+            sh:maxCount 1 ;
+            sh:name "status" ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sg:workingStatus ],
         [ sh:class sg:Identifier ;
             sh:description "References (by Identifier) to Services associated with the entity." ;
             sh:name "relatedService" ;
@@ -462,7 +478,7 @@ sg:ProfessionalShape a sh:NodeShape ;
             sh:path sg:name ] ;
     sh:targetClass sg:Professional .
 
-sg:RelatedProfessionalShape a sh:NodeShape ;
+shapes:RelatedProfessionalShape a sh:NodeShape ;
     rdfs:comment "A typed reference to a Professional involved in a service episode or life event." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -482,7 +498,7 @@ sg:RelatedProfessionalShape a sh:NodeShape ;
             sh:path sg:involvement ] ;
     sh:targetClass sg:RelatedProfessional .
 
-sg:ServiceEpisodeShape a sh:NodeShape ;
+shapes:ServiceEpisodeShape a sh:NodeShape ;
     rdfs:comment "A bounded period during which an individual receives a defined service, intervention, or package of support from a service or professional. It has a recognisable start and end point, though duration may vary from a single contact to sustained involvement over time." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -511,23 +527,23 @@ sg:ServiceEpisodeShape a sh:NodeShape ;
             sh:name "outcome" ;
             sh:order 8 ;
             sh:path sg:episodeOutcome ],
-        [ sh:class sg:SubjectPerson ;
-            sh:description "References to the Person(s) the episode or life event concerns." ;
-            sh:minCount 1 ;
+        [ sh:class sg:Finding ;
+            sh:description "Observations or measurements made during the course of the episode." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 2 ;
-            sh:path sg:subjectPerson ],
+            sh:order 7 ;
+            sh:path sg:finding ],
         [ sh:class sg:Timing ;
             sh:description "Details about the timing of the episode." ;
             sh:minCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 5 ;
             sh:path sg:timeInformation ],
-        [ sh:class sg:Finding ;
-            sh:description "Observations or measurements made during the course of the episode." ;
+        [ sh:class sg:SubjectPerson ;
+            sh:description "References to the Person(s) the episode or life event concerns." ;
+            sh:minCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 7 ;
-            sh:path sg:finding ],
+            sh:order 2 ;
+            sh:path sg:subjectPerson ],
         [ sh:class sg:Identifier ;
             sh:description "References to the Services involved in the episode." ;
             sh:minCount 1 ;
@@ -549,7 +565,7 @@ sg:ServiceEpisodeShape a sh:NodeShape ;
             sh:path sg:relatedProfessional ] ;
     sh:targetClass sg:ServiceEpisode .
 
-sg:ServiceShape a sh:NodeShape ;
+shapes:ServiceShape a sh:NodeShape ;
     rdfs:comment "A service involved in the safeguarding or wellbeing of a person - the specific intervention or package of support delivered by one or more organisations (e.g. local authority social care, an emergency department, a general practice, or a school)." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -622,7 +638,7 @@ sg:ServiceShape a sh:NodeShape ;
             sh:path sg:relatedProfessional ] ;
     sh:targetClass sg:Service .
 
-sg:SubjectPersonShape a sh:NodeShape ;
+shapes:SubjectPersonShape a sh:NodeShape ;
     rdfs:comment "A typed reference to a Person involved in a service episode or life event." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -642,7 +658,7 @@ sg:SubjectPersonShape a sh:NodeShape ;
             sh:path sg:person ] ;
     sh:targetClass sg:SubjectPerson .
 
-sg:TimingShape a sh:NodeShape ;
+shapes:TimingShape a sh:NodeShape ;
     rdfs:comment "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -664,10 +680,4 @@ sg:TimingShape a sh:NodeShape ;
             sh:order 1 ;
             sh:path sg:startDateTime ] ;
     sh:targetClass sg:Timing .
-
-linkml:AnyShape a sh:NodeShape ;
-    rdfs:comment "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
-    sh:closed false ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:targetClass linkml:Any .
 

@@ -8,7 +8,7 @@
     "prc": "https://ns.socialcaredata.io/person-relationship-code#",
     "psc": "https://ns.socialcaredata.io/phenotypic-sex-code#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "ex": "https://example.org/person/",
+    "ex": "https://id.example.org/",
     "Address": {
       "@id": "p:Address",
       "@context": {

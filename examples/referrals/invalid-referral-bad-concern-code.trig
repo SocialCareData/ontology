@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/invalid-referral-bad-concern-code.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix con: <https://ns.socialcaredata.io/concern#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rft: <https://ns.socialcaredata.io/referrer-type#> .
+@prefix rt: <https://ns.socialcaredata.io/referral-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails ConcernDetail.concernType (sh:in)
+<https://example.socialcaredata.io/referrals-invalid-referral-bad-concern-code/0.1.0> {
+    ## Referral
+    <https://example.org/referrals/REF-INVALID-002> a ref:Referral ;
+        ref:concern [ a ref:ConcernDetail ;
+                ref:concernDescription "Uses a code removed from the concern list." ;
+                ref:concernType con:child.contextualRisk ] ;
+        ref:dateCompleted "2026-10-14T09:00:00+00:00"^^xsd:dateTime ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/referrals> ;
+                ref:value "REF-INVALID-002" ] ;
+        ref:recipient [ a ref:Identifier ;
+                ref:system <https://example.org/organisations> ;
+                ref:value "ORG-CSC-01" ] ;
+        ref:referrer [ a ref:ReferrerDetails ;
+                ref:referrerProfessionalId [ a ref:Identifier ;
+                        ref:system <https://example.org/professionals> ;
+                        ref:value "PROF-001" ] ;
+                ref:referrerType rft:Professional ] ;
+        ref:subject [ a ref:IntakePerson ;
+                ref:isAwareOfReferral true ;
+                ref:name [ a ref:Name ;
+                        ref:familyName "Doe" ;
+                        ref:givenName "Jane" ] ] ;
+        ref:type rt:ChildSafeguarding .
+}

@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/placements/expectations.json in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix ex: <https://id.example.org/> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
+@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix pl: <https://ns.socialcaredata.io/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
+@prefix sct: <https://test.socialcaredata.io/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sht: <http://www.w3.org/ns/shacl-test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: SHACL tests for the placements examples
+<https://test.socialcaredata.io/placements/0.1.0> {
+    ## Property
+    sct:validatorExample a rdf:Property ;
+        rdfs:label "validator example" ;
+        rdfs:comment "Whether the test's data graph is offered as an example on the Social Care Data validator page." ;
+        rdfs:range xsd:boolean .
+
+    ## Manifest
+    <https://test.socialcaredata.io/placements> a mf:Manifest ;
+        rdfs:label "SHACL tests for the placements examples" ;
+        dc:subject pl:placements ;
+        rdfs:comment "CSV examples are not included: they are tested through their CSVW metadata by data-standard-validator." ;
+        mf:entries ( [ a sht:Validate ;
+                    rdfs:label "invalid-bad-enum.jsonld fails PlacementRequirements.needsAssessmentMethod (sh:in); PlacementRequirements.pets (sh:in); PlacementRequirements.specificCommunicationRequirement (sh:in); RiskAssessment.riskSelfHarm (sh:in)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-invalid-bad-enum/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "invalid-bad-enum" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-002/risk> ;
+                                    sh:resultPath pl:riskSelfHarm ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value rl:Severe ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-002/requirements> ;
+                                    sh:resultPath pl:specificCommunicationRequirement ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value <https://ns.socialcaredata.io/communication-need#XYZ> ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-002/requirements> ;
+                                    sh:resultPath pl:pets ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value pa:MaybePets ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-002/requirements> ;
+                                    sh:resultPath pl:needsAssessmentMethod ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value nam:BERRIxx ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-cost-out-of-range.jsonld fails ActualPlacement.totalWeeklyCost (sh:minInclusive)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-invalid-cost-out-of-range/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "invalid-cost-out-of-range" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-004/actual> ;
+                                    sh:resultPath pl:totalWeeklyCost ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinInclusiveConstraintComponent ;
+                                    sh:value 50.0 ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-required.jsonld fails Placement.riskAssessment (sh:minCount); PlacementAvailability.uascStatus (sh:minCount); PlacementRequirements.needsAssessmentMethod (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-invalid-missing-required/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "invalid-missing-required" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:INVALID-001 ;
+                                    sh:resultPath pl:riskAssessment ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-001/availability> ;
+                                    sh:resultPath pl:uascStatus ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-001/requirements> ;
+                                    sh:resultPath pl:needsAssessmentMethod ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-negative-cost.jsonld fails ActualPlacement.totalWeeklyCost (sh:minInclusive)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-invalid-negative-cost/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "invalid-negative-cost" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-005/actual> ;
+                                    sh:resultPath pl:totalWeeklyCost ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinInclusiveConstraintComponent ;
+                                    sh:value -1800.00 ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-placement.jsonld fails ActualPlacement.placementStartDate (sh:datatype); PlacementAvailability.uascStatus (sh:minCount); PlacementRequirements.pets (sh:in)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-invalid-placement/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "invalid-placement" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/ABCD2012-001/availability> ;
+                                    sh:resultPath pl:uascStatus ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/ABCD2012-001/requirements> ;
+                                    sh:resultPath pl:pets ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value pa:Maybe ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/ABCD2012-001/actual> ;
+                                    sh:resultPath pl:placementStartDate ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                                    sh:value "21/03/2024"^^xsd:date ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "invalid-postcode.jsonld fails ActualPlacement.placementLocation (sh:pattern)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-invalid-postcode/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "invalid-postcode" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/INVALID-003/actual> ;
+                                    sh:resultPath pl:placementLocation ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                                    sh:value "NOT A POSTCODE" ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "valid-placement-full.jsonld conforms to placements-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-valid-placement-full/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "valid-placement-full" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-placement.jsonld conforms to placements-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/placements-valid-placement/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ] ;
+                    mf:name "valid-placement" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] ) .
+}

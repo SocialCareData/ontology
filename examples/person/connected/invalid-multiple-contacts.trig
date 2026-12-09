@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/invalid-multiple-contacts.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+
+
+## Graph: fails Person.contact (sh:maxCount)
+<https://example.socialcaredata.io/person-connected-invalid-multiple-contacts/0.1.0> {
+    ## Person
+    ex:person-connected-9100000006 a p:Person ;
+        p:contact [ a p:Contact ;
+                p:contactName "Home" ;
+                p:email "sam.brown@example.org" ;
+                p:telephone "+44 20 7946 0200" ],
+            [ a p:Contact ;
+                p:contactName "Work" ;
+                p:email "sam.brown@work.example.org" ;
+                p:telephone "+44 20 7946 0201" ] ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9100000006" ] ;
+        p:name [ a p:Name ;
+                p:familyName "Brown" ;
+                p:givenName "Sam" ;
+                p:use nuc:Official ] .
+}

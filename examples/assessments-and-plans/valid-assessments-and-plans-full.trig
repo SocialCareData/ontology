@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/assessments-and-plans/valid-assessments-and-plans-full.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix act: <https://ns.socialcaredata.io/care-actor-type#> .
+@prefix ap: <https://ns.socialcaredata.io/> .
+@prefix apc: <https://ns.socialcaredata.io/care-outcome-type#> .
+@prefix cds: <https://ns.socialcaredata.io/care-document-status#> .
+@prefix ex: <https://id.example.org/> .
+@prefix qc: <https://ns.socialcaredata.io/question-category#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to assessments-and-plans-standard-shape.ttl
+<https://example.socialcaredata.io/assessments-and-plans-valid-assessments-and-plans-full/0.1.0> {
+    ## CareNeedsAssessment
+    ex:assessment-001 a ap:CareNeedsAssessment ;
+        ap:advocateRequired false ;
+        ap:assessmentQuestion [ a ap:CareAssessmentQuestion ;
+                ap:answer "Yes" ;
+                ap:answerType <https://ns.socialcaredata.io/answer-type#Boolean> ;
+                ap:category qc:Housing ;
+                ap:questionId "STAT-HOUSING-01" ;
+                ap:questionText "Does the person live alone?" ;
+                ap:required true ],
+            [ a ap:CareAssessmentQuestion ;
+                ap:answer "No - requires assistance preparing hot meals due to limited mobility." ;
+                ap:answerType <https://ns.socialcaredata.io/answer-type#String> ;
+                ap:category qc:CANutrition ;
+                ap:questionId "CA-NUTRITION-01" ;
+                ap:questionText "Care act: Managing and maintaining nutrition. Does the person currently achieve this outcome?" ;
+                ap:required true ],
+            [ a ap:CareAssessmentQuestion ;
+                ap:answer "Fully social care funded" ;
+                ap:answerType <https://ns.socialcaredata.io/answer-type#Enum> ;
+                ap:category qc:Finance ;
+                ap:questionId "STAT-FINANCE-01" ;
+                ap:questionText "What is the client’s (potential) funding status?" ;
+                ap:required true ],
+            [ a ap:CareAssessmentQuestion ;
+                ap:answer "Eligible needs identified" ;
+                ap:answerType <https://ns.socialcaredata.io/answer-type#Enum> ;
+                ap:category qc:Eligibility ;
+                ap:questionId "CA-ELIGIBILITY-01" ;
+                ap:questionText "Have eligible needs been identified, according to the Care Act 2014?" ;
+                ap:required true ] ;
+        ap:capacityToCompleteAssessment true ;
+        ap:consentToInformationSharing true ;
+        ap:dateCompleted "2026-08-11T14:30:00+00:00"^^xsd:dateTime ;
+        ap:identifier [ a ap:Identifier ;
+                ap:system <https://example.org/Id/assessment> ;
+                ap:value "ASS-2026-001" ] ;
+        ap:personId [ a ap:Identifier ;
+                ap:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                ap:value "9434765919" ] ;
+        ap:planId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/plan> ;
+                ap:value "PLAN-2026-001" ] ;
+        ap:professionalId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/registration> ;
+                ap:value "SW-10293" ] ;
+        ap:review [ a ap:Review ;
+                ap:isReview true ;
+                ap:previousId [ a ap:Identifier ;
+                        ap:system <https://example.org/Id/assessment> ;
+                        ap:value "ASS-2025-014" ] ] ;
+        ap:serviceEpisodeId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/episode> ;
+                ap:value "EP-2026-0001" ] ;
+        ap:status cds:active .
+
+    ## CarePlan
+    ex:plan-001 a ap:CarePlan ;
+        ap:advocateRequired false ;
+        ap:assessmentId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/assessment> ;
+                ap:value "ASS-2026-001" ] ;
+        ap:capacityToCompleteAssessment true ;
+        ap:careComponent [ a ap:CareComponent ;
+                ap:activity [ a ap:CareActivity ;
+                        ap:activityDescription "Deliver hot meals daily at lunchtime." ;
+                        ap:directPayment false ;
+                        ap:outcome apc:CANutrition ] ;
+                ap:actor [ a ap:CareActor ;
+                        ap:actorId [ a ap:Identifier ;
+                                ap:system <https://example.org/Id/service> ;
+                                ap:value "SRV-MEALS-001" ] ;
+                        ap:actorType act:ProfessionalServices ] ;
+                ap:time [ a ap:Timing ;
+                        ap:endDateTime "2027-02-12T12:00:00+00:00"^^xsd:dateTime ;
+                        ap:frequency "\"Daily\""^^rdf:JSON ;
+                        ap:startDateTime "2026-08-12T12:00:00+00:00"^^xsd:dateTime ] ] ;
+        ap:consentToInformationSharing true ;
+        ap:dateCompleted "2026-08-11T14:45:00+00:00"^^xsd:dateTime ;
+        ap:identifier [ a ap:Identifier ;
+                ap:system <https://example.org/Id/plan> ;
+                ap:value "PLAN-2026-001" ] ;
+        ap:personId [ a ap:Identifier ;
+                ap:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                ap:value "9434765919" ] ;
+        ap:professionalId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/registration> ;
+                ap:value "SW-10293" ] ;
+        ap:review [ a ap:Review ;
+                ap:isReview true ;
+                ap:previousId [ a ap:Identifier ;
+                        ap:system <https://example.org/Id/plan> ;
+                        ap:value "PLAN-2025-009" ] ] ;
+        ap:serviceEpisodeId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/episode> ;
+                ap:value "EP-2026-0001" ] ;
+        ap:status cds:active .
+}

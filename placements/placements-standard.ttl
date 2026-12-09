@@ -9,12 +9,14 @@
 @prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
 @prefix pav: <http://purl.org/pav/> .
 @prefix pl: <https://ns.socialcaredata.io/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix psr: <https://ns.socialcaredata.io/placement-source#> .
 @prefix pt: <https://ns.socialcaredata.io/placement-type#> .
 @prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rl: <https://ns.socialcaredata.io/risk-level#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
@@ -1078,5 +1080,17 @@ pl:placements a owl:Ontology ;
     dct:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
     dct:title "Children's Social Care Placements Data Model" ;
     pav:version "2.0.0" ;
-    skos:definition "A single LinkML data model for Children's Social Care Placements Standard." .
+    owl:versionIRI <https://ns.socialcaredata.io/placements/2.0.0> ;
+    skos:definition "A single LinkML data model for Children's Social Care Placements Standard." ;
+    prof:hasResource [ a prof:ResourceDescriptor ;
+            dct:conformsTo sh: ;
+            dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+            prof:hasArtifact <https://shapes.socialcaredata.io/placements/2.0.0> ;
+            prof:hasRole role:constraints ],
+        [ a prof:ResourceDescriptor ;
+            dct:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+            dct:format <https://www.iana.org/assignments/media-types/application/trig> ;
+            prof:hasArtifact <https://test.socialcaredata.io/placements/0.1.0> ;
+            prof:hasRole role:validation ] ;
+    sh:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> .
 

@@ -1,131 +1,247 @@
 {
-  "invalid-bad-boolean.csv": [
-    {
-      "row": 1,
-      "column": "dol",
-      "code": "bad-format"
-    },
-    {
-      "row": 1,
-      "column": "education_continuity",
-      "code": "bad-format"
-    }
-  ],
-  "invalid-bad-enum.jsonld": [
-    {
-      "focus": "PlacementRequirements",
-      "path": "needsAssessmentMethod",
-      "constraint": "sh:in"
-    },
-    {
-      "focus": "PlacementRequirements",
-      "path": "pets",
-      "constraint": "sh:in"
-    },
-    {
-      "focus": "PlacementRequirements",
-      "path": "specificCommunicationRequirement",
-      "constraint": "sh:in"
-    },
-    {
-      "focus": "RiskAssessment",
-      "path": "riskSelfHarm",
-      "constraint": "sh:in"
-    }
-  ],
-  "invalid-bad-label.csv": [
-    {
-      "row": 1,
-      "column": "can_child_live_with_pets",
-      "code": "value-not-allowed"
-    },
-    {
-      "row": 1,
-      "column": "cultural_needs",
-      "code": "value-not-allowed"
-    }
-  ],
-  "invalid-cost-out-of-range.jsonld": [
-    {
-      "focus": "ActualPlacement",
-      "path": "totalWeeklyCost",
-      "constraint": "sh:minInclusive"
-    }
-  ],
-  "invalid-missing-column.csv": [
-    {
-      "row": 0,
-      "code": "csv-column-missing"
-    },
-    {
-      "row": 1,
-      "column": "placement_type",
-      "code": "required-field-missing"
-    }
-  ],
-  "invalid-missing-required.jsonld": [
-    {
-      "focus": "Placement",
-      "path": "riskAssessment",
-      "constraint": "sh:minCount"
-    },
-    {
-      "focus": "PlacementAvailability",
-      "path": "uascStatus",
-      "constraint": "sh:minCount"
-    },
-    {
-      "focus": "PlacementRequirements",
-      "path": "needsAssessmentMethod",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-negative-cost.jsonld": [
-    {
-      "focus": "ActualPlacement",
-      "path": "totalWeeklyCost",
-      "constraint": "sh:minInclusive"
-    }
-  ],
-  "invalid-placement.csv": [
-    {
-      "row": 1,
-      "column": "can_child_live_with_pets",
-      "code": "value-not-allowed"
-    },
-    {
-      "row": 1,
-      "column": "placement_start_date",
-      "code": "bad-format"
-    },
-    {
-      "row": 1,
-      "column": "placement_type",
-      "code": "required-field-missing"
-    }
-  ],
-  "invalid-placement.jsonld": [
-    {
-      "focus": "ActualPlacement",
-      "path": "placementStartDate",
-      "constraint": "sh:datatype"
-    },
-    {
-      "focus": "PlacementAvailability",
-      "path": "uascStatus",
-      "constraint": "sh:minCount"
-    },
-    {
-      "focus": "PlacementRequirements",
-      "path": "pets",
-      "constraint": "sh:in"
-    }
-  ],
-  "invalid-postcode.jsonld": [
-    {
-      "focus": "ActualPlacement",
-      "path": "placementLocation",
-      "constraint": "sh:pattern"
-    }
-  ]
+  "invalid-bad-boolean.csv": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "row": 1,
+        "column": "dol",
+        "code": "bad-format"
+      },
+      {
+        "row": 1,
+        "column": "education_continuity",
+        "code": "bad-format"
+      }
+    ]
+  },
+  "invalid-bad-enum.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "PlacementRequirements",
+        "path": "needsAssessmentMethod",
+        "constraint": "sh:in",
+        "focusNode": "ex:INVALID-002/requirements",
+        "resultPath": "pl:needsAssessmentMethod",
+        "value": {
+          "@id": "nam:BERRIxx"
+        }
+      },
+      {
+        "focus": "PlacementRequirements",
+        "path": "pets",
+        "constraint": "sh:in",
+        "focusNode": "ex:INVALID-002/requirements",
+        "resultPath": "pl:pets",
+        "value": {
+          "@id": "pa:MaybePets"
+        }
+      },
+      {
+        "focus": "PlacementRequirements",
+        "path": "specificCommunicationRequirement",
+        "constraint": "sh:in",
+        "focusNode": "ex:INVALID-002/requirements",
+        "resultPath": "pl:specificCommunicationRequirement",
+        "value": {
+          "@id": "pl:communication-need#XYZ"
+        }
+      },
+      {
+        "focus": "RiskAssessment",
+        "path": "riskSelfHarm",
+        "constraint": "sh:in",
+        "focusNode": "ex:INVALID-002/risk",
+        "resultPath": "pl:riskSelfHarm",
+        "value": {
+          "@id": "rl:Severe"
+        }
+      }
+    ]
+  },
+  "invalid-bad-label.csv": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "row": 1,
+        "column": "can_child_live_with_pets",
+        "code": "value-not-allowed"
+      },
+      {
+        "row": 1,
+        "column": "cultural_needs",
+        "code": "value-not-allowed"
+      }
+    ]
+  },
+  "invalid-cost-out-of-range.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "ActualPlacement",
+        "path": "totalWeeklyCost",
+        "constraint": "sh:minInclusive",
+        "focusNode": "ex:INVALID-004/actual",
+        "resultPath": "pl:totalWeeklyCost",
+        "value": {
+          "@value": "50",
+          "@type": "xsd:decimal"
+        }
+      }
+    ]
+  },
+  "invalid-missing-column.csv": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "row": 0,
+        "code": "csv-column-missing"
+      },
+      {
+        "row": 1,
+        "column": "placement_type",
+        "code": "required-field-missing"
+      }
+    ]
+  },
+  "invalid-missing-required.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Placement",
+        "path": "riskAssessment",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:INVALID-001",
+        "resultPath": "pl:riskAssessment"
+      },
+      {
+        "focus": "PlacementAvailability",
+        "path": "uascStatus",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:INVALID-001/availability",
+        "resultPath": "pl:uascStatus"
+      },
+      {
+        "focus": "PlacementRequirements",
+        "path": "needsAssessmentMethod",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:INVALID-001/requirements",
+        "resultPath": "pl:needsAssessmentMethod"
+      }
+    ]
+  },
+  "invalid-negative-cost.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "ActualPlacement",
+        "path": "totalWeeklyCost",
+        "constraint": "sh:minInclusive",
+        "focusNode": "ex:INVALID-005/actual",
+        "resultPath": "pl:totalWeeklyCost",
+        "value": {
+          "@value": "-1800.00",
+          "@type": "xsd:decimal"
+        }
+      }
+    ]
+  },
+  "invalid-placement.csv": {
+    "conforms": false,
+    "validatorExample": true,
+    "violations": [
+      {
+        "row": 1,
+        "column": "can_child_live_with_pets",
+        "code": "value-not-allowed"
+      },
+      {
+        "row": 1,
+        "column": "placement_start_date",
+        "code": "bad-format"
+      },
+      {
+        "row": 1,
+        "column": "placement_type",
+        "code": "required-field-missing"
+      }
+    ]
+  },
+  "invalid-placement.jsonld": {
+    "conforms": false,
+    "validatorExample": true,
+    "violations": [
+      {
+        "focus": "ActualPlacement",
+        "path": "placementStartDate",
+        "constraint": "sh:datatype",
+        "focusNode": "ex:ABCD2012-001/actual",
+        "resultPath": "pl:placementStartDate",
+        "value": {
+          "@value": "21/03/2024",
+          "@type": "xsd:date"
+        }
+      },
+      {
+        "focus": "PlacementAvailability",
+        "path": "uascStatus",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:ABCD2012-001/availability",
+        "resultPath": "pl:uascStatus"
+      },
+      {
+        "focus": "PlacementRequirements",
+        "path": "pets",
+        "constraint": "sh:in",
+        "focusNode": "ex:ABCD2012-001/requirements",
+        "resultPath": "pl:pets",
+        "value": {
+          "@id": "pa:Maybe"
+        }
+      }
+    ]
+  },
+  "invalid-postcode.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "ActualPlacement",
+        "path": "placementLocation",
+        "constraint": "sh:pattern",
+        "focusNode": "ex:INVALID-003/actual",
+        "resultPath": "pl:placementLocation",
+        "value": {
+          "@value": "NOT A POSTCODE"
+        }
+      }
+    ]
+  },
+  "valid-placement-full.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  },
+  "valid-placement.csv": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  },
+  "valid-placement.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  },
+  "valid-placements-several-rows.csv": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  }
 }

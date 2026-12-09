@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/assessments-and-plans/expectations.json in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ap: <https://ns.socialcaredata.io/> .
+@prefix cds: <https://ns.socialcaredata.io/care-document-status#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix ex: <https://id.example.org/> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sct: <https://test.socialcaredata.io/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sht: <http://www.w3.org/ns/shacl-test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: SHACL tests for the assessments-and-plans examples
+<https://test.socialcaredata.io/assessments-and-plans/0.1.0> {
+    ## Manifest
+    <https://test.socialcaredata.io/assessments-and-plans> a mf:Manifest ;
+        rdfs:label "SHACL tests for the assessments-and-plans examples" ;
+        dc:subject ap:assessments-and-plans ;
+        mf:entries ( [ a sht:Validate ;
+                    rdfs:label "invalid-assessment-missing-personId.jsonld fails CareNeedsAssessment.personId (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/assessments-and-plans-invalid-assessment-missing-personId/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/assessments-and-plans/1.0.0> ] ;
+                    mf:name "invalid-assessment-missing-personId" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:invalid-assessment-001 ;
+                                    sh:resultPath ap:personId ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-assessments-and-plans.jsonld fails CareNeedsAssessment.consentToInformationSharing (sh:minCount); CareNeedsAssessment.status (sh:in); CarePlan.dateCompleted (sh:datatype)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/assessments-and-plans-invalid-assessments-and-plans/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/assessments-and-plans/1.0.0> ] ;
+                    mf:name "invalid-assessments-and-plans" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:plan-001 ;
+                                    sh:resultPath ap:dateCompleted ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                                    sh:value "11/08/2026"^^xsd:dateTime ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode ex:assessment-001 ;
+                                    sh:resultPath ap:status ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value cds:in-progress ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode ex:assessment-001 ;
+                                    sh:resultPath ap:consentToInformationSharing ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-assessments-and-plans-full.jsonld conforms to assessments-and-plans-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/assessments-and-plans-valid-assessments-and-plans-full/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/assessments-and-plans/1.0.0> ] ;
+                    mf:name "valid-assessments-and-plans-full" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-assessments-and-plans.jsonld conforms to assessments-and-plans-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/assessments-and-plans-valid-assessments-and-plans/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/assessments-and-plans/1.0.0> ] ;
+                    mf:name "valid-assessments-and-plans" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] ) .
+
+    ## Property
+    sct:validatorExample a rdf:Property ;
+        rdfs:label "validator example" ;
+        rdfs:comment "Whether the test's data graph is offered as an example on the Social Care Data validator page." ;
+        rdfs:range xsd:boolean .
+}

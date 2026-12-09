@@ -1,26 +1,59 @@
 {
-  "invalid-assessment-missing-personId.jsonld": [
-    {
-      "focus": "CareNeedsAssessment",
-      "path": "personId",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-assessments-and-plans.jsonld": [
-    {
-      "focus": "CareNeedsAssessment",
-      "path": "consentToInformationSharing",
-      "constraint": "sh:minCount"
-    },
-    {
-      "focus": "CareNeedsAssessment",
-      "path": "status",
-      "constraint": "sh:in"
-    },
-    {
-      "focus": "CarePlan",
-      "path": "dateCompleted",
-      "constraint": "sh:datatype"
-    }
-  ]
+  "invalid-assessment-missing-personId.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "CareNeedsAssessment",
+        "path": "personId",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:invalid-assessment-001",
+        "resultPath": "ap:personId"
+      }
+    ]
+  },
+  "invalid-assessments-and-plans.jsonld": {
+    "conforms": false,
+    "validatorExample": true,
+    "violations": [
+      {
+        "focus": "CareNeedsAssessment",
+        "path": "consentToInformationSharing",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:assessment-001",
+        "resultPath": "ap:consentToInformationSharing"
+      },
+      {
+        "focus": "CareNeedsAssessment",
+        "path": "status",
+        "constraint": "sh:in",
+        "focusNode": "ex:assessment-001",
+        "resultPath": "ap:status",
+        "value": {
+          "@id": "cds:in-progress"
+        }
+      },
+      {
+        "focus": "CarePlan",
+        "path": "dateCompleted",
+        "constraint": "sh:datatype",
+        "focusNode": "ex:plan-001",
+        "resultPath": "ap:dateCompleted",
+        "value": {
+          "@value": "11/08/2026",
+          "@type": "xsd:dateTime"
+        }
+      }
+    ]
+  },
+  "valid-assessments-and-plans-full.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  },
+  "valid-assessments-and-plans.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  }
 }

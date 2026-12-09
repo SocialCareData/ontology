@@ -1,96 +1,193 @@
 {
-  "invalid-bad-accuracy-indicator.jsonld": [
-    {
-      "focus": "PartialDate",
-      "path": "accuracyIndicator",
-      "constraint": "sh:pattern"
-    }
-  ],
-  "invalid-bad-gender.jsonld": [
-    {
-      "focus": "Person",
-      "path": "genderCode",
-      "constraint": "sh:in"
-    }
-  ],
-  "invalid-bad-postcode.jsonld": [
-    {
-      "focus": "Address",
-      "path": "postcode",
-      "constraint": "sh:pattern"
-    }
-  ],
-  "invalid-missing-address.jsonld": [
-    {
-      "focus": "Person",
-      "path": "address",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-missing-dateOfBirth.jsonld": [
-    {
-      "focus": "Person",
-      "path": "dateOfBirth",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-missing-ethnicityCode.jsonld": [
-    {
-      "focus": "Person",
-      "path": "ethnicityCode",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-missing-genderCode.jsonld": [
-    {
-      "focus": "Person",
-      "path": "genderCode",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-missing-identifier.jsonld": [
-    {
-      "focus": "Person",
-      "path": "identifier",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-missing-isDeceased.jsonld": [
-    {
-      "focus": "Person",
-      "path": "isDeceased",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-missing-name.jsonld": [
-    {
-      "focus": "Person",
-      "path": "name",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-name-missing-parts.jsonld": [
-    {
-      "focus": "Name",
-      "path": "givenName",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-subject-of-care.jsonld": [
-    {
-      "focus": "Address",
-      "path": "postcode",
-      "constraint": "sh:pattern"
-    },
-    {
-      "focus": "Person",
-      "path": "genderCode",
-      "constraint": "sh:in"
-    },
-    {
-      "focus": "Person",
-      "path": "isDeceased",
-      "constraint": "sh:minCount"
-    }
-  ]
+  "invalid-bad-accuracy-indicator.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "PartialDate",
+        "path": "accuracyIndicator",
+        "constraint": "sh:pattern",
+        "resultPath": "p:accuracyIndicator",
+        "value": {
+          "@value": "ABC"
+        }
+      }
+    ]
+  },
+  "invalid-bad-gender.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "genderCode",
+        "constraint": "sh:in",
+        "focusNode": "ex:person-9011234567",
+        "resultPath": "p:genderCode",
+        "value": {
+          "@id": "gc:7"
+        }
+      }
+    ]
+  },
+  "invalid-bad-postcode.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Address",
+        "path": "postcode",
+        "constraint": "sh:pattern",
+        "resultPath": "p:postcode",
+        "value": {
+          "@value": "NOT A POSTCODE"
+        }
+      }
+    ]
+  },
+  "invalid-missing-address.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "address",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-9006789012",
+        "resultPath": "p:address"
+      }
+    ]
+  },
+  "invalid-missing-dateOfBirth.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "dateOfBirth",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-9004567890",
+        "resultPath": "p:dateOfBirth"
+      }
+    ]
+  },
+  "invalid-missing-ethnicityCode.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "ethnicityCode",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-9008901234",
+        "resultPath": "p:ethnicityCode"
+      }
+    ]
+  },
+  "invalid-missing-genderCode.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "genderCode",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-9007890123",
+        "resultPath": "p:genderCode"
+      }
+    ]
+  },
+  "invalid-missing-identifier.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "identifier",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-missing-identifier",
+        "resultPath": "p:identifier"
+      }
+    ]
+  },
+  "invalid-missing-isDeceased.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "isDeceased",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-9005678901",
+        "resultPath": "p:isDeceased"
+      }
+    ]
+  },
+  "invalid-missing-name.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "name",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-9003456789",
+        "resultPath": "p:name"
+      }
+    ]
+  },
+  "invalid-name-missing-parts.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Name",
+        "path": "givenName",
+        "constraint": "sh:minCount",
+        "resultPath": "p:givenName"
+      }
+    ]
+  },
+  "invalid-subject-of-care.jsonld": {
+    "conforms": false,
+    "validatorExample": true,
+    "violations": [
+      {
+        "focus": "Address",
+        "path": "postcode",
+        "constraint": "sh:pattern",
+        "resultPath": "p:postcode",
+        "value": {
+          "@value": "AB1"
+        }
+      },
+      {
+        "focus": "Person",
+        "path": "genderCode",
+        "constraint": "sh:in",
+        "focusNode": "ex:person-9001234567",
+        "resultPath": "p:genderCode",
+        "value": {
+          "@id": "gc:7"
+        }
+      },
+      {
+        "focus": "Person",
+        "path": "isDeceased",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-9001234567",
+        "resultPath": "p:isDeceased"
+      }
+    ]
+  },
+  "valid-subject-of-care-full.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  },
+  "valid-subject-of-care.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  }
 }

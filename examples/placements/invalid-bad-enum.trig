@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/placements/invalid-bad-enum.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix ex: <https://id.example.org/> .
+@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
+@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
+@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix pl: <https://ns.socialcaredata.io/> .
+@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
+@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
+@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
+@prefix uasc: <https://ns.socialcaredata.io/uasc-status#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
+
+
+## Graph: fails PlacementRequirements.needsAssessmentMethod (sh:in); PlacementRequirements.pets (sh:in); PlacementRequirements.specificCommunicationRequirement (sh:in); RiskAssessment.riskSelfHarm (sh:in)
+<https://example.socialcaredata.io/placements-invalid-bad-enum/0.1.0> {
+    ## Placement
+    ex:INVALID-002 a pl:Placement ;
+        pl:childId "INVALID002" ;
+        pl:placementAvailability <https://id.example.org/INVALID-002/availability> ;
+        pl:placementRecommendation <https://id.example.org/INVALID-002/recommendation> ;
+        pl:placementRequirements <https://id.example.org/INVALID-002/requirements> ;
+        pl:qualityAssurance <https://id.example.org/INVALID-002/qa> ;
+        pl:riskAssessment <https://id.example.org/INVALID-002/risk> .
+
+    ## PlacementAvailability
+    <https://id.example.org/INVALID-002/availability> a pl:PlacementAvailability ;
+        pl:neededBy pu:Today ;
+        pl:placementId "PLC-INVALID-002" ;
+        pl:uascStatus uasc:No .
+
+    ## QualityAssurance
+    <https://id.example.org/INVALID-002/qa> a pl:QualityAssurance ;
+        pl:costDate "2024-03-25"^^xsd:date ;
+        pl:placementDateAdmin "2024-03-21"^^xsd:date ;
+        pl:placementOfficerName "Beth Green" ;
+        pl:referralDate "2024-02-12"^^xsd:date .
+
+    ## PlacementRecommendation
+    <https://id.example.org/INVALID-002/recommendation> a pl:PlacementRecommendation ;
+        pl:fosterCareSuitability sl:Preferred ;
+        pl:residentialCareSuitability sl:NotSpecified ;
+        pl:supportedAccommodationSuitability sl:NotSpecified .
+
+    ## PlacementRequirements
+    <https://id.example.org/INVALID-002/requirements> a pl:PlacementRequirements ;
+        pl:communicationNeeds yns:NotSpecified ;
+        pl:culturalNeeds cln:NotRequired ;
+        pl:homeAdaptationRequired false ;
+        pl:livingCompanions la:NoPreference ;
+        pl:needsAssessmentMethod nam:BERRIxx ;
+        pl:pets pa:MaybePets ;
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#XYZ> .
+
+    ## RiskAssessment
+    <https://id.example.org/INVALID-002/risk> a pl:RiskAssessment ;
+        pl:riskCriminalExploitation rl:NoKnownRisk ;
+        pl:riskDrugAlcohol rl:NoKnownRisk ;
+        pl:riskEatingDisorder rl:NoKnownRisk ;
+        pl:riskMissing rl:NoKnownRisk ;
+        pl:riskSelfHarm rl:Severe ;
+        pl:riskSexualExploitation rl:NoKnownRisk ;
+        pl:riskToOthersAnimals rl:NoKnownRisk ;
+        pl:riskToOthersCriminal rl:NoKnownRisk ;
+        pl:riskToOthersFire rl:NoKnownRisk ;
+        pl:riskToOthersPhysical rl:NoKnownRisk ;
+        pl:riskToOthersSexual rl:NoKnownRisk .
+}

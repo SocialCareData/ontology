@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from person/person-connected.ttl - itself generated from the LinkML schemas in
+# SocialCareData/standard by build_ontology.py - do not edit.
+
+## Namespaces
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+
+## Graph: Person Standard - Connected Person profile 1.0.0
+<https://ns.socialcaredata.io/person-connected/0.1.0> {
+    ## Ontology
+    p:person-connected a owl:Ontology ;
+        rdfs:label "person-connected" ;
+        dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+        dcterms:title "Person Standard - Connected Person profile" ;
+        pav:version "1.0.0" ;
+        owl:imports p:person ;
+        owl:versionIRI <https://ns.socialcaredata.io/person-connected/1.0.0> ;
+        skos:definition """Conformance profile for a p:Person who is recorded as *connected* to a subject of care (e.g. a family member, friend, or other related individual). Imports the shared core (person-standard.yaml) and redefines Person so that all demographic data is optional and only a Name is mandatory. A connected person carries at most one Contact and at most one relatedPerson reference. Sub-entity shapes and controlled vocabularies are inherited unchanged from the core.
+SHACL generated from this file is the LinkML equivalent of the hand-written manual-person-connected-shacl-shape.ttl.""" ;
+        prof:hasResource [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo sh: ;
+                dcterms:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+                prof:hasArtifact <https://shapes.socialcaredata.io/person-connected/1.0.0> ;
+                prof:hasRole role:constraints ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/person-connected/0.1.0> ;
+                prof:hasRole role:validation ] ;
+        sh:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> .
+
+    ## Class
+    p:Person a owl:Class ;
+        rdfs:label "Person" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:isDeceased ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:aboutMe ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:deceasedDate ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:genderCode ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:sexCode ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty p:name ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:dateOfBirth ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:ethnicityCode ] ;
+        skos:definition "A person recorded as connected to a subject of care. All demographic data is optional; only a Name is mandatory." ;
+        skos:exactMatch p:Person ;
+        skos:inScheme p:person-connected .
+}

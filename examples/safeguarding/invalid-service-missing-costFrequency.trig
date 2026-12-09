@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/safeguarding/invalid-service-missing-costFrequency.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+@prefix svc: <https://ns.socialcaredata.io/service-code#> .
+
+
+## Graph: fails Service.costFrequency (sh:minCount)
+<https://example.socialcaredata.io/safeguarding-invalid-service-missing-costFrequency/0.1.0> {
+    ## Service
+    ex:svc-no-cost-frequency a sg:Service ;
+        sg:contact [ a sg:Contact ;
+                sg:email "contact@example.org" ] ;
+        sg:entityName "Children's Social Care - Referral & Assessment" ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:serviceType svc:SocialWorkerSupport .
+}

@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from social-care.ttl - itself generated from the LinkML schemas in
+# SocialCareData/standard by build_ontology.py - do not edit.
+
+## Namespaces
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix sc: <https://ns.socialcaredata.io/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+
+## Graph: Social Care Ontology 0.1.0
+<https://ns.socialcaredata.io/0.1.0> {
+    ## Ontology
+    sc: a owl:Ontology ;
+        rdfs:label "social-care-ontology" ;
+        dcterms:hasPart sc:assessments-and-plans,
+            sc:common,
+            sc:person,
+            sc:person-connected,
+            sc:person-subject-of-care,
+            sc:placements,
+            sc:referrals,
+            sc:safeguarding ;
+        dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+        dcterms:title "Social Care Ontology" ;
+        pav:version "0.1.0" ;
+        owl:imports <https://raw.githubusercontent.com/SocialCareData/ontology/main/assessments-and-plans/assessments-and-plans-standard.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/common/common.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/person/person-subject-of-care.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/placements/placements-standard.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/referrals/referrals-standard.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/safeguarding/safeguarding-standard.ttl> ;
+        owl:versionIRI sc:0.1.0 ;
+        skos:definition """The Social Care ontology. It has no classes or slots of its own; it composes the independently-versioned modules - common, person, placements, safeguarding, assessments-and-plans, and referrals - into a single ontology under one flat namespace (https://ns.socialcaredata.io/).
+Each module is authored and versioned on its own cadence; a MAIS release pins a compatible set of module versions (see manifest.yaml) and is generated from this file.""" ;
+        prof:hasResource [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/person-connected/0.1.0> ;
+                prof:hasRole role:validation ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/assessments-and-plans/0.1.0> ;
+                prof:hasRole role:validation ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/safeguarding/0.1.0> ;
+                prof:hasRole role:validation ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/person-subject-of-care/0.1.0> ;
+                prof:hasRole role:validation ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/placements/0.1.0> ;
+                prof:hasRole role:validation ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo sh: ;
+                dcterms:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+                prof:hasArtifact <https://shapes.socialcaredata.io/0.1.0> ;
+                prof:hasRole role:constraints ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/referrals/0.1.0> ;
+                prof:hasRole role:validation ] ;
+        sh:shapesGraph <https://shapes.socialcaredata.io/0.1.0> .
+
+    sc:assessments-and-plans pav:version "1.0.0" .
+
+    sc:common pav:version "1.0.0" .
+
+    sc:person pav:version "1.0.0" .
+
+    sc:person-connected pav:version "1.0.0" .
+
+    sc:person-subject-of-care pav:version "1.0.0" .
+
+    sc:placements pav:version "2.0.0" .
+
+    sc:referrals pav:version "1.0.0" .
+
+    sc:safeguarding pav:version "1.1.0" .
+}

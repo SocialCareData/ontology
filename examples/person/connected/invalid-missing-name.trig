@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/invalid-missing-name.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails Person.name (sh:minCount)
+<https://example.socialcaredata.io/person-connected-invalid-missing-name/0.1.0> {
+    ## Person
+    ex:person-connected-9100000004 a p:Person ;
+        p:dateOfBirth [ a p:PartialDate ;
+                p:accuracyIndicator "AAA" ;
+                p:date "1990-06-01"^^xsd:date ] ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9100000004" ] .
+}

@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/safeguarding/expectations.json in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix eo: <https://ns.socialcaredata.io/episode-outcome#> .
+@prefix ex: <https://id.example.org/> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix mu: <https://ns.socialcaredata.io/measurement-unit#> .
+@prefix oc: <https://ns.socialcaredata.io/organisation-code#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
+@prefix sct: <https://test.socialcaredata.io/ns#> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sht: <http://www.w3.org/ns/shacl-test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: SHACL tests for the safeguarding examples
+<https://test.socialcaredata.io/safeguarding/0.1.0> {
+    ## Property
+    sct:validatorExample a rdf:Property ;
+        rdfs:label "validator example" ;
+        rdfs:comment "Whether the test's data graph is offered as an example on the Social Care Data validator page." ;
+        rdfs:range xsd:boolean .
+
+    ## Manifest
+    <https://test.socialcaredata.io/safeguarding> a mf:Manifest ;
+        rdfs:label "SHACL tests for the safeguarding examples" ;
+        dc:subject sg:safeguarding ;
+        mf:entries ( [ a sht:Validate ;
+                    rdfs:label "invalid-episode-bad-outcome.jsonld fails ServiceEpisode.outcome (sh:in)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-episode-bad-outcome/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-episode-bad-outcome" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:ep-bad-outcome ;
+                                    sh:resultPath sg:episodeOutcome ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value eo:not-a-real-outcome ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-episode-bad-record-relationship.jsonld fails LinkedRecord.recordRelationship (sh:in)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-episode-bad-record-relationship/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-episode-bad-record-relationship" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath sg:recordRelationship ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value rr:trigger ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-episode-missing-subjectPerson.jsonld fails ServiceEpisode.subjectPerson (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-episode-missing-subjectPerson/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-episode-missing-subjectPerson" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:ep-no-subject ;
+                                    sh:resultPath sg:subjectPerson ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-measurement-bad-unit.jsonld fails Measurement.unit (sh:in)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-measurement-bad-unit/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-measurement-bad-unit" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath sg:unit ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value mu:kilograms ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-organisation-bad-postcode.jsonld fails Address.postcode (sh:pattern)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-organisation-bad-postcode/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-organisation-bad-postcode" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath sg:postcode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                                    sh:value "NOT A POSTCODE" ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-organisation-bad-type.jsonld fails Organisation.type (sh:in)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-organisation-bad-type/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-organisation-bad-type" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:org-bad-type ;
+                                    sh:resultPath sg:organisationType ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value oc:not-a-real-organisation-type ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-organisation-missing-name.jsonld fails Organisation.name (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-organisation-missing-name/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-organisation-missing-name" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:org-no-name ;
+                                    sh:resultPath sg:entityName ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-organisation-missing-relatedService.jsonld fails Organisation.relatedService (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-organisation-missing-relatedService/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-organisation-missing-relatedService" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:org-no-related-service ;
+                                    sh:resultPath sg:relatedService ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-professional-missing-name.jsonld fails Professional.name (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-professional-missing-name/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-professional-missing-name" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:prf-no-name ;
+                                    sh:resultPath sg:name ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-safeguarding.jsonld fails Organisation.type (sh:in); Service.costFrequency (sh:minCount); Timing.startDateTime (sh:datatype)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-safeguarding/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-safeguarding" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath sg:startDateTime ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                                    sh:value "01/05/2026 09:30"^^xsd:dateTime ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode ex:svc-001 ;
+                                    sh:resultPath sg:costFrequency ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode ex:org-anytown-la ;
+                                    sh:resultPath sg:organisationType ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value oc:council ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "invalid-service-missing-costFrequency.jsonld fails Service.costFrequency (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-invalid-service-missing-costFrequency/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "invalid-service-missing-costFrequency" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:svc-no-cost-frequency ;
+                                    sh:resultPath sg:costFrequency ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "valid-safeguarding-full.jsonld conforms to safeguarding-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-valid-safeguarding-full/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "valid-safeguarding-full" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-safeguarding.jsonld conforms to safeguarding-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/safeguarding-valid-safeguarding/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> ] ;
+                    mf:name "valid-safeguarding" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] ) .
+}

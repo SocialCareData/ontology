@@ -1,0 +1,405 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from person/person-subject-of-care-shape.ttl - itself generated from the LinkML schemas in
+# SocialCareData/standard by build_ontology.py - do not edit.
+
+## Namespaces
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://shapes.socialcaredata.io/person-subject-of-care/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: Person Standard - Subject of Care profile - SHACL shapes 1.0.0
+<https://shapes.socialcaredata.io/0.1.0> {
+    ## Ontology
+    <https://shapes.socialcaredata.io/person-subject-of-care> a owl:Ontology ;
+        dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+        dcterms:title "Person Standard - Subject of Care profile - SHACL shapes" ;
+        pav:version "1.0.0" ;
+        owl:versionIRI shapes:1.0.0 .
+
+    ## NodeShape
+    shapes:AddressShape a sh:NodeShape ;
+        rdfs:comment "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:datatype xsd:string ;
+                sh:description "Apartment, suite, unit, building, floor, etc." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path p:line2 ],
+            [ sh:datatype xsd:string ;
+                sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
+                sh:maxCount 1 ;
+                sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`."^^xsd:string ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 3 ;
+                sh:path p:postcode ;
+                sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ],
+            [ sh:datatype xsd:string ;
+                sh:description "Unique Property Reference Number of the address." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 4 ;
+                sh:path p:UPRN ],
+            [ sh:datatype xsd:string ;
+                sh:description "City, town, or village." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 2 ;
+                sh:path p:city ],
+            [ sh:datatype xsd:string ;
+                sh:description "Unique Street Reference Number of the address." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 5 ;
+                sh:path p:USRN ],
+            [ sh:description "How this address is used - home, work, temp, etc." ;
+                sh:in ( <https://ns.socialcaredata.io/address-use-code#Home> <https://ns.socialcaredata.io/address-use-code#Work> <https://ns.socialcaredata.io/address-use-code#Temp> <https://ns.socialcaredata.io/address-use-code#Old> <https://ns.socialcaredata.io/address-use-code#Billing> ) ;
+                sh:maxCount 1 ;
+                sh:name "use" ;
+                sh:order 6 ;
+                sh:path p:use ],
+            [ sh:datatype xsd:string ;
+                sh:description "Street address (e.g. \"1 High Street\") or care-of line." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:line1 ] ;
+        sh:targetClass p:Address .
+
+    ## NodeShape
+    shapes:AnyShape a sh:NodeShape ;
+        rdfs:comment "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:targetClass linkml:Any .
+
+    ## NodeShape
+    shapes:AssessmentQuestionShape a sh:NodeShape ;
+        rdfs:comment "A generic Question-and-Answer model used to represent both statutory and local, personalised questions." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:datatype xsd:string ;
+                sh:description "The answer to the question." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 3 ;
+                sh:path p:answer ],
+            [ sh:datatype xsd:string ;
+                sh:description "The exact wording of the question as it appears on the form." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 2 ;
+                sh:path p:questionText ],
+            [ sh:description "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text." ;
+                sh:in ( <https://ns.socialcaredata.io/answer-type#String> <https://ns.socialcaredata.io/answer-type#Boolean> <https://ns.socialcaredata.io/answer-type#Date> <https://ns.socialcaredata.io/answer-type#Number> <https://ns.socialcaredata.io/answer-type#Enum> ) ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:order 4 ;
+                sh:path p:answerType ],
+            [ sh:datatype xsd:boolean ;
+                sh:description "Whether this question was mandatory on the form." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 5 ;
+                sh:path p:required ],
+            [ sh:datatype xsd:string ;
+                sh:description "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:questionId ],
+            [ sh:datatype xsd:string ;
+                sh:description "The domain/category of the question." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path p:category ] ;
+        sh:targetClass p:AssessmentQuestion .
+
+    ## NodeShape
+    shapes:CommunicationShape a sh:NodeShape ;
+        rdfs:comment "Professional recording of a person's communication requirements and language proficiencies." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:datatype xsd:string ;
+                sh:description "Free-text describing professionally recorded communication needs or reasonable adjustments (e.g. BSL interpreter needed, uses communication board)." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:specialCommunicationNeeds ],
+            [ sh:class p:Language ;
+                sh:description "Specific language(s) spoken or understood by the person, optionally annotated with proficiency." ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 1 ;
+                sh:path p:language ] ;
+        sh:targetClass p:Communication .
+
+    ## NodeShape
+    shapes:ContactShape a sh:NodeShape ;
+        rdfs:comment "Contact details, such as a home, work, or other contact channel grouping." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:datatype xsd:string ;
+                sh:description "One or more telephone numbers." ;
+                sh:nodeKind sh:Literal ;
+                sh:order 2 ;
+                sh:path p:telephone ],
+            [ sh:datatype xsd:string ;
+                sh:description "Name of the contact type (for example, \"Home\", \"Work\", \"Other\")." ;
+                sh:maxCount 1 ;
+                sh:name "name" ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:contactName ],
+            [ sh:datatype xsd:string ;
+                sh:description "One or more email addresses." ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path p:email ] ;
+        sh:targetClass p:Contact .
+
+    ## NodeShape
+    shapes:IdentifierShape a sh:NodeShape ;
+        rdfs:comment "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:description "The URI of the system or namespace within which the identifier is unique (e.g. https://fhir.nhs.uk/Id/nhs-number)." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:IRI ;
+                sh:order 1 ;
+                sh:path p:system ],
+            [ sh:datatype xsd:string ;
+                sh:description "The identifier value, unique within the issuing system." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:value ] ;
+        sh:targetClass p:Identifier .
+
+    ## NodeShape
+    shapes:LanguageShape a sh:NodeShape ;
+        rdfs:comment "A specific language the person is proficient in, including proficiency level." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:datatype xsd:string ;
+                sh:description "The level of proficiency or fluency in the language (e.g., 'fluent', 'native', 'basic')." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path p:proficiencyLevel ],
+            [ sh:datatype xsd:string ;
+                sh:description "A code or name representing the language (e.g., 'en', 'eng', 'bsl', 'British Sign Language')." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:languageCode ] ;
+        sh:targetClass p:Language .
+
+    ## NodeShape
+    shapes:NameShape a sh:NodeShape ;
+        rdfs:comment "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:datatype xsd:string ;
+                sh:description "Any preferred given or middle name used by the person - for example, \"Joe\" where their legal first name is \"Joseph\"." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 2 ;
+                sh:path p:preferredName ],
+            [ sh:description "The purpose of this name instance - usual, official, former, etc." ;
+                sh:in ( <https://ns.socialcaredata.io/name-use-code#Usual> <https://ns.socialcaredata.io/name-use-code#Official> <https://ns.socialcaredata.io/name-use-code#Temp> <https://ns.socialcaredata.io/name-use-code#Nickname> <https://ns.socialcaredata.io/name-use-code#Anonymous> <https://ns.socialcaredata.io/name-use-code#Old> <https://ns.socialcaredata.io/name-use-code#Maiden> ) ;
+                sh:maxCount 1 ;
+                sh:name "use" ;
+                sh:order 3 ;
+                sh:path p:use ],
+            [ sh:datatype xsd:string ;
+                sh:description "The first name and any middle names." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path p:givenName ],
+            [ sh:datatype xsd:string ;
+                sh:description "The surname or family name. Multi-valued to support compound or hyphenated family names recorded as separate parts." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:familyName ] ;
+        sh:targetClass p:Name .
+
+    ## NodeShape
+    shapes:PartialDateShape a sh:NodeShape ;
+        rdfs:comment "Container for a date that may not be fully known or precise, extended with an accuracy indicator. Used for dates of birth and dates of death." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:datatype xsd:string ;
+                sh:description "A three-character code in day-month-year order indicating which parts of the date are accurate (A), estimated (E), or unknown (U)." ;
+                sh:maxCount 1 ;
+                sh:message "Use three letters, each one A, E or U - for example `AEU`."^^xsd:string ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path p:accuracyIndicator ;
+                sh:pattern "^[AEU]{3}$" ],
+            [ sh:datatype xsd:date ;
+                sh:description "ISO 8601-formatted date (YYYY-MM-DD)." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 0 ;
+                sh:path p:date ] ;
+        sh:targetClass p:PartialDate .
+
+    ## NodeShape
+    shapes:PersonRelationshipShape a sh:NodeShape ;
+        rdfs:comment "A typed reference from one person to another. The reference is by Identifier (so the related person may live in a different system) and is qualified by one or more relationship codes." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:class p:Identifier ;
+                sh:description "Reference to the related person's Identifier (system + value)." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 0 ;
+                sh:path p:identifier ],
+            [ sh:description "One or more codes describing the kind of relationship." ;
+                sh:in ( <https://ns.socialcaredata.io/person-relationship-code#FAMMEMB> <https://ns.socialcaredata.io/person-relationship-code#CHILD> <https://ns.socialcaredata.io/person-relationship-code#NCHILD> <https://ns.socialcaredata.io/person-relationship-code#CHLDADOPT> <https://ns.socialcaredata.io/person-relationship-code#DAUADOPT> <https://ns.socialcaredata.io/person-relationship-code#SONADOPT> <https://ns.socialcaredata.io/person-relationship-code#CHLDFOST> <https://ns.socialcaredata.io/person-relationship-code#DAUFOST> <https://ns.socialcaredata.io/person-relationship-code#SONFOST> <https://ns.socialcaredata.io/person-relationship-code#DAUC> <https://ns.socialcaredata.io/person-relationship-code#DAU> <https://ns.socialcaredata.io/person-relationship-code#STPDAU> <https://ns.socialcaredata.io/person-relationship-code#SON> <https://ns.socialcaredata.io/person-relationship-code#SONC> <https://ns.socialcaredata.io/person-relationship-code#STPSON> <https://ns.socialcaredata.io/person-relationship-code#STPCHLD> <https://ns.socialcaredata.io/person-relationship-code#EXT> <https://ns.socialcaredata.io/person-relationship-code#AUNT> <https://ns.socialcaredata.io/person-relationship-code#MAUNT> <https://ns.socialcaredata.io/person-relationship-code#PAUNT> <https://ns.socialcaredata.io/person-relationship-code#UNCLE> <https://ns.socialcaredata.io/person-relationship-code#MUNCLE> <https://ns.socialcaredata.io/person-relationship-code#PUNCLE> <https://ns.socialcaredata.io/person-relationship-code#COUSN> <https://ns.socialcaredata.io/person-relationship-code#MCOUSN> <https://ns.socialcaredata.io/person-relationship-code#PCOUSN> <https://ns.socialcaredata.io/person-relationship-code#NIENEPH> <https://ns.socialcaredata.io/person-relationship-code#NEPHEW> <https://ns.socialcaredata.io/person-relationship-code#NIECE> <https://ns.socialcaredata.io/person-relationship-code#GGRPRN> <https://ns.socialcaredata.io/person-relationship-code#GGRFTH> <https://ns.socialcaredata.io/person-relationship-code#MGGRFTH> <https://ns.socialcaredata.io/person-relationship-code#PGGRFTH> <https://ns.socialcaredata.io/person-relationship-code#GGRMTH> <https://ns.socialcaredata.io/person-relationship-code#MGGRMTH> <https://ns.socialcaredata.io/person-relationship-code#PGGRMTH> <https://ns.socialcaredata.io/person-relationship-code#MGGRPRN> <https://ns.socialcaredata.io/person-relationship-code#PGGRPRN> <https://ns.socialcaredata.io/person-relationship-code#GRPRN> <https://ns.socialcaredata.io/person-relationship-code#GRFTH> <https://ns.socialcaredata.io/person-relationship-code#MGRFTH> <https://ns.socialcaredata.io/person-relationship-code#PGRFTH> <https://ns.socialcaredata.io/person-relationship-code#GRMTH> <https://ns.socialcaredata.io/person-relationship-code#MGRMTH> <https://ns.socialcaredata.io/person-relationship-code#PGRMTH> <https://ns.socialcaredata.io/person-relationship-code#MGRPRN> <https://ns.socialcaredata.io/person-relationship-code#PGRPRN> <https://ns.socialcaredata.io/person-relationship-code#GRNDCHILD> <https://ns.socialcaredata.io/person-relationship-code#GRNDDAU> <https://ns.socialcaredata.io/person-relationship-code#GRNDSON> <https://ns.socialcaredata.io/person-relationship-code#INLAW> <https://ns.socialcaredata.io/person-relationship-code#CHLDINLAW> <https://ns.socialcaredata.io/person-relationship-code#DAUINLAW> <https://ns.socialcaredata.io/person-relationship-code#SONINLAW> <https://ns.socialcaredata.io/person-relationship-code#PRNINLAW> <https://ns.socialcaredata.io/person-relationship-code#FTHINLAW> <https://ns.socialcaredata.io/person-relationship-code#MTHINLAW> <https://ns.socialcaredata.io/person-relationship-code#SIBINLAW> <https://ns.socialcaredata.io/person-relationship-code#BROINLAW> <https://ns.socialcaredata.io/person-relationship-code#SISINLAW> <https://ns.socialcaredata.io/person-relationship-code#PRN> <https://ns.socialcaredata.io/person-relationship-code#NPRN> <https://ns.socialcaredata.io/person-relationship-code#ADOPTP> <https://ns.socialcaredata.io/person-relationship-code#ADOPTF> <https://ns.socialcaredata.io/person-relationship-code#ADOPTM> <https://ns.socialcaredata.io/person-relationship-code#PRNFOST> <https://ns.socialcaredata.io/person-relationship-code#STPPRN> <https://ns.socialcaredata.io/person-relationship-code#FTH> <https://ns.socialcaredata.io/person-relationship-code#NFTH> <https://ns.socialcaredata.io/person-relationship-code#FTHFOST> <https://ns.socialcaredata.io/person-relationship-code#STPFTH> <https://ns.socialcaredata.io/person-relationship-code#MTH> <https://ns.socialcaredata.io/person-relationship-code#NMTH> <https://ns.socialcaredata.io/person-relationship-code#GESTM> <https://ns.socialcaredata.io/person-relationship-code#MTHFOST> <https://ns.socialcaredata.io/person-relationship-code#STPMTH> <https://ns.socialcaredata.io/person-relationship-code#SIB> <https://ns.socialcaredata.io/person-relationship-code#NSIB> <https://ns.socialcaredata.io/person-relationship-code#HSIB> <https://ns.socialcaredata.io/person-relationship-code#STPSIB> <https://ns.socialcaredata.io/person-relationship-code#BRO> <https://ns.socialcaredata.io/person-relationship-code#NBRO> <https://ns.socialcaredata.io/person-relationship-code#HBRO> <https://ns.socialcaredata.io/person-relationship-code#STPBRO> <https://ns.socialcaredata.io/person-relationship-code#SIS> <https://ns.socialcaredata.io/person-relationship-code#NSIS> <https://ns.socialcaredata.io/person-relationship-code#HSIS> <https://ns.socialcaredata.io/person-relationship-code#STPSIS> <https://ns.socialcaredata.io/person-relationship-code#TWIN> <https://ns.socialcaredata.io/person-relationship-code#TWINBRO> <https://ns.socialcaredata.io/person-relationship-code#TWINSIS> <https://ns.socialcaredata.io/person-relationship-code#ITWIN> <https://ns.socialcaredata.io/person-relationship-code#ITWINBRO> <https://ns.socialcaredata.io/person-relationship-code#ITWINSIS> <https://ns.socialcaredata.io/person-relationship-code#FTWIN> <https://ns.socialcaredata.io/person-relationship-code#FTWINBRO> <https://ns.socialcaredata.io/person-relationship-code#FTWINSIS> <https://ns.socialcaredata.io/person-relationship-code#SPS> <https://ns.socialcaredata.io/person-relationship-code#HUSB> <https://ns.socialcaredata.io/person-relationship-code#WIFE> <https://ns.socialcaredata.io/person-relationship-code#FMRSPS> <https://ns.socialcaredata.io/person-relationship-code#DOMPART> <https://ns.socialcaredata.io/person-relationship-code#SIGOTHR> <https://ns.socialcaredata.io/person-relationship-code#FRND> <https://ns.socialcaredata.io/person-relationship-code#NBOR> <https://ns.socialcaredata.io/person-relationship-code#ROOM> <https://ns.socialcaredata.io/person-relationship-code#ONESELF> ) ;
+                sh:minCount 1 ;
+                sh:order 1 ;
+                sh:path p:relationship ] ;
+        sh:targetClass p:PersonRelationship .
+
+    ## NodeShape
+    shapes:PersonShape a sh:NodeShape ;
+        rdfs:comment "A person who is the subject of care. Core identity, demographic and contact data required to deliver and coordinate care must be present." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:class p:Identifier ;
+                sh:description "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value)." ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 11 ;
+                sh:path p:primaryContactProfessional ],
+            [ sh:class p:Identifier ;
+                sh:description "A reference pointing to the person's self-reported \"About Me\" profile (an in-use standard across health and care allowing individuals to record their wants and needs). Uses the Identifier structure." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 13 ;
+                sh:path p:aboutMe ],
+            [ sh:datatype xsd:boolean ;
+                sh:description "Subject-of-care Person must record isDeceased." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 3 ;
+                sh:path p:isDeceased ],
+            [ sh:class p:PersonRelationship ;
+                sh:description "Related people (multi-valued, optional)." ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 10 ;
+                sh:path p:relatedPerson ],
+            [ sh:class p:Communication ;
+                sh:description "Professional recording of a person's communication requirements and language proficiencies." ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 14 ;
+                sh:path p:communication ],
+            [ sh:class p:PartialDate ;
+                sh:description "The person's date of death, with an optional accuracy indicator. isDeceased may be true without a known date." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 4 ;
+                sh:path p:deceasedDate ],
+            [ sh:class p:Identifier ;
+                sh:description "References to other Person records where a cross-system match has been identified. Uses the Identifier structure." ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 12 ;
+                sh:path p:matchedPersonRef ],
+            [ sh:class p:Address ;
+                sh:description "Subject-of-care Person must have at least one Address." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 5 ;
+                sh:path p:address ],
+            [ sh:description "Observed phenotypic sex, where recorded." ;
+                sh:in ( <https://ns.socialcaredata.io/phenotypic-sex-code#Male> <https://ns.socialcaredata.io/phenotypic-sex-code#Female> <https://ns.socialcaredata.io/phenotypic-sex-code#Indeterminate> <https://ns.socialcaredata.io/phenotypic-sex-code#NotKnown> ) ;
+                sh:maxCount 1 ;
+                sh:order 8 ;
+                sh:path p:sexCode ],
+            [ sh:class p:PartialDate ;
+                sh:description "Subject-of-care Person must have exactly one dateOfBirth." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 2 ;
+                sh:path p:dateOfBirth ],
+            [ sh:description "Subject-of-care Person must have exactly one genderCode." ;
+                sh:in ( <https://ns.socialcaredata.io/gender-code#Male> <https://ns.socialcaredata.io/gender-code#Female> <https://ns.socialcaredata.io/gender-code#Indeterminate> <https://ns.socialcaredata.io/gender-code#NotKnown> ) ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:order 7 ;
+                sh:path p:genderCode ],
+            [ sh:class p:Contact ;
+                sh:description "Contact information (multi-valued, optional)." ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 6 ;
+                sh:path p:contact ],
+            [ sh:class p:Identifier ;
+                sh:description "Subject-of-care Person must have at least one Identifier." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 0 ;
+                sh:path p:identifier ],
+            [ sh:class p:Name ;
+                sh:description "Subject-of-care Person must have at least one Name." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:BlankNodeOrIRI ;
+                sh:order 1 ;
+                sh:path p:name ],
+            [ sh:description "Subject-of-care Person must have exactly one ethnicityCode (ONS 2021 census 20b)." ;
+                sh:in ( <https://ns.socialcaredata.io/ethnicity-code#AsianBangladeshi> <https://ns.socialcaredata.io/ethnicity-code#AsianChinese> <https://ns.socialcaredata.io/ethnicity-code#AsianIndian> <https://ns.socialcaredata.io/ethnicity-code#AsianPakistani> <https://ns.socialcaredata.io/ethnicity-code#AsianOther> <https://ns.socialcaredata.io/ethnicity-code#BlackAfrican> <https://ns.socialcaredata.io/ethnicity-code#BlackCaribbean> <https://ns.socialcaredata.io/ethnicity-code#BlackOther> <https://ns.socialcaredata.io/ethnicity-code#MixedWhiteAsian> <https://ns.socialcaredata.io/ethnicity-code#MixedWhiteBlackAfrican> <https://ns.socialcaredata.io/ethnicity-code#MixedWhiteBlackCaribbean> <https://ns.socialcaredata.io/ethnicity-code#MixedOther> <https://ns.socialcaredata.io/ethnicity-code#WhiteBritish> <https://ns.socialcaredata.io/ethnicity-code#WhiteIrish> <https://ns.socialcaredata.io/ethnicity-code#WhiteGypsyOrIrishTraveller> <https://ns.socialcaredata.io/ethnicity-code#WhiteRoma> <https://ns.socialcaredata.io/ethnicity-code#WhiteOther> <https://ns.socialcaredata.io/ethnicity-code#OtherArab> <https://ns.socialcaredata.io/ethnicity-code#OtherAny> <https://ns.socialcaredata.io/ethnicity-code#DoesNotApply> ) ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:order 9 ;
+                sh:path p:ethnicityCode ] ;
+        sh:targetClass p:Person .
+
+    ## NodeShape
+    shapes:TimingShape a sh:NodeShape ;
+        rdfs:comment "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs." ;
+        sh:closed false ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:description "How frequently the activity, episode or event recurs, expressed as a [FHIR Timing](https://build.fhir.org/datatypes.html#Timing) datatype. This model does not define or validate its structure; the value is an arbitrary JSON object conforming to FHIR Timing." ;
+                sh:maxCount 1 ;
+                sh:order 0 ;
+                sh:path p:frequency ],
+            [ sh:datatype xsd:dateTime ;
+                sh:description "The end of the activity, episode or event (or the last date it was performed), as an ISO 8601 date-time." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 2 ;
+                sh:path p:endDateTime ],
+            [ sh:datatype xsd:dateTime ;
+                sh:description "The start of the activity, episode or event (or the first date it was scheduled to be performed), as an ISO 8601 date-time." ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path p:startDateTime ] ;
+        sh:targetClass p:Timing .
+}

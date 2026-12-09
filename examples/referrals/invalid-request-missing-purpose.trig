@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/invalid-request-missing-purpose.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ref: <https://ns.socialcaredata.io/> .
+
+
+## Graph: fails Request.purpose (sh:minCount)
+<https://example.socialcaredata.io/referrals-invalid-request-missing-purpose/0.1.0> {
+    ## Request
+    <https://example.org/requests/REQ-INVALID-001> a ref:Request ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/requests> ;
+                ref:value "REQ-INVALID-001" ] ;
+        ref:requestRecipient [ a ref:Identifier ;
+                ref:system <https://example.org/services> ;
+                ref:value "CAMHS-01" ] ;
+        ref:requestReferrer [ a ref:Identifier ;
+                ref:system <https://example.org/professionals> ;
+                ref:value "PROF-001" ] ;
+        ref:requestSubject [ a ref:Identifier ;
+                ref:system <https://example.org/people> ;
+                ref:value "PER-2026-999" ] .
+}

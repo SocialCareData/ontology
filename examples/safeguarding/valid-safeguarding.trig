@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/safeguarding/valid-safeguarding.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix epc: <https://ns.socialcaredata.io/episode-code#> .
+@prefix evc: <https://ns.socialcaredata.io/event-code#> .
+@prefix ex: <https://id.example.org/> .
+@prefix oc: <https://ns.socialcaredata.io/organisation-code#> .
+@prefix scf: <https://ns.socialcaredata.io/service-cost-frequency#> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+@prefix svc: <https://ns.socialcaredata.io/service-code#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to safeguarding-standard-shape.ttl
+<https://example.socialcaredata.io/safeguarding-valid-safeguarding/0.1.0> {
+    ## ServiceEpisode
+    ex:ep-2026-0001 a sg:ServiceEpisode ;
+        sg:episodeType epc:CinPlan ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/episode> ;
+                sg:value "EP-2026-0001" ] ;
+        sg:location "Anytown Family Centre" ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:subjectPerson [ a sg:SubjectPerson ;
+                sg:involvement "SBJ" ;
+                sg:person [ a sg:Identifier ;
+                        sg:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        sg:value "9434765919" ] ] ;
+        sg:timeInformation [ a sg:Timing ;
+                sg:startDateTime "2026-05-01T09:30:00+00:00"^^xsd:dateTime ] .
+
+    ## LifeEvent
+    ex:le-2026-0007 a sg:LifeEvent ;
+        sg:eventType evc:MissingPerson ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/life-event> ;
+                sg:value "LE-2026-0007" ] ;
+        sg:subjectPerson [ a sg:SubjectPerson ;
+                sg:involvement "SBJ" ;
+                sg:person [ a sg:Identifier ;
+                        sg:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        sg:value "9434765919" ] ] .
+
+    ## Organisation
+    ex:org-anytown-la a sg:Organisation ;
+        sg:contact [ a sg:Contact ] ;
+        sg:entityName "Anytown Metropolitan Borough Council" ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://identifiers.company-information.service.gov.uk/company-number> ;
+                sg:value "12345678" ] ;
+        sg:organisationType oc:LocalAuthority ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] .
+
+    ## Professional
+    ex:prf-001 a sg:Professional ;
+        sg:contact [ a sg:Contact ] ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/registration> ;
+                sg:value "SW1234567" ] ;
+        sg:name [ a sg:Name ;
+                sg:familyName "Doe" ;
+                sg:givenName "Jane" ] ;
+        sg:role "Social Worker" .
+
+    ## Service
+    ex:svc-001 a sg:Service ;
+        sg:contact [ a sg:Contact ] ;
+        sg:costFrequency scf:None ;
+        sg:entityName "Children's Social Care - Referral & Assessment" ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:serviceType svc:SocialWorkerSupport .
+}

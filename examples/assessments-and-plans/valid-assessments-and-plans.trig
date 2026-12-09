@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/assessments-and-plans/valid-assessments-and-plans.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix act: <https://ns.socialcaredata.io/care-actor-type#> .
+@prefix ap: <https://ns.socialcaredata.io/> .
+@prefix cds: <https://ns.socialcaredata.io/care-document-status#> .
+@prefix ex: <https://id.example.org/> .
+@prefix qc: <https://ns.socialcaredata.io/question-category#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to assessments-and-plans-standard-shape.ttl
+<https://example.socialcaredata.io/assessments-and-plans-valid-assessments-and-plans/0.1.0> {
+    ## CareNeedsAssessment
+    ex:assessment-001 a ap:CareNeedsAssessment ;
+        ap:advocateRequired false ;
+        ap:assessmentQuestion [ a ap:CareAssessmentQuestion ;
+                ap:answer "Yes" ;
+                ap:answerType <https://ns.socialcaredata.io/answer-type#Boolean> ;
+                ap:category qc:Housing ;
+                ap:questionText "Does the person live alone?" ;
+                ap:required true ] ;
+        ap:capacityToCompleteAssessment true ;
+        ap:consentToInformationSharing true ;
+        ap:dateCompleted "2026-08-11T14:30:00+00:00"^^xsd:dateTime ;
+        ap:identifier [ a ap:Identifier ;
+                ap:system <https://example.org/Id/assessment> ;
+                ap:value "ASS-2026-001" ] ;
+        ap:personId [ a ap:Identifier ;
+                ap:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                ap:value "9434765919" ] ;
+        ap:professionalId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/registration> ;
+                ap:value "SW-10293" ] ;
+        ap:review [ a ap:Review ;
+                ap:isReview false ] ;
+        ap:status cds:active .
+
+    ## CarePlan
+    ex:plan-001 a ap:CarePlan ;
+        ap:advocateRequired false ;
+        ap:assessmentId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/assessment> ;
+                ap:value "ASS-2026-001" ] ;
+        ap:capacityToCompleteAssessment true ;
+        ap:careComponent [ a ap:CareComponent ;
+                ap:activity [ a ap:CareActivity ;
+                        ap:activityDescription "Deliver hot meals daily at lunchtime." ] ;
+                ap:actor [ a ap:CareActor ;
+                        ap:actorId [ a ap:Identifier ;
+                                ap:system <https://example.org/Id/service> ;
+                                ap:value "SRV-MEALS-001" ] ;
+                        ap:actorType act:ProfessionalServices ] ;
+                ap:time [ a ap:Timing ;
+                        ap:frequency "\"Daily\""^^rdf:JSON ;
+                        ap:startDateTime "2026-08-12T12:00:00+00:00"^^xsd:dateTime ] ] ;
+        ap:consentToInformationSharing true ;
+        ap:dateCompleted "2026-08-11T14:45:00+00:00"^^xsd:dateTime ;
+        ap:identifier [ a ap:Identifier ;
+                ap:system <https://example.org/Id/plan> ;
+                ap:value "PLAN-2026-001" ] ;
+        ap:personId [ a ap:Identifier ;
+                ap:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                ap:value "9434765919" ] ;
+        ap:professionalId [ a ap:Identifier ;
+                ap:system <https://example.org/Id/registration> ;
+                ap:value "SW-10293" ] ;
+        ap:review [ a ap:Review ;
+                ap:isReview false ] ;
+        ap:status cds:active .
+}

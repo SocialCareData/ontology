@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/valid-connected-full.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix auc: <https://ns.socialcaredata.io/address-use-code#> .
+@prefix ec: <https://ns.socialcaredata.io/ethnicity-code#> .
+@prefix ex: <https://id.example.org/> .
+@prefix gc: <https://ns.socialcaredata.io/gender-code#> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix prc: <https://ns.socialcaredata.io/person-relationship-code#> .
+@prefix psc: <https://ns.socialcaredata.io/phenotypic-sex-code#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to person-connected-shape.ttl
+<https://example.socialcaredata.io/person-connected-valid-connected-full/0.1.0> {
+    ## Person
+    ex:person-connected-9100000003 a p:Person ;
+        p:aboutMe [ a p:Identifier ;
+                p:system <https://example.org/Id/about-me> ;
+                p:value "ABOUTME-9100000003" ] ;
+        p:address [ a p:Address ;
+                p:UPRN "100012349999" ;
+                p:USRN "12349999" ;
+                p:city "Anytown" ;
+                p:line1 "8 Riverside Walk" ;
+                p:line2 "Flat 2" ;
+                p:postcode "AB1 2CD" ;
+                p:use auc:Home ] ;
+        p:communication [ a p:Communication ;
+                p:language [ a p:Language ;
+                        p:languageCode "es" ;
+                        p:proficiencyLevel "native" ],
+                    [ a p:Language ;
+                        p:languageCode "en" ;
+                        p:proficiencyLevel "good" ] ;
+                p:specialCommunicationNeeds "Prefers written summaries after each conversation." ] ;
+        p:contact [ a p:Contact ;
+                p:contactName "Home" ;
+                p:email "ana.lopez@example.org" ;
+                p:telephone "+44 20 7946 0100" ] ;
+        p:dateOfBirth [ a p:PartialDate ;
+                p:accuracyIndicator "AAA" ;
+                p:date "1962-07-09"^^xsd:date ] ;
+        p:deceasedDate [ a p:PartialDate ;
+                p:accuracyIndicator "AAA" ;
+                p:date "2026-01-20"^^xsd:date ] ;
+        p:ethnicityCode ec:WhiteOther ;
+        p:genderCode gc:Female ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://example.org/Id/local-authority-id> ;
+                p:value "LA-22222" ],
+            [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9100000003" ] ;
+        p:isDeceased true ;
+        p:matchedPersonRef [ a p:Identifier ;
+                p:system <https://example.org/Id/social-care-local> ;
+                p:value "SC-LO-555" ] ;
+        p:name [ a p:Name ;
+                p:familyName "Lopez" ;
+                p:givenName "Ana",
+                    "Maria" ;
+                p:preferredName "Ana" ;
+                p:use nuc:Usual ] ;
+        p:primaryContactProfessional [ a p:Identifier ;
+                p:system <https://example.org/Id/gmc-number> ;
+                p:value "GMC-9876543" ] ;
+        p:relatedPerson [ a p:PersonRelationship ;
+                p:identifier [ a p:Identifier ;
+                        p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        p:value "9100099999" ] ;
+                p:relationship prc:DAU ] ;
+        p:sexCode psc:Female .
+}
