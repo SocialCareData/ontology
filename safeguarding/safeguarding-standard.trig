@@ -1,0 +1,2848 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from safeguarding/safeguarding-standard.ttl - itself generated from the LinkML schemas in
+# SocialCareData/standard by build_ontology.py - do not edit.
+
+## Namespaces
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix eo: <https://ns.socialcaredata.io/episode-outcome#> .
+@prefix epc: <https://ns.socialcaredata.io/episode-code#> .
+@prefix evc: <https://ns.socialcaredata.io/event-code#> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix mt: <https://ns.socialcaredata.io/measurement-type#> .
+@prefix mu: <https://ns.socialcaredata.io/measurement-unit#> .
+@prefix oc: <https://ns.socialcaredata.io/organisation-code#> .
+@prefix ot: <https://ns.socialcaredata.io/observation-type#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
+@prefix rtc: <https://ns.socialcaredata.io/record-type#> .
+@prefix scf: <https://ns.socialcaredata.io/service-cost-frequency#> .
+@prefix sd: <https://ns.socialcaredata.io/service-delivery#> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix svc: <https://ns.socialcaredata.io/service-code#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: Safeguarding Standard Data Model 1.1.0
+<https://ns.socialcaredata.io/0.1.0> {
+    ## Ontology
+    sg:safeguarding a owl:Ontology ;
+        rdfs:label "safeguarding" ;
+        dct:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+        dct:title "Safeguarding Standard Data Model" ;
+        pav:version "1.1.0" ;
+        owl:imports sg:common ;
+        owl:versionIRI <https://ns.socialcaredata.io/safeguarding/1.1.0> ;
+        skos:definition "A LinkML data model for the Safeguarding Standard: a common data model for recording the services, professionals, organisations, service episodes and life events involved in safeguarding and promoting the wellbeing of a person, to support multi-agency information sharing (MAIS)." ;
+        prof:hasResource [ a prof:ResourceDescriptor ;
+                dct:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dct:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/safeguarding/0.1.0> ;
+                prof:hasRole role:validation ],
+            [ a prof:ResourceDescriptor ;
+                dct:conformsTo sh: ;
+                dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+                prof:hasArtifact <https://shapes.socialcaredata.io/safeguarding/1.1.0> ;
+                prof:hasRole role:constraints ] ;
+        sh:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> .
+
+    ## DatatypeProperty
+    sg:alias a owl:DatatypeProperty ;
+        rdfs:label "alias" ;
+        rdfs:range xsd:string ;
+        skos:definition "Other names the entity is known by." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:delivery a owl:ObjectProperty ;
+        rdfs:label "delivery" ;
+        rdfs:range sg:service-delivery ;
+        skos:definition "The way the service is delivered." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:finding a owl:ObjectProperty ;
+        rdfs:label "finding" ;
+        rdfs:range sg:Finding ;
+        skos:definition "Observations or measurements made during the course of the episode." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:linkedRecord a owl:ObjectProperty ;
+        rdfs:label "linkedRecord" ;
+        dct:title "linkedRecord" ;
+        rdfs:range sg:LinkedRecord ;
+        skos:definition "Other records linked to this one, such as related referrals, requests, quality-of-care concerns, responses, assessments or plans." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:measurement a owl:ObjectProperty ;
+        rdfs:label "measurement" ;
+        rdfs:range sg:Measurement ;
+        skos:definition "Quantitative measurement(s) about the subject or their circumstances." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:observation a owl:ObjectProperty ;
+        rdfs:label "observation" ;
+        rdfs:range sg:Observation ;
+        skos:definition "Qualitative observation(s) about the subject or their circumstances." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:relatedOrganisationRef a owl:ObjectProperty ;
+        rdfs:label "relatedOrganisationRef" ;
+        dct:title "relatedOrganisation" ;
+        rdfs:range sg:Identifier ;
+        skos:definition "References (by Identifier) to Organisations associated with the entity." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:relatedProfessionalObj a owl:ObjectProperty ;
+        rdfs:label "relatedProfessionalObj" ;
+        dct:title "relatedProfessional" ;
+        rdfs:range sg:RelatedProfessional ;
+        skos:definition "References to the Professional(s) involved, qualified by involvement." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:relatedProfessionalRef a owl:ObjectProperty ;
+        rdfs:label "relatedProfessionalRef" ;
+        dct:title "relatedProfessional" ;
+        rdfs:range sg:Identifier ;
+        skos:definition "References (by Identifier) to Professionals associated with the entity." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:sgAddress a owl:ObjectProperty ;
+        rdfs:label "sgAddress" ;
+        dct:title "address" ;
+        rdfs:range sg:Address ;
+        skos:definition "Physical location(s) of the entity." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:text a owl:DatatypeProperty ;
+        rdfs:label "text" ;
+        rdfs:range xsd:string ;
+        skos:definition "A finding that cannot be represented as an Observation or Measurement." ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:LifeEvent a owl:Class ;
+        rdfs:label "LifeEvent" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:subjectPerson ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:eventType ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:sgIdentifier ] ;
+        skos:definition "A significant, time-bound occurrence in an individual's life that may have implications for their safety, wellbeing or development - for example attendance at A&E, a child being reported as missing, or an exclusion from school. Life events are not inherently positive or negative but can signal levels of risk, vulnerability or changing need." ;
+        skos:exactMatch sg:LifeEvent ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:Organisation a owl:Class ;
+        rdfs:label "Organisation" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:organisationType ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:sgIdentifier ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:entityName ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sg:active ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:contactMulti ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:relatedServiceRef ] ;
+        skos:definition "An organisation involved in the safeguarding or wellbeing of a person - for example a local authority, an NHS trust, a school, or an education authority. Aligns with the FHIR Organization resource." ;
+        skos:exactMatch sg:Organisation ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:Professional a owl:Class ;
+        rdfs:label "Professional" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:role ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:sgIdentifier ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:contactSingle ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sg:workingStatus ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:professionalName ] ;
+        skos:definition "An individual acting in a formal role within an organisation who has responsibilities relating to a person's safety, wellbeing, care or support - for example undertaking assessments, creating and monitoring plans, or sharing information in a multi-agency context." ;
+        skos:exactMatch sg:Professional ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:Service a owl:Class ;
+        rdfs:label "Service" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sg:active ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:contactMulti ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:entityName ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:serviceType ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:sgIdentifier ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:costFrequency ] ;
+        skos:definition "A service involved in the safeguarding or wellbeing of a person - the specific intervention or package of support delivered by one or more organisations (e.g. local authority social care, an emergency department, a general practice, or a school)." ;
+        skos:exactMatch sg:Service ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:ServiceEpisode a owl:Class ;
+        rdfs:label "ServiceEpisode" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:relatedServiceRef ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sg:episodeOutcome ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:sgIdentifier ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:subjectPerson ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:location ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:episodeType ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sg:timeInformation ] ;
+        skos:definition "A bounded period during which an individual receives a defined service, intervention, or package of support from a service or professional. It has a recognisable start and end point, though duration may vary from a single contact to sustained involvement over time." ;
+        skos:exactMatch sg:ServiceEpisode ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:contactSingle a owl:ObjectProperty ;
+        rdfs:label "contactSingle" ;
+        dct:title "contact" ;
+        rdfs:range sg:Contact ;
+        skos:definition "The professional's contact information (exactly one)." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:costFrequency a owl:ObjectProperty ;
+        rdfs:label "costFrequency" ;
+        rdfs:range sg:service-cost-frequency ;
+        skos:definition "The frequency at which the unit cost occurs." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:episodeOutcome a owl:ObjectProperty ;
+        rdfs:label "episodeOutcome" ;
+        dct:title "outcome" ;
+        rdfs:range sg:episode-outcome ;
+        skos:definition "Outcome of the episode for the subject." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:episodeType a owl:ObjectProperty ;
+        rdfs:label "episodeType" ;
+        dct:title "type" ;
+        rdfs:range sg:episode-code ;
+        skos:definition "Code(s) for the type of service episode." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:eventType a owl:ObjectProperty ;
+        rdfs:label "eventType" ;
+        dct:title "type" ;
+        rdfs:range sg:event-code ;
+        skos:definition "Code(s) for the type of life event." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:location a owl:DatatypeProperty ;
+        rdfs:label "location" ;
+        rdfs:range xsd:string ;
+        skos:definition "Details about the location of the episode or life event." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:measurementType a owl:ObjectProperty ;
+        rdfs:label "measurementType" ;
+        dct:title "type" ;
+        rdfs:range sg:measurement-type ;
+        skos:definition "The type of measurement." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:measurementUnit a owl:ObjectProperty ;
+        rdfs:label "measurementUnit" ;
+        dct:title "unit" ;
+        rdfs:range sg:measurement-unit ;
+        skos:definition "The unit of measurement." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:measurementValue a owl:DatatypeProperty ;
+        rdfs:label "measurementValue" ;
+        dct:title "value" ;
+        rdfs:range xsd:decimal ;
+        skos:definition "A decimal number representing the value of the measurement." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:observationEndDate a owl:DatatypeProperty ;
+        rdfs:label "observationEndDate" ;
+        dct:title "endDate" ;
+        rdfs:range xsd:dateTime ;
+        skos:definition "The date at which this observation was made false (if now outdated)." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:observationStartDate a owl:DatatypeProperty ;
+        rdfs:label "observationStartDate" ;
+        dct:title "startDate" ;
+        rdfs:range xsd:dateTime ;
+        skos:definition "The date at which this observation was first true, as an ISO 8601 date-time." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:observationType a owl:DatatypeProperty ;
+        rdfs:label "observationType" ;
+        dct:title "type" ;
+        rdfs:range xsd:string ;
+        skos:definition "The type of observation, drawn from the Observation Type Vocabulary (e.g. NEET, free-school-meals, SEND.SpLD). The vocabulary is extensible (some codes carry dynamic sub-parts such as EAL.<ISO 639-1 code>), so it is modelled as an open string rather than a closed enumeration. See the ObservationType enum for the reference list of codes." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:organisationType a owl:ObjectProperty ;
+        rdfs:label "organisationType" ;
+        dct:title "type" ;
+        rdfs:range sg:organisation-code ;
+        skos:definition "Code(s) for the kind of organisation." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:person a owl:ObjectProperty ;
+        rdfs:label "person" ;
+        rdfs:range sg:Identifier ;
+        skos:definition "A reference (by Identifier) to a Person record involved in the episode or life event." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:professional a owl:ObjectProperty ;
+        rdfs:label "professional" ;
+        rdfs:range sg:Identifier ;
+        skos:definition "A reference (by Identifier) to a Professional record involved in the episode or life event." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:professionalName a owl:ObjectProperty ;
+        rdfs:label "professionalName" ;
+        dct:title "name" ;
+        rdfs:range sg:Name ;
+        skos:definition "The professional's name." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:recordId a owl:ObjectProperty ;
+        rdfs:label "recordId" ;
+        dct:title "recordId" ;
+        rdfs:range sg:Identifier ;
+        skos:definition "The unique identifier of the linked record." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:recordRelationship a owl:ObjectProperty ;
+        rdfs:label "recordRelationship" ;
+        dct:title "recordRelationship" ;
+        rdfs:range sg:record-relationship ;
+        skos:definition "How this record relates to the linked record, for example as an escalation of it or a follow-up to it." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:recordType a owl:ObjectProperty ;
+        rdfs:label "recordType" ;
+        dct:title "recordType" ;
+        rdfs:range sg:record-type ;
+        skos:definition "The type of the linked record." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:role a owl:DatatypeProperty ;
+        rdfs:label "role" ;
+        rdfs:range xsd:string ;
+        skos:definition "Text describing the professional's occupational role." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:serviceType a owl:ObjectProperty ;
+        rdfs:label "serviceType" ;
+        dct:title "type" ;
+        rdfs:range sg:service-code ;
+        skos:definition "Code(s) for the kind of service." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:timeInformation a owl:ObjectProperty ;
+        rdfs:label "timeInformation" ;
+        rdfs:range sg:Timing ;
+        skos:definition "Details about the timing of the episode or life event." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:workingStatus a owl:DatatypeProperty ;
+        rdfs:label "workingStatus" ;
+        dct:title "status" ;
+        rdfs:range xsd:boolean ;
+        skos:definition "The professional's current working status." ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:Finding a owl:Class ;
+        rdfs:label "Finding" ;
+        skos:definition "An observation or measurement made during the course of a service episode about the subject and their circumstances. May be recorded as a structured Observation, a quantitative Measurement, and/or free text." ;
+        skos:exactMatch sg:Finding ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:LinkedRecord a owl:Class ;
+        rdfs:label "LinkedRecord" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:recordType ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:recordId ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sg:recordRelationship ] ;
+        skos:definition "A reference to an associated external or cross-standard record (such as a referral, service request, quality-of-care concern, response, care needs assessment, or care plan)." ;
+        skos:exactMatch sg:LinkedRecord ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:Measurement a owl:Class ;
+        rdfs:label "Measurement" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:measurementUnit ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:measurementType ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:measurementValue ] ;
+        skos:definition "A quantitative measurement of something related to the subject or their circumstances (for example \"Authorised Absences\" or \"Referrals\")." ;
+        skos:exactMatch sg:Measurement ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:Observation a owl:Class ;
+        rdfs:label "Observation" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:observationType ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sg:observationEndDate ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:observationStartDate ] ;
+        skos:definition "A qualitative observation that represents an attribute of the subject or their circumstances (for example \"NEET\" or \"free-school-meals\")." ;
+        skos:exactMatch sg:Observation ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:RelatedProfessional a owl:Class ;
+        rdfs:label "RelatedProfessional" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:professional ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:involvement ] ;
+        skos:definition "A typed reference to a Professional involved in a service episode or life event." ;
+        skos:exactMatch sg:RelatedProfessional ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:SubjectPerson a owl:Class ;
+        rdfs:label "SubjectPerson" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:involvement ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sg:person ] ;
+        skos:definition "A typed reference to a Person involved in a service episode or life event." ;
+        skos:exactMatch sg:SubjectPerson ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:active a owl:DatatypeProperty ;
+        rdfs:label "active" ;
+        rdfs:range xsd:boolean ;
+        skos:definition "Code for the entity's status - whether it is currently active." ;
+        skos:inScheme sg:safeguarding .
+
+    ## ObjectProperty
+    sg:contactMulti a owl:ObjectProperty ;
+        rdfs:label "contactMulti" ;
+        dct:title "contact" ;
+        rdfs:range sg:Contact ;
+        skos:definition "Contact information (multi-valued)." ;
+        skos:inScheme sg:safeguarding .
+
+    ## DatatypeProperty
+    sg:entityName a owl:DatatypeProperty ;
+        rdfs:label "entityName" ;
+        dct:title "name" ;
+        rdfs:range xsd:string ;
+        skos:definition "The official name of the organisation or service." ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    epc:Admin a owl:Class ;
+        rdfs:label "provision.admin" ;
+        dct:title "Admin" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Case management, paperwork, coordination, and other administrative support." .
+
+    ## Class
+    epc:AdultSafeguarding a owl:Class ;
+        rdfs:label "assessment.adult-safeguarding" ;
+        dct:title "Adult Safeguarding Enquiry" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Adult Safeguarding Enquiry (Section 42)" .
+
+    ## Class
+    epc:Assessment a owl:Class ;
+        rdfs:label "assessment" ;
+        dct:title "Assessment and Enquiry" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Enquiry, discovery, assessment, evaluation, triage, or review." .
+
+    ## Class
+    epc:CamhsPlan a owl:Class ;
+        rdfs:label "plan.CAMHS-plan" ;
+        dct:title "CAMHS Plan" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Children and Adolescent Mental Health Services (CAMHS) care plan" .
+
+    ## Class
+    epc:CareActAssessment a owl:Class ;
+        rdfs:label "assessment.care-act-assessment" ;
+        dct:title "Care Act Assessment" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Care Act Assessment" .
+
+    ## Class
+    epc:CarePlan a owl:Class ;
+        rdfs:label "plan.care-plan" ;
+        dct:title "Care Plan" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Care Plan" .
+
+    ## Class
+    epc:ChildCin a owl:Class ;
+        rdfs:label "request.child-cin" ;
+        dct:title "Child in Need Escalation (s17)" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Escalation to section 17 Child in Need (CiN) assessment." .
+
+    ## Class
+    epc:ChildEarlyHelp a owl:Class ;
+        rdfs:label "request.child-early-help" ;
+        dct:title "Early Help Request (Child)" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Request to Early Help services for a child." .
+
+    ## Class
+    epc:ChildEmergency a owl:Class ;
+        rdfs:label "request.child-emergency" ;
+        dct:title "Emergency Protection Request (Child)" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Immediate emergency protection request for a child." .
+
+    ## Class
+    epc:ChildLookedAfter a owl:Class ;
+        rdfs:label "plan.child-looked-after" ;
+        dct:title "Child Looked After" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Child in LA care" .
+
+    ## Class
+    epc:ChildS47 a owl:Class ;
+        rdfs:label "request.child-s47" ;
+        dct:title "Section 47 Enquiry Escalation" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Escalation to section 47 child protection enquiry." .
+
+    ## Class
+    epc:CinPlan a owl:Class ;
+        rdfs:label "plan.cin-plan" ;
+        dct:title "CIN Plan" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Child in Need (CIN) Plan" .
+
+    ## Class
+    epc:CpPlan a owl:Class ;
+        rdfs:label "plan.cp-plan" ;
+        dct:title "CP Plan" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Child Protection (CP) Plan" .
+
+    ## Class
+    epc:DirectProvision a owl:Class ;
+        rdfs:label "provision.direct-provision" ;
+        dct:title "Direct Provision of Care" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Hands-on care activities with the subject in the room." .
+
+    ## Class
+    epc:EarlyHelp a owl:Class ;
+        rdfs:label "assessment.early-help" ;
+        dct:title "Early Help Assessment" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Early Help Assessment / Intervention" .
+
+    ## Class
+    epc:Ehcp a owl:Class ;
+        rdfs:label "plan.ehcp" ;
+        dct:title "EHCP" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Education, Health, and Care plan" .
+
+    ## Class
+    epc:FaceToFaceContact a owl:Class ;
+        rdfs:label "provision.face-to-face-contact" ;
+        dct:title "Face-to-Face Contact" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Meetings, home visits, or one-to-one professional sessions with the subject." .
+
+    ## Class
+    epc:FamilyCourtOrder a owl:Class ;
+        rdfs:label "plan.family-court-order" ;
+        dct:title "Family Court Order" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "An order made by family court (Care Order, Residence Order, or an interim Order)." .
+
+    ## Class
+    epc:IndirectProvision a owl:Class ;
+        rdfs:label "provision.indirect-provision" ;
+        dct:title "Indirect Provision of Care" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Hands-off care support without face-to-face contact." .
+
+    ## Class
+    epc:MashReview a owl:Class ;
+        rdfs:label "assessment.MASH-review" ;
+        dct:title "MASH Review" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Multi-Agency Safeguarding Hub (MASH) review and triage of incoming referral or concern." .
+
+    ## Class
+    epc:Miscellaneous a owl:Class ;
+        rdfs:label "provision.miscellaneous" ;
+        dct:title "Miscellaneous" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Other care provision activities not covered elsewhere." .
+
+    ## Class
+    epc:Notification a owl:Class ;
+        rdfs:label "request.notification" ;
+        dct:title "Notification or Signposting" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Notification or signposting request to partner agency or community service." .
+
+    ## Class
+    epc:OtherAssessment a owl:Class ;
+        rdfs:label "assessment.other-assessment" ;
+        dct:title "Other Assessment" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Any other enquiry, discovery, assessment, evaluation, triage, or review." .
+
+    ## Class
+    epc:OtherPlan a owl:Class ;
+        rdfs:label "plan.other-plan" ;
+        dct:title "Other Plan" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Any other plan, order, or commission" .
+
+    ## Class
+    epc:Plan a owl:Class ;
+        rdfs:label "plan" ;
+        dct:title "Plan and Order" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Creation of a plan, definition of statutory responsibilities (via a court order), or commission of services." .
+
+    ## Class
+    epc:Provision a owl:Class ;
+        rdfs:label "provision" ;
+        dct:title "Provision and Contact" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Operation and delivery of services." .
+
+    ## Class
+    epc:ReferralReview a owl:Class ;
+        rdfs:label "assessment.referral-review" ;
+        dct:title "Referral Review" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Review, screening, or triage of an incoming referral by social care." .
+
+    ## Class
+    epc:RemoteContact a owl:Class ;
+        rdfs:label "provision.remote-contact" ;
+        dct:title "Remote Contact" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Virtual or telephone-based contact with the subject." .
+
+    ## Class
+    epc:Request a owl:Class ;
+        rdfs:label "request" ;
+        dct:title "Request and Escalation" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Outward request for services, intervention, or statutory escalation." .
+
+    ## Class
+    epc:Section47 a owl:Class ;
+        rdfs:label "assessment.section-47" ;
+        dct:title "Section 47 Enquiry" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Section 47 Enquiry" .
+
+    ## Class
+    epc:Service a owl:Class ;
+        rdfs:label "request.service" ;
+        dct:title "Request to Another Service" ;
+        rdfs:subClassOf sg:episode-code ;
+        skos:definition "Request to another service to take action, such as CAMHS, NHS Continuing Healthcare, advocacy, or a voluntary or community organisation." .
+
+    ## Class
+    eo:Assessment a owl:Class ;
+        rdfs:label "assessment" ;
+        dct:title "Assessment" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Progress to assessment, review, or reassessment" .
+
+    ## Class
+    eo:Continuation a owl:Class ;
+        rdfs:label "continuation" ;
+        dct:title "Continuation" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Continuation of support or services" .
+
+    ## Class
+    eo:Hospital a owl:Class ;
+        rdfs:label "hospital" ;
+        dct:title "Hospital" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Admitted to hospital" .
+
+    ## Class
+    eo:NfaDeceased a owl:Class ;
+        rdfs:label "NFA-deceased" ;
+        dct:title "NFA Deceased" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Client deceased" .
+
+    ## Class
+    eo:NfaDeclined a owl:Class ;
+        rdfs:label "NFA-declined" ;
+        dct:title "NFA Declined" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Support declined" .
+
+    ## Class
+    eo:NfaDisregard a owl:Class ;
+        rdfs:label "NFA-disregard" ;
+        dct:title "NFA Disregard" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Self-funded client or under 12 week property disregard" .
+
+    ## Class
+    eo:NfaEndedOther a owl:Class ;
+        rdfs:label "NFA-ended-other" ;
+        dct:title "NFA Ended Other" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Support ended for other reason" .
+
+    ## Class
+    eo:NfaInfo a owl:Class ;
+        rdfs:label "NFA-info" ;
+        dct:title "NFA Info" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Information and advice or signposting" .
+
+    ## Class
+    eo:NfaLocalReferral a owl:Class ;
+        rdfs:label "NFA-local-referral" ;
+        dct:title "NFA Local Referral" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Referral to other service within the local authority" .
+
+    ## Class
+    eo:NfaMoved a owl:Class ;
+        rdfs:label "NFA-moved" ;
+        dct:title "NFA Moved" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Responsibility moved to another local authority" .
+
+    ## Class
+    eo:NfaNhsReferral a owl:Class ;
+        rdfs:label "NFA-NHS-referral" ;
+        dct:title "NFA NHS Referral" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Referral to NHS services or NHS funded social care" .
+
+    ## Class
+    eo:NfaNoOfferOther a owl:Class ;
+        rdfs:label "NFA-no-offer-other" ;
+        dct:title "NFA No Offer Other" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: No services offered for other reason" .
+
+    ## Class
+    eo:NfaOther a owl:Class ;
+        rdfs:label "NFA-other" ;
+        dct:title "NFA Other" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Other" .
+
+    ## Class
+    eo:NfaPlanned a owl:Class ;
+        rdfs:label "NFA-planned" ;
+        dct:title "NFA Planned" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "No Further Action: Support ended as planned" .
+
+    ## Class
+    eo:Planning a owl:Class ;
+        rdfs:label "planning" ;
+        dct:title "Planning" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Progress to support or service planning" .
+
+    ## Class
+    eo:QualityOfCareConcern a owl:Class ;
+        rdfs:label "quality-of-care-concern" ;
+        dct:title "Quality of Care Concern" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Episode concluded or resulted in raising a quality-of-care concern regarding a provider or service." .
+
+    ## Class
+    eo:Reablement a owl:Class ;
+        rdfs:label "reablement" ;
+        dct:title "Reablement" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Progress to reablement/ST-Max" .
+
+    ## Class
+    eo:Referral a owl:Class ;
+        rdfs:label "referral" ;
+        dct:title "Referral" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Episode concluded by making an onward referral to external or partner services." .
+
+    ## Class
+    eo:Request a owl:Class ;
+        rdfs:label "request" ;
+        dct:title "Request" ;
+        rdfs:subClassOf sg:episode-outcome ;
+        skos:definition "Episode concluded by requesting a specific service." .
+
+    ## Class
+    evc:AdultCareActAssessmentReferral a owl:Class ;
+        rdfs:label "referral.adult-care-act-assessment" ;
+        dct:title "Care Act Assessment Request (Adult)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Request for Care Act needs assessment or review for an adult." .
+
+    ## Class
+    evc:AdultCrossServiceReferral a owl:Class ;
+        rdfs:label "referral.adult-cross-service" ;
+        dct:title "Cross-Service Concern (Adult)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Professional concern about an adult arising from engagement with a child." .
+
+    ## Class
+    evc:AdultGeneralReferral a owl:Class ;
+        rdfs:label "referral.adult-general" ;
+        dct:title "General Referral (Adult)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "General referral to adult social care." .
+
+    ## Class
+    evc:AdultIndependentLivingReferral a owl:Class ;
+        rdfs:label "referral.adult-independent-living" ;
+        dct:title "Independent Living Request (Adult)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Request for occupational therapy or home equipment for an adult." .
+
+    ## Class
+    evc:AdultInfoRequestReferral a owl:Class ;
+        rdfs:label "referral.adult-info-request" ;
+        dct:title "Information Request (Adult)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Inward information request regarding an adult." .
+
+    ## Class
+    evc:AdultSafeguardingReferral a owl:Class ;
+        rdfs:label "referral.adult-safeguarding" ;
+        dct:title "Safeguarding Concern Referral (Adult)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Inward safeguarding concern referral regarding an adult." .
+
+    ## Class
+    evc:AeAttendance a owl:Class ;
+        rdfs:label "ae-attendance" ;
+        dct:title "AE Attendance" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "A&E Attendance" .
+
+    ## Class
+    evc:Birth a owl:Class ;
+        rdfs:label "birth" ;
+        dct:title "Birth" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Birth" .
+
+    ## Class
+    evc:ChildCrossServiceReferral a owl:Class ;
+        rdfs:label "referral.child-cross-service" ;
+        dct:title "Cross-Service Concern (Child)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Professional concern about a child arising from engagement with an adult." .
+
+    ## Class
+    evc:ChildInfoRequestReferral a owl:Class ;
+        rdfs:label "referral.child-info-request" ;
+        dct:title "Information Request (Child)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Inward information request regarding a child." .
+
+    ## Class
+    evc:ChildSafeguardingReferral a owl:Class ;
+        rdfs:label "referral.child-safeguarding" ;
+        dct:title "Safeguarding Concern Referral (Child)" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Inward safeguarding concern referral regarding a child." .
+
+    ## Class
+    evc:Death a owl:Class ;
+        rdfs:label "death" ;
+        dct:title "Death" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Death" .
+
+    ## Class
+    evc:Homeless a owl:Class ;
+        rdfs:label "homeless" ;
+        dct:title "Homeless" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Made homeless" .
+
+    ## Class
+    evc:MissingPerson a owl:Class ;
+        rdfs:label "missing-person" ;
+        dct:title "Missing Person" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Reported Missing" .
+
+    ## Class
+    evc:QualityOfCareConcern a owl:Class ;
+        rdfs:label "quality-of-care-concern" ;
+        dct:title "Quality of Care Concern" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Quality-of-care concern raised about a care provider or service." .
+
+    ## Class
+    evc:Referral a owl:Class ;
+        rdfs:label "referral" ;
+        dct:title "Referral" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Referral made to relevant social care authority." .
+
+    ## Class
+    evc:SafeguardingConcern a owl:Class ;
+        rdfs:label "safeguarding-concern" ;
+        dct:title "Safeguarding Concern" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "Safeguarding Concern Raised" .
+
+    ## Class
+    evc:SchoolExclusion a owl:Class ;
+        rdfs:label "school-exclusion" ;
+        dct:title "School Exclusion" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "School Exclusion" .
+
+    ## Class
+    evc:SchoolSuspension a owl:Class ;
+        rdfs:label "school-suspension" ;
+        dct:title "School Suspension" ;
+        rdfs:subClassOf sg:event-code ;
+        skos:definition "School Suspension" .
+
+    ## DatatypeProperty
+    sg:involvement a owl:DatatypeProperty ;
+        rdfs:label "involvement" ;
+        rdfs:range xsd:string ;
+        skos:definition "Code for the nature of the involvement. Uses an [HL7 v3 ParticipationType code](https://terminology.hl7.org/5.2.0/CodeSystem-v3-ParticipationType.html) directly (e.g. SBJ, PPRF); not defined by this standard, so modelled as an open string." ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    mt:Attendance a owl:Class ;
+        rdfs:label "Attendance" ;
+        dct:title "Attendance" ;
+        rdfs:subClassOf sg:measurement-type ;
+        skos:definition "Pupil attendance % at school" .
+
+    ## Class
+    mt:AuthorisedAbsences a owl:Class ;
+        rdfs:label "Authorised Absences" ;
+        dct:title "Authorised Absences" ;
+        rdfs:subClassOf sg:measurement-type ;
+        skos:definition "Pupil % absences from school that are authorised" .
+
+    ## Class
+    mt:CaringHoursPerWeek a owl:Class ;
+        rdfs:label "caring-hours-per-week" ;
+        dct:title "Caring Hours Per Week" ;
+        rdfs:subClassOf sg:measurement-type ;
+        skos:definition "Total hours spent caring per week" .
+
+    ## Class
+    mt:UnauthorisedAbsences a owl:Class ;
+        rdfs:label "Unauthorised Absences" ;
+        dct:title "Unauthorised Absences" ;
+        rdfs:subClassOf sg:measurement-type ;
+        skos:definition "Pupil % absences from school that are unauthorised" .
+
+    ## Class
+    mu:Count a owl:Class ;
+        rdfs:label "count" ;
+        dct:title "Count" ;
+        rdfs:subClassOf sg:measurement-unit ;
+        skos:definition "Number of discrete items, entities, or events" .
+
+    ## Class
+    mu:Pct a owl:Class ;
+        rdfs:label "pct" ;
+        dct:title "PCT" ;
+        rdfs:subClassOf sg:measurement-unit ;
+        skos:definition "Percentage (%)" .
+
+    ## Class
+    ot:AccessOrSafety a owl:Class ;
+        rdfs:label "access-or-safety-issues" ;
+        dct:title "Access or Safety Issues" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Access or potential risk to the visiting professional." .
+
+    ## Class
+    ot:AccommodationStatus a owl:Class ;
+        rdfs:label "accommodation-status" ;
+        dct:title "Accommodation Status" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Housing and living arrangements of the individual" .
+
+    ## Class
+    ot:AccommodationStatusApprovedPremises a owl:Class ;
+        rdfs:label "accommodation-status.approved-premises" ;
+        dct:title "Accommodation Status Approved Premises" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Approved premises for offenders released from prison or under probation supervision" .
+
+    ## Class
+    ot:AccommodationStatusHealthcareFacility a owl:Class ;
+        rdfs:label "accommodation-status.healthcare-facility" ;
+        dct:title "Accommodation Status Healthcare Facility" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Acute hospital or long term healthcare residential facility" .
+
+    ## Class
+    ot:AccommodationStatusMobileAccommodation a owl:Class ;
+        rdfs:label "accommodation-status.mobile-accommodation" ;
+        dct:title "Accommodation Status Mobile Accommodation" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Mobile accommodation for Gypsy, Roma and Traveller communities" .
+
+    ## Class
+    ot:AccommodationStatusNightShelter a owl:Class ;
+        rdfs:label "accommodation-status.night-shelter" ;
+        dct:title "Accommodation Status Night Shelter" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Night shelter, emergency hostel or direct access hostel" .
+
+    ## Class
+    ot:AccommodationStatusOtherTemporary a owl:Class ;
+        rdfs:label "accommodation-status.other-temporary" ;
+        dct:title "Accommodation Status Other Temporary" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Other temporary accommodation" .
+
+    ## Class
+    ot:AccommodationStatusOwnerOccupier a owl:Class ;
+        rdfs:label "accommodation-status.owner-occupier" ;
+        dct:title "Accommodation Status Owner Occupier" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Owner occupier or shared ownership scheme" .
+
+    ## Class
+    ot:AccommodationStatusPrisonDetention a owl:Class ;
+        rdfs:label "accommodation-status.prison-detention" ;
+        dct:title "Accommodation Status Prison Detention" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Prison, young offenders institution or detention centre" .
+
+    ## Class
+    ot:AccommodationStatusRefuge a owl:Class ;
+        rdfs:label "accommodation-status.refuge" ;
+        dct:title "Accommodation Status Refuge" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Refuge" .
+
+    ## Class
+    ot:AccommodationStatusRegisteredCareHome a owl:Class ;
+        rdfs:label "accommodation-status.registered-care-home" ;
+        dct:title "Accommodation Status Registered Care Home" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Registered care home" .
+
+    ## Class
+    ot:AccommodationStatusRegisteredNursingHome a owl:Class ;
+        rdfs:label "accommodation-status.registered-nursing-home" ;
+        dct:title "Accommodation Status Registered Nursing Home" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Registered nursing home" .
+
+    ## Class
+    ot:AccommodationStatusRoughSleeping a owl:Class ;
+        rdfs:label "accommodation-status.rough-sleeping" ;
+        dct:title "Accommodation Status Rough Sleeping" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Rough sleeper or squatting" .
+
+    ## Class
+    ot:AccommodationStatusSettledMainstreamFamily a owl:Class ;
+        rdfs:label "accommodation-status.settled-mainstream-family" ;
+        dct:title "Accommodation Status Settled Mainstream Family" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Settled mainstream housing with family or friends" .
+
+    ## Class
+    ot:AccommodationStatusSharedLives a owl:Class ;
+        rdfs:label "accommodation-status.shared-lives" ;
+        dct:title "Accommodation Status Shared Lives" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Shared Lives scheme" .
+
+    ## Class
+    ot:AccommodationStatusShelteredHousing a owl:Class ;
+        rdfs:label "accommodation-status.sheltered-housing" ;
+        dct:title "Accommodation Status Sheltered Housing" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Sheltered housing, extra care housing or other sheltered housing" .
+
+    ## Class
+    ot:AccommodationStatusStayingFamilyFriendsShort a owl:Class ;
+        rdfs:label "accommodation-status.staying-family-friends-short" ;
+        dct:title "Accommodation Status Staying Family Friends Short" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Staying with family or friends as a short term guest" .
+
+    ## Class
+    ot:AccommodationStatusSupportedAccommodation a owl:Class ;
+        rdfs:label "accommodation-status.supported-accommodation" ;
+        dct:title "Accommodation Status Supported Accommodation" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Supported accommodation, supported lodgings or supported group home" .
+
+    ## Class
+    ot:AccommodationStatusTempAccommodationCouncil a owl:Class ;
+        rdfs:label "accommodation-status.temp-accommodation-council" ;
+        dct:title "Accommodation Status Temp Accommodation Council" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Placed in temporary accommodation by the council (inc. homelessness resettlement)" .
+
+    ## Class
+    ot:AccommodationStatusTenantPrivate a owl:Class ;
+        rdfs:label "accommodation-status.tenant-private" ;
+        dct:title "Accommodation Status Tenant Private" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Tenant: Private landlord" .
+
+    ## Class
+    ot:AccommodationStatusTenantSocial a owl:Class ;
+        rdfs:label "accommodation-status.tenant-social" ;
+        dct:title "Accommodation Status Tenant Social" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Tenant: Local authority or other social housing provider" .
+
+    ## Class
+    ot:AccommodationStatusUnknown a owl:Class ;
+        rdfs:label "accommodation-status.unknown" ;
+        dct:title "Accommodation Status Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Unknown" .
+
+    ## Class
+    ot:AsdDiagnosis a owl:Class ;
+        rdfs:label "asd-diagnosis" ;
+        dct:title "ASD Diagnosis" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Observed Autism Spectrum Disorder (ASD) diagnosis" .
+
+    ## Class
+    ot:ClientFundingStatus a owl:Class ;
+        rdfs:label "client-funding-status" ;
+        dct:title "Client Funding Status" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Funding status of the client for social care services" .
+
+    ## Class
+    ot:ClientFundingStatusFullyClientFunded a owl:Class ;
+        rdfs:label "client-funding-status.fully-client-funded" ;
+        dct:title "Client Funding Status Fully Client Funded" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Fully client funded" .
+
+    ## Class
+    ot:ClientFundingStatusFullySocialCareFunded a owl:Class ;
+        rdfs:label "client-funding-status.fully-social-care-funded" ;
+        dct:title "Client Funding Status Fully Social Care Funded" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Fully social care funded" .
+
+    ## Class
+    ot:ClientFundingStatusJointFunded a owl:Class ;
+        rdfs:label "client-funding-status.joint-funded" ;
+        dct:title "Client Funding Status Joint Funded" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Joint client and social care funded" .
+
+    ## Class
+    ot:ClientFundingStatusUnknown a owl:Class ;
+        rdfs:label "client-funding-status.unknown" ;
+        dct:title "Client Funding Status Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Unknown" .
+
+    ## Class
+    ot:DbsCheck a owl:Class ;
+        rdfs:label "dbs-check" ;
+        dct:title "DBS Check" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Recorded Disclosure and Barring Service (DBS) check" .
+
+    ## Class
+    ot:DementiaDiagnosis a owl:Class ;
+        rdfs:label "dementia-diagnosis" ;
+        dct:title "Dementia Diagnosis" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Observed dementia diagnosis" .
+
+    ## Class
+    ot:DigitalKeySafe a owl:Class ;
+        rdfs:label "digital-keysafe" ;
+        dct:title "Digital Key Safe" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "There is a secure key safe attached to the exterior of the individual's home to allow authorised professionals to gain entry" .
+
+    ## Class
+    ot:Eal a owl:Class ;
+        rdfs:label "EAL" ;
+        dct:title "EAL" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "English as an additional language" .
+
+    ## Class
+    ot:EalIso6391Code a owl:Class ;
+        rdfs:label "EAL.<ISO 639-1 code>" ;
+        dct:title "EAL ISO 639-1 Language Code" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Two-letter code for observed first language, using [ISO 639-1](https://www.iso.org/iso-639-language-code)" .
+
+    ## Class
+    ot:EmploymentStatus a owl:Class ;
+        rdfs:label "employment-status" ;
+        dct:title "Employment Status" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Employment status of the individual" .
+
+    ## Class
+    ot:EmploymentStatusNotSeekingOrRetired a owl:Class ;
+        rdfs:label "employment-status.not-seeking-or-retired" ;
+        dct:title "Employment Status Not Seeking or Retired" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Not in paid employment: Not actively seeking work or retired" .
+
+    ## Class
+    ot:EmploymentStatusPaid16hPlus a owl:Class ;
+        rdfs:label "employment-status.paid-16h-plus" ;
+        dct:title "Employment Status Paid 16h Plus" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Paid: 16 or more hours a week" .
+
+    ## Class
+    ot:EmploymentStatusPaidHoursUnknown a owl:Class ;
+        rdfs:label "employment-status.paid-hours-unknown" ;
+        dct:title "Employment Status Paid Hours Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Paid: Hours per week unknown" .
+
+    ## Class
+    ot:EmploymentStatusPaidUnder16h a owl:Class ;
+        rdfs:label "employment-status.paid-under-16h" ;
+        dct:title "Employment Status Paid Under 16h" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Paid: Less than 16 hours a week" .
+
+    ## Class
+    ot:EmploymentStatusSeekingWork a owl:Class ;
+        rdfs:label "employment-status.seeking-work" ;
+        dct:title "Employment Status Seeking Work" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Not in paid employment: Seeking work" .
+
+    ## Class
+    ot:EmploymentStatusUnknown a owl:Class ;
+        rdfs:label "employment-status.unknown" ;
+        dct:title "Employment Status Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Unknown" .
+
+    ## Class
+    ot:EmploymentStatusVoluntaryOnly a owl:Class ;
+        rdfs:label "employment-status.voluntary-only" ;
+        dct:title "Employment Status Voluntary Only" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Not in paid employment: Voluntary work only" .
+
+    ## Class
+    ot:FreeSchoolMeals a owl:Class ;
+        rdfs:label "free-school-meals" ;
+        dct:title "Free School Meals" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Recipient of free school meals (FSM)" .
+
+    ## Class
+    ot:HasUnpaidCarer a owl:Class ;
+        rdfs:label "has-unpaid-carer" ;
+        dct:title "Has Unpaid Carer" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Has an unpaid carer" .
+
+    ## Class
+    ot:HearingImpairment a owl:Class ;
+        rdfs:label "hearing-impairment" ;
+        dct:title "Hearing Impairment" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Observed hearing impairment status" .
+
+    ## Class
+    ot:HearingImpairmentDeafWithSpeech a owl:Class ;
+        rdfs:label "hearing-impairment.deaf-with-speech" ;
+        dct:title "Hearing Impairment Deaf With Speech" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Deaf with speech" .
+
+    ## Class
+    ot:HearingImpairmentDeafWithoutSpeech a owl:Class ;
+        rdfs:label "hearing-impairment.deaf-without-speech" ;
+        dct:title "Hearing Impairment Deaf Without Speech" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Deaf without speech" .
+
+    ## Class
+    ot:HearingImpairmentHardOfHearing a owl:Class ;
+        rdfs:label "hearing-impairment.hard-of-hearing" ;
+        dct:title "Hearing Impairment Hard of Hearing" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Hard of hearing" .
+
+    ## Class
+    ot:HearingImpairmentNoImpairment a owl:Class ;
+        rdfs:label "hearing-impairment.no-impairment" ;
+        dct:title "Hearing Impairment No Impairment" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "No hearing impairment" .
+
+    ## Class
+    ot:HearingImpairmentSeverityUnknown a owl:Class ;
+        rdfs:label "hearing-impairment.severity-unknown" ;
+        dct:title "Hearing Impairment Severity Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Hearing impairment: Severity unknown" .
+
+    ## Class
+    ot:HearingImpairmentUnknown a owl:Class ;
+        rdfs:label "hearing-impairment.unknown" ;
+        dct:title "Hearing Impairment Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Unknown" .
+
+    ## Class
+    ot:KnownToBeAbusive a owl:Class ;
+        rdfs:label "known-to-be-abusive" ;
+        dct:title "Known to be abusive" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "The individual is known to be abusive" .
+
+    ## Class
+    ot:KnownToMAPPA a owl:Class ;
+        rdfs:label "known-to-MAPPA" ;
+        dct:title "Known to MAPPA" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "The individual is known to a Multi-Agency Public Protection Arrangement (MAPPA)" .
+
+    ## Class
+    ot:KnownToMARAC a owl:Class ;
+        rdfs:label "known-to-MARAC" ;
+        dct:title "Known to MARAC" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "The individual is known to a Multi-Agency Risk Assessment Conference (MARAC)" .
+
+    ## Class
+    ot:LegalStatus a owl:Class ;
+        rdfs:label "legal-status" ;
+        dct:title "Legal Status" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "The individual's legal status" .
+
+    ## Class
+    ot:LegalStatusCourtAppointedHealthWelfare a owl:Class ;
+        rdfs:label "legal-status.court-appointed-health-welfare" ;
+        dct:title "Legal Status Court of Protection -- Court Appointed Deputy for Health and Welfare" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "A court of protection has authorised someone else to make personal health and welfare decisions for the individual" .
+
+    ## Class
+    ot:LegalStatusCourtAppointedPropertyFinances a owl:Class ;
+        rdfs:label "legal-status.court-appointed-property-finances" ;
+        dct:title "Legal Status Court of Protection -- Court Appointed Deputy for Property and Financial Affairs" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "A court of protection has authorised someone else to make personal property and financial decisions for the individual" .
+
+    ## Class
+    ot:LegalStatusDoLS a owl:Class ;
+        rdfs:label "legal-status.deprivation-of-liberty-safeguards" ;
+        dct:title "Deprivation of Liberty Safeguards (DoLS)" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Legal Status A Deprivation of Liberty Safeguards (DoLS) authorisation has been made" .
+
+    ## Class
+    ot:LegalStatusLastingPowerOfAttorney a owl:Class ;
+        rdfs:label "legal-status.lasting-power-of-attorney" ;
+        dct:title "Legal Status Active Lasting Power of Attorney" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "A Lasting Power of Attorney document is active, meaning the individual has chosen others to make decisions on their behalf" .
+
+    ## Class
+    ot:LegalStatusSection117 a owl:Class ;
+        rdfs:label "legal-status.section-117" ;
+        dct:title "Legal Status Section 117" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Legal Status The person has been detained in hospital under Sections 3, 37, 45A, 47, or 48 of the Mental Health Act 1983, or has been placed on a Community Treatment order (17A), and is now entitled to aftercare under Section 117." .
+
+    ## Class
+    ot:NRPF a owl:Class ;
+        rdfs:label "no-recourse-to-public-funds" ;
+        dct:title "No Recourse to Public Funds (NRPF)" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "The individual cannot claim public funds for their social care (like benefits or housing assistance), as per Section 115(9) of the Immigration and Asylum Act 1999" .
+
+    ## Class
+    ot:Neet a owl:Class ;
+        rdfs:label "NEET" ;
+        dct:title "NEET" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Not in Education, Employment, or Training" .
+
+    ## Class
+    ot:NonAccidentalInjury a owl:Class ;
+        rdfs:label "non-accidental-injury" ;
+        dct:title "Non Accidental Injury" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Observed non-accidental injury" .
+
+    ## Class
+    ot:PersistentSchoolAbsences a owl:Class ;
+        rdfs:label "persistent-school-absences" ;
+        dct:title "Persistent School Absences" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Reported persistent absences from school" .
+
+    ## Class
+    ot:PupilPremium a owl:Class ;
+        rdfs:label "pupil-premium" ;
+        dct:title "Pupil Premium" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Eligible for Pupil Premium" .
+
+    ## Class
+    ot:Religion a owl:Class ;
+        rdfs:label "religion" ;
+        dct:title "Religion" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Religious affiliation" .
+
+    ## Class
+    ot:ReligionHl7Code a owl:Class ;
+        rdfs:label "religion.<HL7 code>" ;
+        dct:title "Religion HL7 Code" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Numeric code for [religious affiliations](https://terminology.hl7.org/7.2.0/en/CodeSystem-v3-ReligiousAffiliation.html)" .
+
+    ## Class
+    ot:RiskExploitation a owl:Class ;
+        rdfs:label "risk.exploitation" ;
+        dct:title "Risk Risk of exploitation" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Risk of falling victim to exploitation" .
+
+    ## Class
+    ot:RiskFalling a owl:Class ;
+        rdfs:label "risk.falling" ;
+        dct:title "Risk Risk of falling" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Risk of falling" .
+
+    ## Class
+    ot:RiskModernDaySlavery a owl:Class ;
+        rdfs:label "risk.modern-day-slavery" ;
+        dct:title "Risk Risk of Modern Day Slavery" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Risk of falling victim to Modern Day Slavery" .
+
+    ## Class
+    ot:Send a owl:Class ;
+        rdfs:label "SEND" ;
+        dct:title "SEND" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Observed special educational needs and disabilities, via DfE codes" .
+
+    ## Class
+    ot:SendAsc a owl:Class ;
+        rdfs:label "SEND.ASC" ;
+        dct:title "SEND ASC" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Autistic Spectrum Condition: including Asperger's Syndrome and Autism with associated difficulties such as difficulties with language, communication, imagination and social interactions." .
+
+    ## Class
+    ot:SendDs a owl:Class ;
+        rdfs:label "SEND.DS" ;
+        dct:title "SEND DS" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Down Syndrome: a genetic disorder caused by the presence of all or part of a third copy of chromosome 21." .
+
+    ## Class
+    ot:SendHi a owl:Class ;
+        rdfs:label "SEND.HI" ;
+        dct:title "SEND HI" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Hearing Impairment: With a degree of hearing loss." .
+
+    ## Class
+    ot:SendMld a owl:Class ;
+        rdfs:label "SEND.MLD" ;
+        dct:title "SEND MLD" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Moderate Learning Difficulty: well below expected levels of attainment in all or most areas of the curriculum, despite appropriate interventions. They will have much greater difficulty than their peers in acquiring basic literacy and numeracy skills and in understanding concepts. They may also have associated speech and language delay, low self-esteem, low levels of concentration and underdeveloped social skills." .
+
+    ## Class
+    ot:SendMsi a owl:Class ;
+        rdfs:label "SEND.MSI" ;
+        dct:title "SEND MSI" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Multi Sensory Impairment: combined vision and hearing impairments." .
+
+    ## Class
+    ot:SendNsa a owl:Class ;
+        rdfs:label "SEND.NSA" ;
+        dct:title "SEND NSA" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "NSA SEN support but no specialist assessment of type of need." .
+
+    ## Class
+    ot:SendOth a owl:Class ;
+        rdfs:label "SEND.OTH" ;
+        dct:title "SEND OTH" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Other SEND: any other special educational need or disability not covered by the other codes." .
+
+    ## Class
+    ot:SendPd a owl:Class ;
+        rdfs:label "SEND.PD" ;
+        dct:title "SEND PD" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Physical Disability: limitation on a person's physical functioning, mobility, dexterity or stamina." .
+
+    ## Class
+    ot:SendPmld a owl:Class ;
+        rdfs:label "SEND.PMLD" ;
+        dct:title "SEND PMLD" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Profound and Multiple Learning Difficulty: have severe and complex learning difficulties as well as a physical disability or sensory impairment." .
+
+    ## Class
+    ot:SendSemh a owl:Class ;
+        rdfs:label "SEND.SEMH" ;
+        dct:title "SEND SEMH" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Social, Emotional and Mental Health difficulties: These may include becoming withdrawn or isolated, as well as displaying challenging, disruptive or disturbing behaviour. These behaviours may reflect underlying mental health difficulties such as anxiety or depression, self-harming, substance misuse, eating disorders or physical symptoms that are medically unexplained." .
+
+    ## Class
+    ot:SendSlcn a owl:Class ;
+        rdfs:label "SEND.SLCN" ;
+        dct:title "SEND SLCN" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Speech, Language and Communication Needs: difficulty in communicating with others such as difficulty saying what they want to, understanding what is being said to them, difficulties understanding and applying social rules." .
+
+    ## Class
+    ot:SendSld a owl:Class ;
+        rdfs:label "SEND.SLD" ;
+        dct:title "SEND SLD" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Severe Learning Difficulty: significant intellectual or cognitive impairments and are likely to need support in all areas of the curriculum." .
+
+    ## Class
+    ot:SendSpld a owl:Class ;
+        rdfs:label "SEND.SpLD" ;
+        dct:title "SEND SpLD" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Specific learning Difficulty: difficulty that affect one or more specific aspects of learning. This encompasses a range of conditions including dyslexia, dyscalculia, dysgraphia, dyspraxia etc." .
+
+    ## Class
+    ot:SendVi a owl:Class ;
+        rdfs:label "SEND.VI" ;
+        dct:title "SEND VI" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Visual Impairment: Partial or complete loss of sight not correctable by usual means (e.g. prescribed glasses or contact lens)." .
+
+    ## Class
+    ot:SlowToReact a owl:Class ;
+        rdfs:label "slow-to-react" ;
+        dct:title "Slow to React" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "The individual takes longer than expected to respond to verbal cues (eg. questions asked of them) or physical stimuli (eg. their doorbell)" .
+
+    ## Class
+    ot:SupportReason a owl:Class ;
+        rdfs:label "support-reason" ;
+        dct:title "Support Reason" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Primary reason for requiring adult social care support" .
+
+    ## Class
+    ot:SupportReasonAsylumSeeker a owl:Class ;
+        rdfs:label "support-reason.asylum-seeker" ;
+        dct:title "Support Reason Asylum Seeker" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Social Support: Asylum seeker support" .
+
+    ## Class
+    ot:SupportReasonLearningDisability a owl:Class ;
+        rdfs:label "support-reason.learning-disability" ;
+        dct:title "Support Reason Learning Disability" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Learning disability support" .
+
+    ## Class
+    ot:SupportReasonMemoryCognition a owl:Class ;
+        rdfs:label "support-reason.memory-cognition" ;
+        dct:title "Support Reason Memory Cognition" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Support with memory and cognition" .
+
+    ## Class
+    ot:SupportReasonMentalHealth a owl:Class ;
+        rdfs:label "support-reason.mental-health" ;
+        dct:title "Support Reason Mental Health" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Mental health support" .
+
+    ## Class
+    ot:SupportReasonPhysicalAccessMobility a owl:Class ;
+        rdfs:label "support-reason.physical-access-mobility" ;
+        dct:title "Support Reason Physical Access Mobility" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Physical support: Access and mobility only" .
+
+    ## Class
+    ot:SupportReasonPhysicalPersonalCare a owl:Class ;
+        rdfs:label "support-reason.physical-personal-care" ;
+        dct:title "Support Reason Physical Personal Care" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Physical Support: Personal care support" .
+
+    ## Class
+    ot:SupportReasonSensoryDual a owl:Class ;
+        rdfs:label "support-reason.sensory-dual" ;
+        dct:title "Support Reason Sensory Dual" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Sensory Support: Support for dual impairment" .
+
+    ## Class
+    ot:SupportReasonSensoryHearing a owl:Class ;
+        rdfs:label "support-reason.sensory-hearing" ;
+        dct:title "Support Reason Sensory Hearing" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Sensory Support: Support for hearing impairment" .
+
+    ## Class
+    ot:SupportReasonSensoryVisual a owl:Class ;
+        rdfs:label "support-reason.sensory-visual" ;
+        dct:title "Support Reason Sensory Visual" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Sensory Support: Support for visual impairment" .
+
+    ## Class
+    ot:SupportReasonSocialIsolationOther a owl:Class ;
+        rdfs:label "support-reason.social-isolation-other" ;
+        dct:title "Support Reason Social Isolation Other" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Social support: Support for social isolation or other reason" .
+
+    ## Class
+    ot:SupportReasonSubstanceMisuse a owl:Class ;
+        rdfs:label "support-reason.substance-misuse" ;
+        dct:title "Support Reason Substance Misuse" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Social support: Substance misuse support" .
+
+    ## Class
+    ot:SupportReasonUnknown a owl:Class ;
+        rdfs:label "support-reason.unknown" ;
+        dct:title "Support Reason Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Unknown" .
+
+    ## Class
+    ot:SupportReasonUnpaidCarer a owl:Class ;
+        rdfs:label "support-reason.unpaid-carer" ;
+        dct:title "Support Reason Unpaid Carer" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Social support: Support to unpaid carer" .
+
+    ## Class
+    ot:TempAccomodation a owl:Class ;
+        rdfs:label "temp-accomodation" ;
+        dct:title "Temp Accomodation" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Living in temporary accomodation" .
+
+    ## Class
+    ot:VisualImpairment a owl:Class ;
+        rdfs:label "visual-impairment" ;
+        dct:title "Visual Impairment" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Observed visual impairment status" .
+
+    ## Class
+    ot:VisualImpairmentBlind a owl:Class ;
+        rdfs:label "visual-impairment.blind" ;
+        dct:title "Visual Impairment Blind" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Blind/severely sight impaired" .
+
+    ## Class
+    ot:VisualImpairmentNoImpairment a owl:Class ;
+        rdfs:label "visual-impairment.no-impairment" ;
+        dct:title "Visual Impairment No Impairment" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "No visual impairment" .
+
+    ## Class
+    ot:VisualImpairmentPartiallySighted a owl:Class ;
+        rdfs:label "visual-impairment.partially-sighted" ;
+        dct:title "Visual Impairment Partially Sighted" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Partial sight/sight impaired" .
+
+    ## Class
+    ot:VisualImpairmentSeverityUnknown a owl:Class ;
+        rdfs:label "visual-impairment.severity-unknown" ;
+        dct:title "Visual Impairment Severity Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Visual impairment - severity unknown" .
+
+    ## Class
+    ot:VisualImpairmentUnknown a owl:Class ;
+        rdfs:label "visual-impairment.unknown" ;
+        dct:title "Visual Impairment Unknown" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Unknown" .
+
+    ## Class
+    oc:LocalAuthority a owl:Class ;
+        rdfs:label "local-authority" ;
+        dct:title "Local Authority" ;
+        rdfs:subClassOf sg:organisation-code ;
+        skos:definition "Local Authority" .
+
+    ## Class
+    oc:NhsTrust a owl:Class ;
+        rdfs:label "nhs-trust" ;
+        dct:title "NHS Trust" ;
+        rdfs:subClassOf sg:organisation-code ;
+        skos:definition "NHS Trust" .
+
+    ## Class
+    oc:PoliceForce a owl:Class ;
+        rdfs:label "police-force" ;
+        dct:title "Police Force" ;
+        rdfs:subClassOf sg:organisation-code ;
+        skos:definition "Police Force" .
+
+    ## Class
+    rr:ConcurrentWith a owl:Class ;
+        rdfs:label "concurrentWith" ;
+        dct:title "Concurrent with" ;
+        rdfs:subClassOf sg:record-relationship ;
+        skos:definition "This record is concurrent with the linked record." .
+
+    ## Class
+    rr:DeescalationOf a owl:Class ;
+        rdfs:label "deescalationOf" ;
+        dct:title "Deescalation of" ;
+        rdfs:subClassOf sg:record-relationship ;
+        skos:definition "This record is a deescalation of the linked record." .
+
+    ## Class
+    rr:EscalationOf a owl:Class ;
+        rdfs:label "escalationOf" ;
+        dct:title "Escalation of" ;
+        rdfs:subClassOf sg:record-relationship ;
+        skos:definition "This record is an escalation of the linked record." .
+
+    ## Class
+    rr:FollowupTo a owl:Class ;
+        rdfs:label "followupTo" ;
+        dct:title "Follow up to" ;
+        rdfs:subClassOf sg:record-relationship ;
+        skos:definition "This record is a follow up to the linked record." .
+
+    ## Class
+    rr:ReactivationOf a owl:Class ;
+        rdfs:label "reactivationOf" ;
+        dct:title "Reactivation of" ;
+        rdfs:subClassOf sg:record-relationship ;
+        skos:definition "This record is a reactivation of the linked record." .
+
+    ## Class
+    rtc:Assessment a owl:Class ;
+        rdfs:label "assessment" ;
+        dct:title "Care Needs Assessment" ;
+        rdfs:subClassOf sg:record-type ;
+        skos:definition "Care needs assessment record (PUB05)." .
+
+    ## Class
+    rtc:Plan a owl:Class ;
+        rdfs:label "plan" ;
+        dct:title "Care Plan" ;
+        rdfs:subClassOf sg:record-type ;
+        skos:definition "Care plan or support plan record (PUB05)." .
+
+    ## Class
+    rtc:QualityOfCareConcern a owl:Class ;
+        rdfs:label "quality-of-care-concern" ;
+        dct:title "Quality of Care Concern" ;
+        rdfs:subClassOf sg:record-type ;
+        skos:definition "Quality-of-care concern raised about a care provider or service (PUB06)." .
+
+    ## Class
+    rtc:Referral a owl:Class ;
+        rdfs:label "referral" ;
+        dct:title "Referral" ;
+        rdfs:subClassOf sg:record-type ;
+        skos:definition "Inward referral into social services (PUB06)." .
+
+    ## Class
+    rtc:Request a owl:Class ;
+        rdfs:label "request" ;
+        dct:title "Request" ;
+        rdfs:subClassOf sg:record-type ;
+        skos:definition "Outward request for services (PUB06)." .
+
+    ## Class
+    rtc:Response a owl:Class ;
+        rdfs:label "response" ;
+        dct:title "Response" ;
+        rdfs:subClassOf sg:record-type ;
+        skos:definition "Record of a response to a referral, request or quality-of-care concern (PUB06)." .
+
+    ## ObjectProperty
+    sg:relatedServiceRef a owl:ObjectProperty ;
+        rdfs:label "relatedServiceRef" ;
+        dct:title "relatedService" ;
+        rdfs:range sg:Identifier ;
+        skos:definition "References (by Identifier) to Services associated with the entity." ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    svc:AMHP a owl:Class ;
+        rdfs:label "AMHP" ;
+        dct:title "AMHP Service" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Approved Mental Health Professional service, which coordinates assessments under the Mental Health Act 1983." .
+
+    ## Class
+    svc:AdultFrontDoor a owl:Class ;
+        rdfs:label "adult-front-door" ;
+        dct:title "Adult Social Care Front Door" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "The first point of contact for adult social care, which receives and triages contacts, referrals and requests for support. Also known locally as a contact centre, first contact or access team." .
+
+    ## Class
+    svc:AdultSafeguarding a owl:Class ;
+        rdfs:label "adult-safeguarding" ;
+        dct:title "Adult Safeguarding Team" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "The team that receives adult safeguarding concerns and makes or coordinates enquiries under section 42 of the Care Act 2014." .
+
+    ## Class
+    svc:AdultSocialCare a owl:Class ;
+        rdfs:label "social-care.adults" ;
+        dct:title "Adult Social Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Local authority adult social care services." .
+
+    ## Class
+    svc:Advocacy a owl:Class ;
+        rdfs:label "advocacy" ;
+        dct:title "Advocacy" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Advocacy" .
+
+    ## Class
+    svc:AlternativeProvisionSchool a owl:Class ;
+        rdfs:label "alternative-provision-school" ;
+        dct:title "Alternative Provision School" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Alternative provision school" .
+
+    ## Class
+    svc:CHC a owl:Class ;
+        rdfs:label "CHC" ;
+        dct:title "NHS CHC" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "NHS CHC" .
+
+    ## Class
+    svc:CMHT a owl:Class ;
+        rdfs:label "CMHT" ;
+        dct:title "CMHT" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "CMHT" .
+
+    ## Class
+    svc:Camhs a owl:Class ;
+        rdfs:label "CAMHS" ;
+        dct:title "CAMHS" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Children and Adolescent mental health services" .
+
+    ## Class
+    svc:CarerRespite a owl:Class ;
+        rdfs:label "carer-respite" ;
+        dct:title "Carer Respite" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Unpaid carer respite" .
+
+    ## Class
+    svc:CarerSittingService a owl:Class ;
+        rdfs:label "carer-sitting-service" ;
+        dct:title "Carer Sitting Service" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Unpaid carer sitting service" .
+
+    ## Class
+    svc:CarerUniversalServices a owl:Class ;
+        rdfs:label "carer-universal-services" ;
+        dct:title "Carer Universal Services" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Unpaid carer universal services" .
+
+    ## Class
+    svc:ChildrensSocialCare a owl:Class ;
+        rdfs:label "social-care.children" ;
+        dct:title "Children's Social Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Local authority children's social care services." .
+
+    ## Class
+    svc:CommunitySupportedLiving a owl:Class ;
+        rdfs:label "community-supported-living" ;
+        dct:title "Community Supported Living" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Community supported living" .
+
+    ## Class
+    svc:D2A a owl:Class ;
+        rdfs:label "D2A" ;
+        dct:title "D2A" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "D2A" .
+
+    ## Class
+    svc:DaySupport a owl:Class ;
+        rdfs:label "day-support" ;
+        dct:title "Day Support" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Day support" .
+
+    ## Class
+    svc:DirectPayment a owl:Class ;
+        rdfs:label "direct-payment" ;
+        dct:title "Direct Payment" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Direct payment" .
+
+    ## Class
+    svc:DoLS a owl:Class ;
+        rdfs:label "DoLS" ;
+        dct:title "DoLs" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "DoLs" .
+
+    ## Class
+    svc:EarlyHelp a owl:Class ;
+        rdfs:label "early-help" ;
+        dct:title "Early Help" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Early help" .
+
+    ## Class
+    svc:EducationWelfare a owl:Class ;
+        rdfs:label "education-welfare" ;
+        dct:title "Education Welfare Officer" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Education welfare officer" .
+
+    ## Class
+    svc:EmergencyDutyTeam a owl:Class ;
+        rdfs:label "emergency-duty-team" ;
+        dct:title "Emergency Duty Team" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Out-of-hours social care service covering urgent situations for children and adults when daytime teams are closed." .
+
+    ## Class
+    svc:EmergencySupport a owl:Class ;
+        rdfs:label "emergency-support" ;
+        dct:title "Emergency Support" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Emergency support" .
+
+    ## Class
+    svc:EndOfLifeCare a owl:Class ;
+        rdfs:label "end-of-life-care" ;
+        dct:title "End of Life Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "End of life care" .
+
+    ## Class
+    svc:Equipment a owl:Class ;
+        rdfs:label "equipment" ;
+        dct:title "Equipment" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Equipment" .
+
+    ## Class
+    svc:ExtraCareHousing a owl:Class ;
+        rdfs:label "extra-care-housing" ;
+        dct:title "Extra Care Housing" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Extra care housing" .
+
+    ## Class
+    svc:FamilyCourt a owl:Class ;
+        rdfs:label "family-court" ;
+        dct:title "Family Court" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Family Court" .
+
+    ## Class
+    svc:HighSchool a owl:Class ;
+        rdfs:label "high-school" ;
+        dct:title "High School" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Secondary or High School" .
+
+    ## Class
+    svc:HomeAdaptations a owl:Class ;
+        rdfs:label "home-adaptations" ;
+        dct:title "Home Adaptations" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Home adaptations" .
+
+    ## Class
+    svc:HomeSupportDomiciliary a owl:Class ;
+        rdfs:label "home-support-domiciliary" ;
+        dct:title "Home Support Domiciliary" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Home support or domiciliary care" .
+
+    ## Class
+    svc:HospitalSocialWork a owl:Class ;
+        rdfs:label "hospital-social-work" ;
+        dct:title "Hospital Social Work Team" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Social workers based in or linked to a hospital, who assess and plan support for people being discharged." .
+
+    ## Class
+    svc:InformationAndAdvice a owl:Class ;
+        rdfs:label "information-and-advice" ;
+        dct:title "Information and Advice" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Information, advice and signposting about care and support, which local authorities must provide under section 4 of the Care Act 2014." .
+
+    ## Class
+    svc:LGA a owl:Class ;
+        rdfs:label "LGA.<LGA Taxonomy Code>" ;
+        dct:title "Local Government Association Service Taxonomy" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Numeric code from the [Local Government Association Service Taxonomy](https://webservices.esd.org.uk/lists/services)" .
+
+    ## Class
+    svc:LearningEducationEmployment a owl:Class ;
+        rdfs:label "learning-education-employment" ;
+        dct:title "Learning Education Employment" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Learning, education or employment support" .
+
+    ## Class
+    svc:LeavingCare a owl:Class ;
+        rdfs:label "leaving-care" ;
+        dct:title "Leaving Care Service" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "The local authority's service for care leavers, including personal advisers and support for former relevant children up to age 25 under the Children Act 1989. Also known locally as a 16+, after care or independent living service." .
+
+    ## Class
+    svc:LongTermNursingCare a owl:Class ;
+        rdfs:label "long-term-nursing-care" ;
+        dct:title "Long Term Nursing Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Long term nursing care" .
+
+    ## Class
+    svc:LongTermResidentialCare a owl:Class ;
+        rdfs:label "long-term-residential-care" ;
+        dct:title "Long Term Residential Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Long term residential care" .
+
+    ## Class
+    svc:MASH a owl:Class ;
+        rdfs:label "MASH" ;
+        dct:title "MASH / Safeguarding Services" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "MASH / safeguarding services" .
+
+    ## Class
+    svc:Meals a owl:Class ;
+        rdfs:label "meals" ;
+        dct:title "Meals" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Meals" .
+
+    ## Class
+    svc:OccupationalTherapy a owl:Class ;
+        rdfs:label "occupational-therapy" ;
+        dct:title "Occupational Therapy" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Occupational therapy" .
+
+    ## Class
+    svc:OtherCarerSupport a owl:Class ;
+        rdfs:label "other-carer-support" ;
+        dct:title "Other Carer Support" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Other unpaid carer support" .
+
+    ## Class
+    svc:OtherLongTermSupport a owl:Class ;
+        rdfs:label "other-long-term-support" ;
+        dct:title "Other Long Term Support" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Other long term support" .
+
+    ## Class
+    svc:OtherProfessionalSupport a owl:Class ;
+        rdfs:label "other-professional-support" ;
+        dct:title "Other Professional Support" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Professional support: Other" .
+
+    ## Class
+    svc:OtherShortTermSupport a owl:Class ;
+        rdfs:label "other-short-term-support" ;
+        dct:title "Other Short Term Support" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Other short term support" .
+
+    ## Class
+    svc:PrimarySchool a owl:Class ;
+        rdfs:label "primary-school" ;
+        dct:title "Primary School" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Primary School" .
+
+    ## Class
+    svc:Reablement a owl:Class ;
+        rdfs:label "reablement" ;
+        dct:title "Reablement" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Reablement" .
+
+    ## Class
+    svc:S117Aftercare a owl:Class ;
+        rdfs:label "s117-aftercare" ;
+        dct:title "S117 Aftercare" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:altLabel "S117-aftercare" ;
+        skos:definition "S117 aftercare" .
+
+    ## Class
+    svc:SenHighSchool a owl:Class ;
+        rdfs:label "SEN-high-school" ;
+        dct:title "SEN High School" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Secondary or High School with specialist SEN services" .
+
+    ## Class
+    svc:SenPrimarySchool a owl:Class ;
+        rdfs:label "SEN-primary-school" ;
+        dct:title "SEN Primary School" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Primary School with specialist SEN services" .
+
+    ## Class
+    svc:SensoryTeam a owl:Class ;
+        rdfs:label "sensory-team" ;
+        dct:title "Sensory Teams" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Sensory teams" .
+
+    ## Class
+    svc:SharedLives a owl:Class ;
+        rdfs:label "shared-lives" ;
+        dct:title "Shared Lives" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Shared Lives" .
+
+    ## Class
+    svc:ShortTermNursingCare a owl:Class ;
+        rdfs:label "short-term-nursing-care" ;
+        dct:title "Short Term Nursing Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Short term nursing care" .
+
+    ## Class
+    svc:ShortTermResidentialCare a owl:Class ;
+        rdfs:label "short-term-residential-care" ;
+        dct:title "Short Term Residential Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Short term residential care" .
+
+    ## Class
+    svc:SocialCare a owl:Class ;
+        rdfs:label "social-care" ;
+        dct:title "Social Care" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Local authority social care, where children's and adult services are not distinguished. Use the children's or adult code where known." .
+
+    ## Class
+    svc:SocialWorkerSupport a owl:Class ;
+        rdfs:label "social-worker-support" ;
+        dct:title "Social Worker Support" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Professional support: Social worker" .
+
+    ## Class
+    svc:Telecare a owl:Class ;
+        rdfs:label "telecare" ;
+        dct:title "Telecare / Assistive Technology" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Technology that helps a person stay safe and independent at home, such as community alarms, sensors and monitoring." .
+
+    ## Class
+    svc:Transport a owl:Class ;
+        rdfs:label "transport" ;
+        dct:title "Transport" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Transport" .
+
+    ## Class
+    svc:YouthOffending a owl:Class ;
+        rdfs:label "youth-offending" ;
+        dct:title "Youth Offending" ;
+        rdfs:subClassOf sg:service-code ;
+        skos:definition "Youth Offending Team" .
+
+    ## Class
+    scf:Annually a owl:Class ;
+        rdfs:label "annually" ;
+        dct:title "Annually" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Annually" .
+
+    ## Class
+    scf:Daily a owl:Class ;
+        rdfs:label "daily" ;
+        dct:title "Daily" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Daily" .
+
+    ## Class
+    scf:Fortnightly a owl:Class ;
+        rdfs:label "fortnightly" ;
+        dct:title "Fortnightly" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Fortnightly" .
+
+    ## Class
+    scf:FourWeekly a owl:Class ;
+        rdfs:label "four-weekly" ;
+        dct:title "Four Weekly" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "4-weekly" .
+
+    ## Class
+    scf:Hourly a owl:Class ;
+        rdfs:label "hourly" ;
+        dct:title "Hourly" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Hourly" .
+
+    ## Class
+    scf:Monthly a owl:Class ;
+        rdfs:label "monthly" ;
+        dct:title "Monthly" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Monthly" .
+
+    ## Class
+    scf:None a owl:Class ;
+        rdfs:label "none" ;
+        dct:title "None" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "No charge to client" .
+
+    ## Class
+    scf:OneOff a owl:Class ;
+        rdfs:label "one-off" ;
+        dct:title "One Off" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "One-off" .
+
+    ## Class
+    scf:PerSession a owl:Class ;
+        rdfs:label "per-session" ;
+        dct:title "Per Session" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Per session" .
+
+    ## Class
+    scf:Quarterly a owl:Class ;
+        rdfs:label "quarterly" ;
+        dct:title "Quarterly" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Quarterly" .
+
+    ## Class
+    scf:Weekly a owl:Class ;
+        rdfs:label "weekly" ;
+        dct:title "Weekly" ;
+        rdfs:subClassOf sg:service-cost-frequency ;
+        skos:definition "Weekly" .
+
+    ## Class
+    sd:Community a owl:Class ;
+        rdfs:label "community" ;
+        dct:title "Community" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Long term support: Community" .
+
+    ## Class
+    sd:Nursing a owl:Class ;
+        rdfs:label "nursing" ;
+        dct:title "Nursing" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Long term support: Nursing care" .
+
+    ## Class
+    sd:OngoingLow a owl:Class ;
+        rdfs:label "ongoing-low" ;
+        dct:title "Ongoing Low" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Short term support: Ongoing low level" .
+
+    ## Class
+    sd:OtherShortTerm a owl:Class ;
+        rdfs:label "other-short-term" ;
+        dct:title "Other Short Term" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Short term support: Other short term" .
+
+    ## Class
+    sd:Prison a owl:Class ;
+        rdfs:label "prison" ;
+        dct:title "Prison" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Long term support: Prison" .
+
+    ## Class
+    sd:Residential a owl:Class ;
+        rdfs:label "residential" ;
+        dct:title "Residential" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Long term support: Residential care" .
+
+    ## Class
+    sd:StMax a owl:Class ;
+        rdfs:label "st-max" ;
+        dct:title "ST Max" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Short term support: ST-Max" .
+
+    ## Class
+    sd:UnpaidCarerDirect a owl:Class ;
+        rdfs:label "unpaid-carer-direct" ;
+        dct:title "Unpaid Carer Direct" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Unpaid carer support: Direct to unpaid carer" .
+
+    ## Class
+    sd:UnpaidCarerSupport a owl:Class ;
+        rdfs:label "unpaid-carer-support" ;
+        dct:title "Unpaid Carer Support" ;
+        rdfs:subClassOf sg:service-delivery ;
+        skos:definition "Unpaid carer support: Support involving the person cared-for" .
+
+    ## ObjectProperty
+    sg:subjectPerson a owl:ObjectProperty ;
+        rdfs:label "subjectPerson" ;
+        rdfs:range sg:SubjectPerson ;
+        skos:definition "References to the Person(s) the episode or life event concerns." ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:measurement-unit a owl:Class ;
+        rdfs:label "MeasurementUnit" ;
+        dct:title "Measurement Unit" ;
+        owl:unionOf ( mu:Count mu:Pct ) ;
+        skos:definition "Codes to indicate the unit of measurement." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values mu:Count,
+            mu:Pct .
+
+    ## Class
+    ot:Risk a owl:Class ;
+        rdfs:label "pets",
+            "risk" ;
+        dct:title "Pets or Dangerous Pets",
+            "Risk" ;
+        rdfs:subClassOf sg:observation-type ;
+        skos:definition "Observed risk associated with the individual",
+            "The individual lives with pets that may pose danger to others." .
+
+    ## Class
+    sg:organisation-code a owl:Class ;
+        rdfs:label "OrganisationCode" ;
+        dct:title "Organisation Code" ;
+        owl:unionOf ( oc:LocalAuthority oc:NhsTrust oc:PoliceForce ) ;
+        skos:definition "Codes to indicate the type of organisation." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values oc:LocalAuthority,
+            oc:NhsTrust,
+            oc:PoliceForce .
+
+    ## Class
+    sg:measurement-type a owl:Class ;
+        rdfs:label "MeasurementType" ;
+        dct:title "Measurement Type" ;
+        owl:unionOf ( mt:Attendance mt:AuthorisedAbsences mt:UnauthorisedAbsences mt:CaringHoursPerWeek ) ;
+        skos:definition "Codes to indicate the type of measurement." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values mt:Attendance,
+            mt:AuthorisedAbsences,
+            mt:CaringHoursPerWeek,
+            mt:UnauthorisedAbsences .
+
+    ## ObjectProperty
+    sg:sgIdentifier a owl:ObjectProperty ;
+        rdfs:label "sgIdentifier" ;
+        dct:title "identifier" ;
+        rdfs:range sg:Identifier ;
+        skos:definition "Unique identifiers associated with the entity." ;
+        skos:inScheme sg:safeguarding .
+
+    ## Class
+    sg:record-relationship a owl:Class ;
+        rdfs:label "RecordRelationshipCode" ;
+        dct:title "Relationships Between Linked Records" ;
+        owl:unionOf ( rr:EscalationOf rr:DeescalationOf rr:FollowupTo rr:ReactivationOf rr:ConcurrentWith ) ;
+        skos:definition "Relationship types between linked referrals, requests, or concerns." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values rr:ConcurrentWith,
+            rr:DeescalationOf,
+            rr:EscalationOf,
+            rr:FollowupTo,
+            rr:ReactivationOf .
+
+    ## Class
+    sg:record-type a owl:Class ;
+        rdfs:label "RecordTypeCode" ;
+        dct:title "Record Type" ;
+        owl:unionOf ( rtc:Referral rtc:Request rtc:QualityOfCareConcern rtc:Response rtc:Assessment rtc:Plan ) ;
+        skos:definition "Codes to indicate the type of linked record." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values rtc:Assessment,
+            rtc:Plan,
+            rtc:QualityOfCareConcern,
+            rtc:Referral,
+            rtc:Request,
+            rtc:Response .
+
+    ## Class
+    sg:service-delivery a owl:Class ;
+        rdfs:label "ServiceDelivery" ;
+        dct:title "Service Delivery" ;
+        owl:unionOf ( sd:StMax sd:OngoingLow sd:OtherShortTerm sd:Nursing sd:Residential sd:Community sd:Prison sd:UnpaidCarerDirect sd:UnpaidCarerSupport ) ;
+        skos:definition "Codes to indicate the way a service is delivered. From the Adult Social Care Client Level Data specification." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values sd:Community,
+            sd:Nursing,
+            sd:OngoingLow,
+            sd:OtherShortTerm,
+            sd:Prison,
+            sd:Residential,
+            sd:StMax,
+            sd:UnpaidCarerDirect,
+            sd:UnpaidCarerSupport .
+
+    ## Class
+    sg:service-cost-frequency a owl:Class ;
+        rdfs:label "ServiceCostFrequency" ;
+        dct:title "Service Cost Frequency" ;
+        owl:unionOf ( scf:None scf:PerSession scf:Hourly scf:Daily scf:Weekly scf:Fortnightly scf:FourWeekly scf:Monthly scf:Quarterly scf:Annually scf:OneOff ) ;
+        skos:definition "Codes to indicate the payment schedule a service adheres to. From the Adult Social Care Client Level Data specification." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values scf:Annually,
+            scf:Daily,
+            scf:Fortnightly,
+            scf:FourWeekly,
+            scf:Hourly,
+            scf:Monthly,
+            scf:None,
+            scf:OneOff,
+            scf:PerSession,
+            scf:Quarterly,
+            scf:Weekly .
+
+    ## Class
+    sg:episode-outcome a owl:Class ;
+        rdfs:label "EpisodeOutcome" ;
+        dct:title "Episode Outcome" ;
+        owl:unionOf ( eo:Reablement eo:Assessment eo:Hospital eo:Continuation eo:Planning eo:NfaPlanned eo:NfaMoved eo:NfaNhsReferral eo:NfaDisregard eo:NfaLocalReferral eo:NfaDeclined eo:NfaInfo eo:NfaDeceased eo:NfaNoOfferOther eo:NfaEndedOther eo:NfaOther eo:Referral eo:Request eo:QualityOfCareConcern ) ;
+        skos:definition "Codes to indicate the outcome of the episode for the subject. From the Adult Social Care Client Level Data specification." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values eo:Assessment,
+            eo:Continuation,
+            eo:Hospital,
+            eo:NfaDeceased,
+            eo:NfaDeclined,
+            eo:NfaDisregard,
+            eo:NfaEndedOther,
+            eo:NfaInfo,
+            eo:NfaLocalReferral,
+            eo:NfaMoved,
+            eo:NfaNhsReferral,
+            eo:NfaNoOfferOther,
+            eo:NfaOther,
+            eo:NfaPlanned,
+            eo:Planning,
+            eo:QualityOfCareConcern,
+            eo:Reablement,
+            eo:Referral,
+            eo:Request .
+
+    ## Class
+    sg:event-code a owl:Class ;
+        rdfs:label "EventCode" ;
+        dct:title "Event Code" ;
+        owl:unionOf ( evc:Birth evc:Death evc:AeAttendance evc:SchoolExclusion evc:SchoolSuspension evc:MissingPerson evc:SafeguardingConcern evc:Referral evc:ChildSafeguardingReferral evc:ChildInfoRequestReferral evc:ChildCrossServiceReferral evc:AdultGeneralReferral evc:AdultSafeguardingReferral evc:AdultIndependentLivingReferral evc:AdultCareActAssessmentReferral evc:AdultInfoRequestReferral evc:AdultCrossServiceReferral evc:QualityOfCareConcern evc:Homeless ) ;
+        skos:definition "Codes to indicate the type of life event." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values evc:AdultCareActAssessmentReferral,
+            evc:AdultCrossServiceReferral,
+            evc:AdultGeneralReferral,
+            evc:AdultIndependentLivingReferral,
+            evc:AdultInfoRequestReferral,
+            evc:AdultSafeguardingReferral,
+            evc:AeAttendance,
+            evc:Birth,
+            evc:ChildCrossServiceReferral,
+            evc:ChildInfoRequestReferral,
+            evc:ChildSafeguardingReferral,
+            evc:Death,
+            evc:Homeless,
+            evc:MissingPerson,
+            evc:QualityOfCareConcern,
+            evc:Referral,
+            evc:SafeguardingConcern,
+            evc:SchoolExclusion,
+            evc:SchoolSuspension .
+
+    ## Class
+    sg:episode-code a owl:Class ;
+        rdfs:label "EpisodeCode" ;
+        dct:title "Episode Code" ;
+        owl:unionOf ( epc:Assessment epc:EarlyHelp epc:Section47 epc:AdultSafeguarding epc:CareActAssessment epc:OtherAssessment epc:MashReview epc:ReferralReview epc:Plan epc:Ehcp epc:FamilyCourtOrder epc:CinPlan epc:CpPlan epc:CamhsPlan epc:ChildLookedAfter epc:CarePlan epc:OtherPlan epc:Provision epc:FaceToFaceContact epc:RemoteContact epc:DirectProvision epc:IndirectProvision epc:Admin epc:Miscellaneous epc:Request epc:Notification epc:Service epc:ChildEarlyHelp epc:ChildCin epc:ChildS47 epc:ChildEmergency ) ;
+        skos:definition "Codes to indicate the type of service episode." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values epc:Admin,
+            epc:AdultSafeguarding,
+            epc:Assessment,
+            epc:CamhsPlan,
+            epc:CareActAssessment,
+            epc:CarePlan,
+            epc:ChildCin,
+            epc:ChildEarlyHelp,
+            epc:ChildEmergency,
+            epc:ChildLookedAfter,
+            epc:ChildS47,
+            epc:CinPlan,
+            epc:CpPlan,
+            epc:DirectProvision,
+            epc:EarlyHelp,
+            epc:Ehcp,
+            epc:FaceToFaceContact,
+            epc:FamilyCourtOrder,
+            epc:IndirectProvision,
+            epc:MashReview,
+            epc:Miscellaneous,
+            epc:Notification,
+            epc:OtherAssessment,
+            epc:OtherPlan,
+            epc:Plan,
+            epc:Provision,
+            epc:ReferralReview,
+            epc:RemoteContact,
+            epc:Request,
+            epc:Section47,
+            epc:Service .
+
+    ## Class
+    sg:service-code a owl:Class ;
+        rdfs:label "ServiceCode" ;
+        dct:title "Service Code" ;
+        owl:unionOf ( svc:YouthOffending svc:PrimarySchool svc:HighSchool svc:SenPrimarySchool svc:SenHighSchool svc:AlternativeProvisionSchool svc:SocialCare svc:ChildrensSocialCare svc:AdultSocialCare svc:FamilyCourt svc:Camhs svc:Reablement svc:ShortTermNursingCare svc:ShortTermResidentialCare svc:LongTermNursingCare svc:LongTermResidentialCare svc:HomeSupportDomiciliary svc:DaySupport svc:Meals svc:Transport svc:Equipment svc:DirectPayment svc:SharedLives svc:CommunitySupportedLiving svc:ExtraCareHousing svc:SocialWorkerSupport svc:OtherProfessionalSupport svc:LearningEducationEmployment svc:EndOfLifeCare svc:EmergencySupport svc:OtherShortTermSupport svc:OtherLongTermSupport svc:CarerRespite svc:CarerSittingService svc:CarerUniversalServices svc:OtherCarerSupport svc:LeavingCare svc:MASH svc:EarlyHelp svc:EducationWelfare svc:HomeAdaptations svc:OccupationalTherapy svc:CHC svc:CMHT svc:S117Aftercare svc:DoLS svc:D2A svc:SensoryTeam svc:Advocacy svc:AdultFrontDoor svc:AdultSafeguarding svc:InformationAndAdvice svc:HospitalSocialWork svc:Telecare svc:AMHP svc:EmergencyDutyTeam svc:LGA ) ;
+        skos:definition "Codes to indicate the type of service." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values svc:AMHP,
+            svc:AdultFrontDoor,
+            svc:AdultSafeguarding,
+            svc:AdultSocialCare,
+            svc:Advocacy,
+            svc:AlternativeProvisionSchool,
+            svc:CHC,
+            svc:CMHT,
+            svc:Camhs,
+            svc:CarerRespite,
+            svc:CarerSittingService,
+            svc:CarerUniversalServices,
+            svc:ChildrensSocialCare,
+            svc:CommunitySupportedLiving,
+            svc:D2A,
+            svc:DaySupport,
+            svc:DirectPayment,
+            svc:DoLS,
+            svc:EarlyHelp,
+            svc:EducationWelfare,
+            svc:EmergencyDutyTeam,
+            svc:EmergencySupport,
+            svc:EndOfLifeCare,
+            svc:Equipment,
+            svc:ExtraCareHousing,
+            svc:FamilyCourt,
+            svc:HighSchool,
+            svc:HomeAdaptations,
+            svc:HomeSupportDomiciliary,
+            svc:HospitalSocialWork,
+            svc:InformationAndAdvice,
+            svc:LGA,
+            svc:LearningEducationEmployment,
+            svc:LeavingCare,
+            svc:LongTermNursingCare,
+            svc:LongTermResidentialCare,
+            svc:MASH,
+            svc:Meals,
+            svc:OccupationalTherapy,
+            svc:OtherCarerSupport,
+            svc:OtherLongTermSupport,
+            svc:OtherProfessionalSupport,
+            svc:OtherShortTermSupport,
+            svc:PrimarySchool,
+            svc:Reablement,
+            svc:S117Aftercare,
+            svc:SenHighSchool,
+            svc:SenPrimarySchool,
+            svc:SensoryTeam,
+            svc:SharedLives,
+            svc:ShortTermNursingCare,
+            svc:ShortTermResidentialCare,
+            svc:SocialCare,
+            svc:SocialWorkerSupport,
+            svc:Telecare,
+            svc:Transport,
+            svc:YouthOffending .
+
+    ## Class
+    sg:observation-type a owl:Class ;
+        rdfs:label "ObservationType" ;
+        dct:title "Observation Type" ;
+        owl:unionOf ( ot:Send ot:SendSpld ot:SendMld ot:SendSld ot:SendPmld ot:SendSlcn ot:SendAsc ot:SendSemh ot:SendVi ot:SendHi ot:SendMsi ot:SendPd ot:SendDs ot:SendOth ot:SendNsa ot:Eal ot:EalIso6391Code ot:FreeSchoolMeals ot:Neet ot:NonAccidentalInjury ot:PersistentSchoolAbsences ot:PupilPremium ot:Religion ot:ReligionHl7Code ot:AccessOrSafety ot:TempAccomodation ot:AccommodationStatus ot:AccommodationStatusOwnerOccupier ot:AccommodationStatusTenantSocial ot:AccommodationStatusTenantPrivate ot:AccommodationStatusSettledMainstreamFamily ot:AccommodationStatusSupportedAccommodation ot:AccommodationStatusSharedLives ot:AccommodationStatusApprovedPremises ot:AccommodationStatusShelteredHousing ot:AccommodationStatusMobileAccommodation ot:AccommodationStatusRoughSleeping ot:AccommodationStatusNightShelter ot:AccommodationStatusRefuge ot:AccommodationStatusTempAccommodationCouncil ot:AccommodationStatusStayingFamilyFriendsShort ot:AccommodationStatusHealthcareFacility ot:AccommodationStatusRegisteredCareHome ot:AccommodationStatusRegisteredNursingHome ot:AccommodationStatusPrisonDetention ot:AccommodationStatusOtherTemporary ot:AccommodationStatusUnknown ot:AsdDiagnosis ot:ClientFundingStatus ot:ClientFundingStatusFullyClientFunded ot:ClientFundingStatusJointFunded ot:ClientFundingStatusFullySocialCareFunded ot:ClientFundingStatusUnknown ot:DbsCheck ot:DigitalKeySafe ot:DementiaDiagnosis ot:EmploymentStatus ot:EmploymentStatusPaidUnder16h ot:EmploymentStatusPaid16hPlus ot:EmploymentStatusPaidHoursUnknown ot:EmploymentStatusSeekingWork ot:EmploymentStatusNotSeekingOrRetired ot:EmploymentStatusVoluntaryOnly ot:EmploymentStatusUnknown ot:HasUnpaidCarer ot:HearingImpairment ot:HearingImpairmentDeafWithSpeech ot:HearingImpairmentDeafWithoutSpeech ot:HearingImpairmentHardOfHearing ot:HearingImpairmentNoImpairment ot:HearingImpairmentSeverityUnknown ot:HearingImpairmentUnknown ot:KnownToBeAbusive ot:KnownToMARAC ot:KnownToMAPPA ot:LegalStatus ot:LegalStatusLastingPowerOfAttorney ot:LegalStatusCourtAppointedHealthWelfare ot:LegalStatusCourtAppointedPropertyFinances ot:LegalStatusDoLS ot:LegalStatusSection117 ot:NRPF ot:Risk ot:Risk ot:RiskModernDaySlavery ot:RiskExploitation ot:RiskFalling ot:SlowToReact ot:SupportReason ot:SupportReasonPhysicalAccessMobility ot:SupportReasonPhysicalPersonalCare ot:SupportReasonSensoryVisual ot:SupportReasonSensoryHearing ot:SupportReasonSensoryDual ot:SupportReasonMemoryCognition ot:SupportReasonLearningDisability ot:SupportReasonMentalHealth ot:SupportReasonSubstanceMisuse ot:SupportReasonAsylumSeeker ot:SupportReasonSocialIsolationOther ot:SupportReasonUnpaidCarer ot:SupportReasonUnknown ot:VisualImpairment ot:VisualImpairmentBlind ot:VisualImpairmentPartiallySighted ot:VisualImpairmentNoImpairment ot:VisualImpairmentSeverityUnknown ot:VisualImpairmentUnknown ) ;
+        skos:definition "Codes to indicate the type of qualitative observation." ;
+        skos:inScheme sg:safeguarding ;
+        linkml:permissible_values ot:AccessOrSafety,
+            ot:AccommodationStatus,
+            ot:AccommodationStatusApprovedPremises,
+            ot:AccommodationStatusHealthcareFacility,
+            ot:AccommodationStatusMobileAccommodation,
+            ot:AccommodationStatusNightShelter,
+            ot:AccommodationStatusOtherTemporary,
+            ot:AccommodationStatusOwnerOccupier,
+            ot:AccommodationStatusPrisonDetention,
+            ot:AccommodationStatusRefuge,
+            ot:AccommodationStatusRegisteredCareHome,
+            ot:AccommodationStatusRegisteredNursingHome,
+            ot:AccommodationStatusRoughSleeping,
+            ot:AccommodationStatusSettledMainstreamFamily,
+            ot:AccommodationStatusSharedLives,
+            ot:AccommodationStatusShelteredHousing,
+            ot:AccommodationStatusStayingFamilyFriendsShort,
+            ot:AccommodationStatusSupportedAccommodation,
+            ot:AccommodationStatusTempAccommodationCouncil,
+            ot:AccommodationStatusTenantPrivate,
+            ot:AccommodationStatusTenantSocial,
+            ot:AccommodationStatusUnknown,
+            ot:AsdDiagnosis,
+            ot:ClientFundingStatus,
+            ot:ClientFundingStatusFullyClientFunded,
+            ot:ClientFundingStatusFullySocialCareFunded,
+            ot:ClientFundingStatusJointFunded,
+            ot:ClientFundingStatusUnknown,
+            ot:DbsCheck,
+            ot:DementiaDiagnosis,
+            ot:DigitalKeySafe,
+            ot:Eal,
+            ot:EalIso6391Code,
+            ot:EmploymentStatus,
+            ot:EmploymentStatusNotSeekingOrRetired,
+            ot:EmploymentStatusPaid16hPlus,
+            ot:EmploymentStatusPaidHoursUnknown,
+            ot:EmploymentStatusPaidUnder16h,
+            ot:EmploymentStatusSeekingWork,
+            ot:EmploymentStatusUnknown,
+            ot:EmploymentStatusVoluntaryOnly,
+            ot:FreeSchoolMeals,
+            ot:HasUnpaidCarer,
+            ot:HearingImpairment,
+            ot:HearingImpairmentDeafWithSpeech,
+            ot:HearingImpairmentDeafWithoutSpeech,
+            ot:HearingImpairmentHardOfHearing,
+            ot:HearingImpairmentNoImpairment,
+            ot:HearingImpairmentSeverityUnknown,
+            ot:HearingImpairmentUnknown,
+            ot:KnownToBeAbusive,
+            ot:KnownToMAPPA,
+            ot:KnownToMARAC,
+            ot:LegalStatus,
+            ot:LegalStatusCourtAppointedHealthWelfare,
+            ot:LegalStatusCourtAppointedPropertyFinances,
+            ot:LegalStatusDoLS,
+            ot:LegalStatusLastingPowerOfAttorney,
+            ot:LegalStatusSection117,
+            ot:NRPF,
+            ot:Neet,
+            ot:NonAccidentalInjury,
+            ot:PersistentSchoolAbsences,
+            ot:PupilPremium,
+            ot:Religion,
+            ot:ReligionHl7Code,
+            ot:Risk,
+            ot:RiskExploitation,
+            ot:RiskFalling,
+            ot:RiskModernDaySlavery,
+            ot:Send,
+            ot:SendAsc,
+            ot:SendDs,
+            ot:SendHi,
+            ot:SendMld,
+            ot:SendMsi,
+            ot:SendNsa,
+            ot:SendOth,
+            ot:SendPd,
+            ot:SendPmld,
+            ot:SendSemh,
+            ot:SendSlcn,
+            ot:SendSld,
+            ot:SendSpld,
+            ot:SendVi,
+            ot:SlowToReact,
+            ot:SupportReason,
+            ot:SupportReasonAsylumSeeker,
+            ot:SupportReasonLearningDisability,
+            ot:SupportReasonMemoryCognition,
+            ot:SupportReasonMentalHealth,
+            ot:SupportReasonPhysicalAccessMobility,
+            ot:SupportReasonPhysicalPersonalCare,
+            ot:SupportReasonSensoryDual,
+            ot:SupportReasonSensoryHearing,
+            ot:SupportReasonSensoryVisual,
+            ot:SupportReasonSocialIsolationOther,
+            ot:SupportReasonSubstanceMisuse,
+            ot:SupportReasonUnknown,
+            ot:SupportReasonUnpaidCarer,
+            ot:TempAccomodation,
+            ot:VisualImpairment,
+            ot:VisualImpairmentBlind,
+            ot:VisualImpairmentNoImpairment,
+            ot:VisualImpairmentPartiallySighted,
+            ot:VisualImpairmentSeverityUnknown,
+            ot:VisualImpairmentUnknown .
+}

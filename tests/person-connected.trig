@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/expectations.json in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix ex: <https://id.example.org/> .
+@prefix gc: <https://ns.socialcaredata.io/gender-code#> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sct: <https://test.socialcaredata.io/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sht: <http://www.w3.org/ns/shacl-test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: SHACL tests for the person-connected examples
+<https://test.socialcaredata.io/person-connected/0.1.0> {
+    ## Property
+    sct:validatorExample a rdf:Property ;
+        rdfs:label "validator example" ;
+        rdfs:comment "Whether the test's data graph is offered as an example on the Social Care Data validator page." ;
+        rdfs:range xsd:boolean .
+
+    ## Manifest
+    <https://test.socialcaredata.io/person-connected> a mf:Manifest ;
+        rdfs:label "SHACL tests for the person-connected examples" ;
+        dc:subject p:person-connected ;
+        mf:entries ( [ a sht:Validate ;
+                    rdfs:label "invalid-bad-gender.jsonld fails Person.genderCode (sh:in)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-invalid-bad-gender/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "invalid-bad-gender" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-connected-9100000008 ;
+                                    sh:resultPath p:genderCode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value gc:7 ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-bad-postcode.jsonld fails Address.postcode (sh:pattern)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-invalid-bad-postcode/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "invalid-bad-postcode" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath p:postcode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                                    sh:value "ZZZZZZ" ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-connected.jsonld fails Address.postcode (sh:pattern); Person.genderCode (sh:in); Person.name (sh:minCount)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-invalid-connected/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "invalid-connected" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath p:postcode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                                    sh:value "AB1" ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-connected-9100000001 ;
+                                    sh:resultPath p:name ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-connected-9100000001 ;
+                                    sh:resultPath p:genderCode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value gc:7 ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-name.jsonld fails Person.name (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-invalid-missing-name/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "invalid-missing-name" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-connected-9100000004 ;
+                                    sh:resultPath p:name ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-multiple-contacts.jsonld fails Person.contact (sh:maxCount)" ;
+                    rdfs:comment "1 expected result(s) have no sh:value: the value is a blank node in the data graph, or the constraint reports none." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-invalid-multiple-contacts/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "invalid-multiple-contacts" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-connected-9100000006 ;
+                                    sh:resultPath p:contact ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MaxCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-multiple-relatedPersons.jsonld fails Person.relatedPerson (sh:maxCount)" ;
+                    rdfs:comment "1 expected result(s) have no sh:value: the value is a blank node in the data graph, or the constraint reports none." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-invalid-multiple-relatedPersons/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "invalid-multiple-relatedPersons" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-connected-9100000007 ;
+                                    sh:resultPath p:relatedPerson ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MaxCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "valid-connected-full.jsonld conforms to person-connected-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-valid-connected-full/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "valid-connected-full" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-connected.jsonld conforms to person-connected-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-connected-valid-connected/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> ] ;
+                    mf:name "valid-connected" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] ) .
+}

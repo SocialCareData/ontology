@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/valid-qoc-concern-service-described.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix qcon: <https://ns.socialcaredata.io/qoc-concern#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rft: <https://ns.socialcaredata.io/referrer-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to referrals-standard-shape.ttl
+<https://example.socialcaredata.io/referrals-valid-qoc-concern-service-described/0.1.0> {
+    ## QualityOfCareConcern
+    <https://example.org/concerns/QOC-2026-002> a ref:QualityOfCareConcern ;
+        ref:dateCompleted "2026-10-16T08:30:00+00:00"^^xsd:dateTime ;
+        ref:qocConcern [ a ref:QocConcernDetail ;
+                ref:qocConcernDescription "Carers have missed three morning visits in the last fortnight, and when they do come they leave after ten minutes." ;
+                ref:qocConcernType qcon:Unassigned ] ;
+        ref:qocRecipient [ a ref:Identifier ;
+                ref:system <https://example.org/organisations> ;
+                ref:value "ORG-ASC-01" ] ;
+        ref:qocReferrer [ a ref:ReferrerDetails ;
+                ref:referrerType rft:FamilyMember ] ;
+        ref:qocService [ a ref:QocService ;
+                ref:qocServiceDescription "The home care agency that visits my dad in the mornings." ] .
+}

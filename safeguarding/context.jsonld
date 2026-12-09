@@ -15,7 +15,7 @@
     "sd": "https://ns.socialcaredata.io/service-delivery#",
     "svc": "https://ns.socialcaredata.io/service-code#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "ex": "https://example.org/safeguarding/",
+    "ex": "https://id.example.org/",
     "Address": {
       "@id": "sg:Address",
       "@context": {

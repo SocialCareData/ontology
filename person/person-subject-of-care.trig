@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from person/person-subject-of-care.ttl - itself generated from the LinkML schemas in
+# SocialCareData/standard by build_ontology.py - do not edit.
+
+## Namespaces
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+
+## Graph: Person Standard - Subject of Care profile 1.0.0
+<https://ns.socialcaredata.io/0.1.0> {
+    ## Ontology
+    p:person-subject-of-care a owl:Ontology ;
+        rdfs:label "person-subject-of-care" ;
+        dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+        dcterms:title "Person Standard - Subject of Care profile" ;
+        pav:version "1.0.0" ;
+        owl:imports p:person ;
+        owl:versionIRI <https://ns.socialcaredata.io/person-subject-of-care/1.0.0> ;
+        skos:definition """Conformance profile for a p:Person who is the *subject of care*. Imports the shared core (person-standard.yaml) and redefines Person, tightening the cardinalities so that the core identity, demographic and contact data required to deliver and coordinate care are present. Sub-entity shapes (Identifier, Name, Address, Contact, PersonRelationship, PartialDate) and all controlled vocabularies are inherited unchanged from the core.
+SHACL generated from this file is the LinkML equivalent of the hand-written manual-person-subject-of-care-shacl-shape.ttl.""" ;
+        prof:hasResource [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo sh: ;
+                dcterms:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+                prof:hasArtifact <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ;
+                prof:hasRole role:constraints ],
+            [ a prof:ResourceDescriptor ;
+                dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+                dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+                prof:hasArtifact <https://test.socialcaredata.io/person-subject-of-care/0.1.0> ;
+                prof:hasRole role:validation ] ;
+        sh:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> .
+
+    ## Class
+    p:Person a owl:Class ;
+        rdfs:label "Person" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty p:ethnicityCode ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty p:isDeceased ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty p:genderCode ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty p:identifier ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:aboutMe ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty p:dateOfBirth ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:deceasedDate ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty p:sexCode ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty p:name ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty p:address ] ;
+        skos:definition "A person who is the subject of care. Core identity, demographic and contact data required to deliver and coordinate care must be present." ;
+        skos:exactMatch p:Person ;
+        skos:inScheme p:person-subject-of-care .
+}

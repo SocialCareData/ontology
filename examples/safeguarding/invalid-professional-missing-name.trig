@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/safeguarding/invalid-professional-missing-name.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+
+
+## Graph: fails Professional.name (sh:minCount)
+<https://example.socialcaredata.io/safeguarding-invalid-professional-missing-name/0.1.0> {
+    ## Professional
+    ex:prf-no-name a sg:Professional ;
+        sg:contact [ a sg:Contact ;
+                sg:email "jane.doe@example.org" ] ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/registration> ;
+                sg:value "SW1234567" ] ;
+        sg:role "Social Worker" .
+}

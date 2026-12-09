@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/valid-response-acknowledged.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rs: <https://ns.socialcaredata.io/response-status#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to referrals-standard-shape.ttl
+<https://example.socialcaredata.io/referrals-valid-response-acknowledged/0.1.0> {
+    ## Response
+    <https://example.org/responses/RES-2026-001> a ref:Response ;
+        ref:dateTimeReceived "2026-10-14T09:05:00+00:00"^^xsd:dateTime ;
+        ref:responder [ a ref:Identifier ;
+                ref:system <https://example.org/organisations> ;
+                ref:value "ORG-CSC-01" ] ;
+        ref:respondsTo [ a ref:Identifier ;
+                ref:system <https://example.org/referrals> ;
+                ref:value "REF-2026-001" ] ;
+        ref:responseStatus rs:Acknowledged .
+}

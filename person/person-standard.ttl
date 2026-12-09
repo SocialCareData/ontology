@@ -1075,6 +1075,7 @@ p:person a owl:Ontology ;
     dct:title "Person Standard Data Model" ;
     pav:version "1.0.0" ;
     owl:imports p:common ;
+    owl:versionIRI <https://ns.socialcaredata.io/person/1.0.0> ;
     skos:definition """A single LinkML data model for the Person Standard: a common data model for identifying and describing a person across social care systems, designed to unblock multi-agency information sharing (MAIS) and Single View use cases.
 This schema is the authoritative *shared core* for person identity. It defines the person-specific sub-entities (PersonRelationship, PartialDate, Communication, Language), every person slot, the person controlled vocabularies, and a canonical base `Person`. The cross-cutting building blocks (Identifier, Name, Address, Contact and their vocabularies) live in the `common` module and are imported. The two conformance profiles - `person-subject-of-care.yaml` and `person-connected.yaml` - import this file and redefine `Person` with the cardinalities appropriate to a person who is the subject of care versus a related/connected person. SHACL is generated from the two profile files.""" .
 

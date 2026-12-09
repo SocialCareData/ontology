@@ -4,7 +4,7 @@
     "auc": "https://ns.socialcaredata.io/address-use-code#",
     "nuc": "https://ns.socialcaredata.io/name-use-code#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "ex": "https://example.org/common/",
+    "ex": "https://id.example.org/",
     "Address": {
       "@id": "sc:Address",
       "@context": {

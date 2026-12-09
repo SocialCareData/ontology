@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/subject-of-care/expectations.json in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix ex: <https://id.example.org/> .
+@prefix gc: <https://ns.socialcaredata.io/gender-code#> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sct: <https://test.socialcaredata.io/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sht: <http://www.w3.org/ns/shacl-test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: SHACL tests for the person-subject-of-care examples
+<https://test.socialcaredata.io/person-subject-of-care/0.1.0> {
+    ## Property
+    sct:validatorExample a rdf:Property ;
+        rdfs:label "validator example" ;
+        rdfs:comment "Whether the test's data graph is offered as an example on the Social Care Data validator page." ;
+        rdfs:range xsd:boolean .
+
+    ## Manifest
+    <https://test.socialcaredata.io/person-subject-of-care> a mf:Manifest ;
+        rdfs:label "SHACL tests for the person-subject-of-care examples" ;
+        dc:subject p:person-subject-of-care ;
+        mf:entries ( [ a sht:Validate ;
+                    rdfs:label "invalid-bad-accuracy-indicator.jsonld fails PartialDate.accuracyIndicator (sh:pattern)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-bad-accuracy-indicator/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-bad-accuracy-indicator" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath p:accuracyIndicator ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                                    sh:value "ABC" ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-bad-gender.jsonld fails Person.genderCode (sh:in)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-bad-gender/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-bad-gender" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9011234567 ;
+                                    sh:resultPath p:genderCode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value gc:7 ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-bad-postcode.jsonld fails Address.postcode (sh:pattern)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-bad-postcode/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-bad-postcode" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath p:postcode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                                    sh:value "NOT A POSTCODE" ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-address.jsonld fails Person.address (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-missing-address/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-missing-address" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9006789012 ;
+                                    sh:resultPath p:address ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-dateOfBirth.jsonld fails Person.dateOfBirth (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-missing-dateOfBirth/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-missing-dateOfBirth" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9004567890 ;
+                                    sh:resultPath p:dateOfBirth ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-ethnicityCode.jsonld fails Person.ethnicityCode (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-missing-ethnicityCode/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-missing-ethnicityCode" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9008901234 ;
+                                    sh:resultPath p:ethnicityCode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-genderCode.jsonld fails Person.genderCode (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-missing-genderCode/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-missing-genderCode" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9007890123 ;
+                                    sh:resultPath p:genderCode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-identifier.jsonld fails Person.identifier (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-missing-identifier/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-missing-identifier" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-missing-identifier ;
+                                    sh:resultPath p:identifier ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-isDeceased.jsonld fails Person.isDeceased (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-missing-isDeceased/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-missing-isDeceased" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9005678901 ;
+                                    sh:resultPath p:isDeceased ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-missing-name.jsonld fails Person.name (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-missing-name/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-missing-name" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9003456789 ;
+                                    sh:resultPath p:name ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-name-missing-parts.jsonld fails Name.givenName (sh:minCount)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-name-missing-parts/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-name-missing-parts" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath p:givenName ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-subject-of-care.jsonld fails Address.postcode (sh:pattern); Person.genderCode (sh:in); Person.isDeceased (sh:minCount)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-invalid-subject-of-care/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "invalid-subject-of-care" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9001234567 ;
+                                    sh:resultPath p:isDeceased ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode ex:person-9001234567 ;
+                                    sh:resultPath p:genderCode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value gc:7 ],
+                                [ a sh:ValidationResult ;
+                                    sh:resultPath p:postcode ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                                    sh:value "AB1" ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-subject-of-care-full.jsonld conforms to person-subject-of-care-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-valid-subject-of-care-full/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "valid-subject-of-care-full" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-subject-of-care.jsonld conforms to person-subject-of-care-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/person-subject-of-care-valid-subject-of-care/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/person-subject-of-care/1.0.0> ] ;
+                    mf:name "valid-subject-of-care" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] ) .
+}

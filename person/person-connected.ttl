@@ -2,7 +2,10 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix p: <https://ns.socialcaredata.io/> .
 @prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -42,6 +45,18 @@ p:person-connected a owl:Ontology ;
     dcterms:title "Person Standard - Connected Person profile" ;
     pav:version "1.0.0" ;
     owl:imports p:person ;
+    owl:versionIRI <https://ns.socialcaredata.io/person-connected/1.0.0> ;
     skos:definition """Conformance profile for a p:Person who is recorded as *connected* to a subject of care (e.g. a family member, friend, or other related individual). Imports the shared core (person-standard.yaml) and redefines Person so that all demographic data is optional and only a Name is mandatory. A connected person carries at most one Contact and at most one relatedPerson reference. Sub-entity shapes and controlled vocabularies are inherited unchanged from the core.
-SHACL generated from this file is the LinkML equivalent of the hand-written manual-person-connected-shacl-shape.ttl.""" .
+SHACL generated from this file is the LinkML equivalent of the hand-written manual-person-connected-shacl-shape.ttl.""" ;
+    prof:hasResource [ a prof:ResourceDescriptor ;
+            dcterms:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+            dcterms:format <https://www.iana.org/assignments/media-types/application/trig> ;
+            prof:hasArtifact <https://test.socialcaredata.io/person-connected/0.1.0> ;
+            prof:hasRole role:validation ],
+        [ a prof:ResourceDescriptor ;
+            dcterms:conformsTo sh: ;
+            dcterms:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+            prof:hasArtifact <https://shapes.socialcaredata.io/person-connected/1.0.0> ;
+            prof:hasRole role:constraints ] ;
+    sh:shapesGraph <https://shapes.socialcaredata.io/person-connected/1.0.0> .
 

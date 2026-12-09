@@ -9,13 +9,16 @@
 @prefix ot: <https://ns.socialcaredata.io/observation-type#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
 @prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
 @prefix rtc: <https://ns.socialcaredata.io/record-type#> .
 @prefix scf: <https://ns.socialcaredata.io/service-cost-frequency#> .
 @prefix sd: <https://ns.socialcaredata.io/service-delivery#> .
 @prefix sg: <https://ns.socialcaredata.io/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix svc: <https://ns.socialcaredata.io/service-code#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -2369,7 +2372,19 @@ sg:safeguarding a owl:Ontology ;
     dct:title "Safeguarding Standard Data Model" ;
     pav:version "1.1.0" ;
     owl:imports sg:common ;
-    skos:definition "A LinkML data model for the Safeguarding Standard: a common data model for recording the services, professionals, organisations, service episodes and life events involved in safeguarding and promoting the wellbeing of a person, to support multi-agency information sharing (MAIS)." .
+    owl:versionIRI <https://ns.socialcaredata.io/safeguarding/1.1.0> ;
+    skos:definition "A LinkML data model for the Safeguarding Standard: a common data model for recording the services, professionals, organisations, service episodes and life events involved in safeguarding and promoting the wellbeing of a person, to support multi-agency information sharing (MAIS)." ;
+    prof:hasResource [ a prof:ResourceDescriptor ;
+            dct:conformsTo sh: ;
+            dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+            prof:hasArtifact <https://shapes.socialcaredata.io/safeguarding/1.1.0> ;
+            prof:hasRole role:constraints ],
+        [ a prof:ResourceDescriptor ;
+            dct:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+            dct:format <https://www.iana.org/assignments/media-types/application/trig> ;
+            prof:hasArtifact <https://test.socialcaredata.io/safeguarding/0.1.0> ;
+            prof:hasRole role:validation ] ;
+    sh:shapesGraph <https://shapes.socialcaredata.io/safeguarding/1.1.0> .
 
 sg:observation-type a owl:Class ;
     rdfs:label "ObservationType" ;

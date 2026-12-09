@@ -1,9 +1,12 @@
 @prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
 @prefix cn: <https://ns.socialcaredata.io/communication-need#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
 @prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
 @prefix nplr: <https://ns.socialcaredata.io/non-preferred-location-reason#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix pav: <http://purl.org/pav/> .
 @prefix pl: <https://ns.socialcaredata.io/> .
 @prefix psr: <https://ns.socialcaredata.io/placement-source#> .
 @prefix pt: <https://ns.socialcaredata.io/placement-type#> .
@@ -12,17 +15,36 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rl: <https://ns.socialcaredata.io/risk-level#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://shapes.socialcaredata.io/placements/> .
 @prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
 @prefix st: <https://ns.socialcaredata.io/support-type#> .
 @prefix uasc: <https://ns.socialcaredata.io/uasc-status#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix yns: <https://ns.socialcaredata.io/presence-status#> .
 
-pl:ActualPlacementShape a sh:NodeShape ;
+<https://shapes.socialcaredata.io/placements> a owl:Ontology ;
+    dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+    dcterms:title "Children's Social Care Placements Data Model - SHACL shapes" ;
+    pav:version "2.0.0" ;
+    owl:versionIRI shapes:2.0.0 .
+
+shapes:ActualPlacementShape a sh:NodeShape ;
     rdfs:comment "The placement actually arranged for the child, including weekly cost, location, provider URN, sibling co-placement and educational continuity. Optional - a Placement may not (yet) have one." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:boolean ;
+    sh:property [ sh:description "The type of placement the child received." ;
+            sh:in ( pt:Foster pt:Residential pt:SupportedAccommodation ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 0 ;
+            sh:path pl:placementType ],
+        [ sh:description "How the placement was sourced." ;
+            sh:in ( psr:RCCContract psr:OtherRegionalContract psr:DirectAwardOffFramework psr:LocalContractOrFramework psr:BlockContract psr:Remand psr:SecureWelfareHub ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 2 ;
+            sh:path pl:placementSource ],
+        [ sh:datatype xsd:boolean ;
             sh:description "Whether the child's education was continuous (i.e., not disrupted) as a result of this placement." ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -36,18 +58,12 @@ pl:ActualPlacementShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 10 ;
             sh:path pl:costIncludesAdditionalPackages ],
-        [ sh:description "How the placement was sourced." ;
-            sh:in ( psr:RCCContract psr:OtherRegionalContract psr:DirectAwardOffFramework psr:LocalContractOrFramework psr:BlockContract psr:Remand psr:SecureWelfareHub ) ;
+        [ sh:description "The reason the placement was not found in the preferred location. Use 'Not applicable' when the placement was in the preferred location." ;
+            sh:in ( nplr:CYPParentalPreference nplr:SafeguardingRequirement nplr:ProvisionWithinDistanceNotAvailable nplr:ProvisionWithinDistanceDoesNotExist nplr:CarerMovingOutOfArea nplr:LegalReasons nplr:NotApplicable ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
-            sh:order 2 ;
-            sh:path pl:placementSource ],
-        [ sh:description "The type of placement the child received." ;
-            sh:in ( pt:Foster pt:Residential pt:SupportedAccommodation ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 0 ;
-            sh:path pl:placementType ],
+            sh:order 6 ;
+            sh:path pl:nonPreferredLocationReason ],
         [ sh:datatype xsd:date ;
             sh:description "The date the placement started." ;
             sh:maxCount 1 ;
@@ -71,12 +87,6 @@ pl:ActualPlacementShape a sh:NodeShape ;
             sh:order 4 ;
             sh:path pl:placementLocation ;
             sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]?$" ],
-        [ sh:description "The reason the placement was not found in the preferred location. Use 'Not applicable' when the placement was in the preferred location." ;
-            sh:in ( nplr:CYPParentalPreference nplr:SafeguardingRequirement nplr:ProvisionWithinDistanceNotAvailable nplr:ProvisionWithinDistanceDoesNotExist nplr:CarerMovingOutOfArea nplr:LegalReasons nplr:NotApplicable ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 6 ;
-            sh:path pl:nonPreferredLocationReason ],
         [ sh:datatype xsd:string ;
             sh:description "Provider Unique Reference Number, linked to Ofsted registration. Allows the placement to be linked to Ofsted data about the provider." ;
             sh:maxCount 1 ;
@@ -102,7 +112,7 @@ pl:ActualPlacementShape a sh:NodeShape ;
             sh:path pl:siblingsPlacedTogether ] ;
     sh:targetClass pl:ActualPlacement .
 
-pl:PlacementAvailabilityShape a sh:NodeShape ;
+shapes:PlacementAvailabilityShape a sh:NodeShape ;
     rdfs:comment "The referral request details: how urgently the child needs to be placed, how many siblings should be placed together, whether the preferred location is local, and (if out of area) why." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -126,7 +136,7 @@ pl:PlacementAvailabilityShape a sh:NodeShape ;
             sh:path pl:neededBy ] ;
     sh:targetClass pl:PlacementAvailability .
 
-pl:PlacementRecommendationShape a sh:NodeShape ;
+shapes:PlacementRecommendationShape a sh:NodeShape ;
     rdfs:comment "The social worker's recommendation of which categories of placement (foster, residential, supported accommodation) are preferred, suitable but not preferred, unsuitable, or unspecified." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -150,7 +160,7 @@ pl:PlacementRecommendationShape a sh:NodeShape ;
             sh:path pl:fosterCareSuitability ] ;
     sh:targetClass pl:PlacementRecommendation .
 
-pl:PlacementRequirementsShape a sh:NodeShape ;
+shapes:PlacementRequirementsShape a sh:NodeShape ;
     rdfs:comment "The child's needs that the placement must accommodate: communication, cultural, living companions, pets, additional support, deprivation of liberty and home adaptation." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -164,12 +174,12 @@ pl:PlacementRequirementsShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 7 ;
             sh:path pl:deprivationOfLiberty ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether adaptations to the home are required to accommodate the child's needs." ;
+        [ sh:description "Whether the placement must accommodate specific cultural needs (e.g., access to places of worship)." ;
+            sh:in ( cln:Required cln:NotRequired cln:NotKnown cln:Other ) ;
             sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path pl:homeAdaptationRequired ],
+            sh:minCount 1 ;
+            sh:order 2 ;
+            sh:path pl:culturalNeeds ],
         [ sh:description "Whether the child can or must live in a home with pets/animals." ;
             sh:in ( pa:YesMust pa:YesCan pa:No pa:NotKnown ) ;
             sh:maxCount 1 ;
@@ -182,23 +192,23 @@ pl:PlacementRequirementsShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:order 0 ;
             sh:path pl:communicationNeeds ],
-        [ sh:description "Whether the placement must accommodate specific cultural needs (e.g., access to places of worship)." ;
-            sh:in ( cln:Required cln:NotRequired cln:NotKnown cln:Other ) ;
+        [ sh:datatype xsd:boolean ;
+            sh:description "Whether adaptations to the home are required to accommodate the child's needs." ;
             sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path pl:homeAdaptationRequired ],
+        [ sh:description "Specific communication or language requirement (ESOL, BSL, Makaton, Other, None). Multi-valued: a placement may have several." ;
+            sh:in ( cn:ESOL cn:BSL cn:Makaton cn:Other cn:None ) ;
             sh:minCount 1 ;
-            sh:order 2 ;
-            sh:path pl:culturalNeeds ],
+            sh:order 1 ;
+            sh:path pl:specificCommunicationRequirement ],
         [ sh:description "Recommendation as to who the child can be cared for alongside (e.g., solo placement, with other children, only older children)." ;
             sh:in ( la:SoloPlacement la:WithOtherChildren la:OnlyWithOlderChildren la:OnlyWithYoungerChildren la:NoPreference ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:order 3 ;
             sh:path pl:livingCompanions ],
-        [ sh:description "Specific communication or language requirement (ESOL, BSL, Makaton, Other, None). Multi-valued: a placement may have several." ;
-            sh:in ( cn:ESOL cn:BSL cn:Makaton cn:Other cn:None ) ;
-            sh:minCount 1 ;
-            sh:order 1 ;
-            sh:path pl:specificCommunicationRequirement ],
         [ sh:description "How the child's needs were assessed." ;
             sh:in ( nam:BERRI nam:CANS nam:OtherFormalisedTool nam:OtherSocialWorkerAssessment ) ;
             sh:maxCount 1 ;
@@ -207,7 +217,7 @@ pl:PlacementRequirementsShape a sh:NodeShape ;
             sh:path pl:needsAssessmentMethod ] ;
     sh:targetClass pl:PlacementRequirements .
 
-pl:PlacementShape a sh:NodeShape ;
+shapes:PlacementShape a sh:NodeShape ;
     rdfs:comment "The top-level placement record for a looked-after child, linking together the referral availability, the child's requirements, the social-worker recommendation, the risk assessment, the quality-assurance metadata and (optionally) the placement actually arranged." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -266,7 +276,7 @@ pl:PlacementShape a sh:NodeShape ;
             sh:path pl:placementRequirements ] ;
     sh:targetClass pl:Placement .
 
-pl:QualityAssuranceShape a sh:NodeShape ;
+shapes:QualityAssuranceShape a sh:NodeShape ;
     rdfs:comment "Metadata about who recorded each part of the placement record (referral, placement, cost) and when. Supports LA-internal review of data-entry practices; not intended to be shared beyond the recording LA." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -312,7 +322,7 @@ pl:QualityAssuranceShape a sh:NodeShape ;
             sh:path pl:referralDate ] ;
     sh:targetClass pl:QualityAssurance .
 
-pl:RiskAssessmentShape a sh:NodeShape ;
+shapes:RiskAssessmentShape a sh:NodeShape ;
     rdfs:comment "Assessment of risks the child is exposed to and risks the child poses to others or property. Each risk is recorded as 'no known risk' or 'risk present'." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -322,65 +332,65 @@ pl:RiskAssessmentShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:order 2 ;
             sh:path pl:riskDrugAlcohol ],
-        [ sh:description "Whether the child is known to be at risk of sexual exploitation." ;
-            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 5 ;
-            sh:path pl:riskSexualExploitation ],
-        [ sh:description "Whether the child is known to be at risk of going missing." ;
-            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 4 ;
-            sh:path pl:riskMissing ],
-        [ sh:description "Whether there is a known risk of harm to animals." ;
-            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 9 ;
-            sh:path pl:riskToOthersAnimals ],
-        [ sh:description "Whether the child is known to be at risk of criminal exploitation." ;
-            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 1 ;
-            sh:path pl:riskCriminalExploitation ],
-        [ sh:description "Whether there is a known risk of physical harm to others." ;
-            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 6 ;
-            sh:path pl:riskToOthersPhysical ],
-        [ sh:description "Whether the child is known to be at risk of self-harm." ;
-            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 0 ;
-            sh:path pl:riskSelfHarm ],
-        [ sh:description "Whether the child is known to be at risk of an eating disorder." ;
-            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 3 ;
-            sh:path pl:riskEatingDisorder ],
         [ sh:description "Whether there is a known risk of criminal exploitation for others in the home." ;
             sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:order 10 ;
             sh:path pl:riskToOthersCriminal ],
+        [ sh:description "Whether the child is known to be at risk of sexual exploitation." ;
+            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 5 ;
+            sh:path pl:riskSexualExploitation ],
+        [ sh:description "Whether the child is known to be at risk of criminal exploitation." ;
+            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 1 ;
+            sh:path pl:riskCriminalExploitation ],
         [ sh:description "Whether there is a known risk of sexual harm to others." ;
             sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:order 7 ;
             sh:path pl:riskToOthersSexual ],
+        [ sh:description "Whether the child is known to be at risk of an eating disorder." ;
+            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 3 ;
+            sh:path pl:riskEatingDisorder ],
+        [ sh:description "Whether the child is known to be at risk of going missing." ;
+            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 4 ;
+            sh:path pl:riskMissing ],
+        [ sh:description "Whether the child is known to be at risk of self-harm." ;
+            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 0 ;
+            sh:path pl:riskSelfHarm ],
         [ sh:description "Whether there is a known risk of fire-setting." ;
             sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:order 8 ;
-            sh:path pl:riskToOthersFire ] ;
+            sh:path pl:riskToOthersFire ],
+        [ sh:description "Whether there is a known risk of physical harm to others." ;
+            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 6 ;
+            sh:path pl:riskToOthersPhysical ],
+        [ sh:description "Whether there is a known risk of harm to animals." ;
+            sh:in ( rl:NoKnownRisk rl:RiskPresent ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 9 ;
+            sh:path pl:riskToOthersAnimals ] ;
     sh:targetClass pl:RiskAssessment .
 

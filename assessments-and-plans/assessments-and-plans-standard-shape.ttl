@@ -2,29 +2,39 @@
 @prefix ap: <https://ns.socialcaredata.io/> .
 @prefix apc: <https://ns.socialcaredata.io/care-outcome-type#> .
 @prefix cds: <https://ns.socialcaredata.io/care-document-status#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix linkml: <https://w3id.org/linkml/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
 @prefix qc: <https://ns.socialcaredata.io/question-category#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://shapes.socialcaredata.io/assessments-and-plans/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ap:AddressShape a sh:NodeShape ;
+<https://shapes.socialcaredata.io/assessments-and-plans> a owl:Ontology ;
+    dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+    dcterms:title "Standards for Care Needs Assessments and Care Plans Data Model - SHACL shapes" ;
+    pav:version "1.0.0" ;
+    owl:versionIRI shapes:1.0.0 .
+
+shapes:AddressShape a sh:NodeShape ;
     rdfs:comment "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:description "How this address is used - home, work, temp, etc." ;
-            sh:in ( <https://ns.socialcaredata.io/address-use-code#Home> <https://ns.socialcaredata.io/address-use-code#Work> <https://ns.socialcaredata.io/address-use-code#Temp> <https://ns.socialcaredata.io/address-use-code#Old> <https://ns.socialcaredata.io/address-use-code#Billing> ) ;
-            sh:maxCount 1 ;
-            sh:name "use" ;
-            sh:order 6 ;
-            sh:path ap:use ],
-        [ sh:datatype xsd:string ;
+    sh:property [ sh:datatype xsd:string ;
             sh:description "Unique Property Reference Number of the address." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 4 ;
             sh:path ap:UPRN ],
+        [ sh:description "How this address is used - home, work, temp, etc." ;
+            sh:in ( <https://ns.socialcaredata.io/address-use-code#Home> <https://ns.socialcaredata.io/address-use-code#Work> <https://ns.socialcaredata.io/address-use-code#Temp> <https://ns.socialcaredata.io/address-use-code#Old> <https://ns.socialcaredata.io/address-use-code#Billing> ) ;
+            sh:maxCount 1 ;
+            sh:name "use" ;
+            sh:order 6 ;
+            sh:path ap:use ],
         [ sh:datatype xsd:string ;
             sh:description "Apartment, suite, unit, building, floor, etc." ;
             sh:maxCount 1 ;
@@ -62,7 +72,13 @@ ap:AddressShape a sh:NodeShape ;
             sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ] ;
     sh:targetClass ap:Address .
 
-ap:AssessmentQuestionShape a sh:NodeShape ;
+shapes:AnyShape a sh:NodeShape ;
+    rdfs:comment "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass linkml:Any .
+
+shapes:AssessmentQuestionShape a sh:NodeShape ;
     rdfs:comment "A generic Question-and-Answer model used to represent both statutory and local, personalised questions." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -79,12 +95,6 @@ ap:AssessmentQuestionShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
             sh:path ap:questionId ],
-        [ sh:description "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text." ;
-            sh:in ( <https://ns.socialcaredata.io/answer-type#String> <https://ns.socialcaredata.io/answer-type#Boolean> <https://ns.socialcaredata.io/answer-type#Date> <https://ns.socialcaredata.io/answer-type#Number> <https://ns.socialcaredata.io/answer-type#Enum> ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 4 ;
-            sh:path ap:answerType ],
         [ sh:datatype xsd:string ;
             sh:description "The exact wording of the question as it appears on the form." ;
             sh:maxCount 1 ;
@@ -92,6 +102,12 @@ ap:AssessmentQuestionShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 2 ;
             sh:path ap:questionText ],
+        [ sh:description "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text." ;
+            sh:in ( <https://ns.socialcaredata.io/answer-type#String> <https://ns.socialcaredata.io/answer-type#Boolean> <https://ns.socialcaredata.io/answer-type#Date> <https://ns.socialcaredata.io/answer-type#Number> <https://ns.socialcaredata.io/answer-type#Enum> ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 4 ;
+            sh:path ap:answerType ],
         [ sh:datatype xsd:string ;
             sh:description "The answer to the question." ;
             sh:minCount 1 ;
@@ -107,17 +123,11 @@ ap:AssessmentQuestionShape a sh:NodeShape ;
             sh:path ap:category ] ;
     sh:targetClass ap:AssessmentQuestion .
 
-ap:CareActivityShape a sh:NodeShape ;
+shapes:CareActivityShape a sh:NodeShape ;
     rdfs:comment "The description and details of the care component activity." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:boolean ;
-            sh:description "Flag whether this component is paid via direct payment." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path ap:directPayment ],
-        [ sh:description "Care Act outcome that this care component is aiming to help the subject person achieve." ;
+    sh:property [ sh:description "Care Act outcome that this care component is aiming to help the subject person achieve." ;
             sh:in ( apc:CANutrition apc:CAHygiene apc:CAToilet apc:CAClothing apc:CAHomeSafety apc:CAHabitableHome apc:CAMaintainingRelationships apc:CAWTEV apc:CACommunityServices apc:CAResponsibilityForOthers ) ;
             sh:maxCount 1 ;
             sh:order 1 ;
@@ -128,10 +138,16 @@ ap:CareActivityShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
-            sh:path ap:activityDescription ] ;
+            sh:path ap:activityDescription ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "Flag whether this component is paid via direct payment." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path ap:directPayment ] ;
     sh:targetClass ap:CareActivity .
 
-ap:CareActorShape a sh:NodeShape ;
+shapes:CareActorShape a sh:NodeShape ;
     rdfs:comment "The actor performing a care component." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -150,7 +166,7 @@ ap:CareActorShape a sh:NodeShape ;
             sh:path ap:actorId ] ;
     sh:targetClass ap:CareActor .
 
-ap:CareAssessmentQuestionShape a sh:NodeShape ;
+shapes:CareAssessmentQuestionShape a sh:NodeShape ;
     rdfs:comment "A generic Question-and-Answer model used to represent both statutory Care Act questions and local, personalised fields." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -167,12 +183,6 @@ ap:CareAssessmentQuestionShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
             sh:path ap:questionId ],
-        [ sh:description "The domain/category of the question." ;
-            sh:in ( qc:PersonalContext qc:Health qc:Housing qc:Finance qc:CommunicationNeeds qc:CANutrition qc:CAHygiene qc:CAToilet qc:CAClothing qc:CAHomeSafety qc:CAHabitableHome qc:CAMaintainingRelationships qc:CAWTEV qc:CACommunityServices qc:CAResponsibilityForOthers qc:Eligibility qc:Emergencies qc:Other ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 1 ;
-            sh:path ap:category ],
         [ sh:datatype xsd:string ;
             sh:description "The exact wording of the question as it appears on the form." ;
             sh:maxCount 1 ;
@@ -180,21 +190,27 @@ ap:CareAssessmentQuestionShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 2 ;
             sh:path ap:questionText ],
-        [ sh:datatype xsd:string ;
-            sh:description "The answer to the question." ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path ap:answer ],
         [ sh:description "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text." ;
             sh:in ( <https://ns.socialcaredata.io/answer-type#String> <https://ns.socialcaredata.io/answer-type#Boolean> <https://ns.socialcaredata.io/answer-type#Date> <https://ns.socialcaredata.io/answer-type#Number> <https://ns.socialcaredata.io/answer-type#Enum> ) ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:order 4 ;
-            sh:path ap:answerType ] ;
+            sh:path ap:answerType ],
+        [ sh:description "The domain/category of the question." ;
+            sh:in ( qc:PersonalContext qc:Health qc:Housing qc:Finance qc:CommunicationNeeds qc:CANutrition qc:CAHygiene qc:CAToilet qc:CAClothing qc:CAHomeSafety qc:CAHabitableHome qc:CAMaintainingRelationships qc:CAWTEV qc:CACommunityServices qc:CAResponsibilityForOthers qc:Eligibility qc:Emergencies qc:Other ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 1 ;
+            sh:path ap:category ],
+        [ sh:datatype xsd:string ;
+            sh:description "The answer to the question." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path ap:answer ] ;
     sh:targetClass ap:CareAssessmentQuestion .
 
-ap:CareComponentShape a sh:NodeShape ;
+shapes:CareComponentShape a sh:NodeShape ;
     rdfs:comment "A specific component of a Care Plan, capturing who does what, when, and to achieve which outcomes." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -220,7 +236,7 @@ ap:CareComponentShape a sh:NodeShape ;
             sh:path ap:actor ] ;
     sh:targetClass ap:CareComponent .
 
-ap:CareNeedsAssessmentShape a sh:NodeShape ;
+shapes:CareNeedsAssessmentShape a sh:NodeShape ;
     rdfs:comment "A Care Needs Assessment record, completed when an adult contacts or is referred to a local authority's social services team." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -305,7 +321,7 @@ ap:CareNeedsAssessmentShape a sh:NodeShape ;
             sh:path ap:identifier ] ;
     sh:targetClass ap:CareNeedsAssessment .
 
-ap:CarePlanShape a sh:NodeShape ;
+shapes:CarePlanShape a sh:NodeShape ;
     rdfs:comment "A Care Plan record, created immediately after an assessment if the person is found to be eligible." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -314,6 +330,12 @@ ap:CarePlanShape a sh:NodeShape ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 11 ;
             sh:path ap:serviceEpisodeId ],
+        [ sh:description "Status of the document. Lifted from FHIR CarePlan status." ;
+            sh:in ( cds:draft cds:active cds:on-hold cds:entered-in-error cds:ended cds:completed cds:revoked cds:unknown ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 1 ;
+            sh:path ap:status ],
         [ sh:datatype xsd:boolean ;
             sh:description "Does the person require an advocate to complete this assessment / plan?" ;
             sh:maxCount 1 ;
@@ -321,12 +343,6 @@ ap:CarePlanShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 8 ;
             sh:path ap:advocateRequired ],
-        [ sh:description "Status of the document. Lifted from FHIR CarePlan status." ;
-            sh:in ( cds:draft cds:active cds:on-hold cds:entered-in-error cds:ended cds:completed cds:revoked cds:unknown ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 1 ;
-            sh:path ap:status ],
         [ sh:datatype xsd:boolean ;
             sh:description "Does the person have the mental and physical capacity to complete this assessment / plan?" ;
             sh:maxCount 1 ;
@@ -391,7 +407,7 @@ ap:CarePlanShape a sh:NodeShape ;
             sh:path ap:assessmentId ] ;
     sh:targetClass ap:CarePlan .
 
-ap:ContactShape a sh:NodeShape ;
+shapes:ContactShape a sh:NodeShape ;
     rdfs:comment "Contact details, such as a home, work, or other contact channel grouping." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -414,7 +430,7 @@ ap:ContactShape a sh:NodeShape ;
             sh:path ap:email ] ;
     sh:targetClass ap:Contact .
 
-ap:FoundationalInformationShape a sh:NodeShape ;
+shapes:FoundationalInformationShape a sh:NodeShape ;
     rdfs:comment "Information that is relevant across both assessments and plans." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -481,7 +497,7 @@ ap:FoundationalInformationShape a sh:NodeShape ;
             sh:path ap:personId ] ;
     sh:targetClass ap:FoundationalInformation .
 
-ap:IdentifierShape a sh:NodeShape ;
+shapes:IdentifierShape a sh:NodeShape ;
     rdfs:comment "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -500,7 +516,7 @@ ap:IdentifierShape a sh:NodeShape ;
             sh:path ap:system ] ;
     sh:targetClass ap:Identifier .
 
-ap:NameShape a sh:NodeShape ;
+shapes:NameShape a sh:NodeShape ;
     rdfs:comment "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -510,18 +526,18 @@ ap:NameShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 2 ;
             sh:path ap:preferredName ],
-        [ sh:datatype xsd:string ;
-            sh:description "The first name and any middle names." ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path ap:givenName ],
         [ sh:description "The purpose of this name instance - usual, official, former, etc." ;
             sh:in ( <https://ns.socialcaredata.io/name-use-code#Usual> <https://ns.socialcaredata.io/name-use-code#Official> <https://ns.socialcaredata.io/name-use-code#Temp> <https://ns.socialcaredata.io/name-use-code#Nickname> <https://ns.socialcaredata.io/name-use-code#Anonymous> <https://ns.socialcaredata.io/name-use-code#Old> <https://ns.socialcaredata.io/name-use-code#Maiden> ) ;
             sh:maxCount 1 ;
             sh:name "use" ;
             sh:order 3 ;
             sh:path ap:use ],
+        [ sh:datatype xsd:string ;
+            sh:description "The first name and any middle names." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path ap:givenName ],
         [ sh:datatype xsd:string ;
             sh:description "The surname or family name. Multi-valued to support compound or hyphenated family names recorded as separate parts." ;
             sh:minCount 1 ;
@@ -530,7 +546,7 @@ ap:NameShape a sh:NodeShape ;
             sh:path ap:familyName ] ;
     sh:targetClass ap:Name .
 
-ap:ReviewShape a sh:NodeShape ;
+shapes:ReviewShape a sh:NodeShape ;
     rdfs:comment "Review information associated with an assessment or care plan." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -548,7 +564,7 @@ ap:ReviewShape a sh:NodeShape ;
             sh:path ap:previousId ] ;
     sh:targetClass ap:Review .
 
-ap:TimingShape a sh:NodeShape ;
+shapes:TimingShape a sh:NodeShape ;
     rdfs:comment "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -570,10 +586,4 @@ ap:TimingShape a sh:NodeShape ;
             sh:order 1 ;
             sh:path ap:startDateTime ] ;
     sh:targetClass ap:Timing .
-
-linkml:AnyShape a sh:NodeShape ;
-    rdfs:comment "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
-    sh:closed false ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:targetClass linkml:Any .
 

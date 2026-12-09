@@ -1,0 +1,505 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from common/common.ttl - itself generated from the LinkML schemas in
+# SocialCareData/standard by build_ontology.py - do not edit.
+
+## Namespaces
+@prefix at: <https://ns.socialcaredata.io/answer-type#> .
+@prefix auc: <https://ns.socialcaredata.io/address-use-code#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix sc: <https://ns.socialcaredata.io/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: Social Care MAIS - Common Objects 1.0.0
+<https://ns.socialcaredata.io/0.1.0> {
+    ## Ontology
+    sc:common a owl:Ontology ;
+        rdfs:label "common" ;
+        dct:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+        dct:title "Social Care MAIS - Common Objects" ;
+        pav:version "1.0.0" ;
+        owl:versionIRI <https://ns.socialcaredata.io/common/1.0.0> ;
+        skos:definition "The shared, cross-cutting objects of the Social Care MAIS ontology: the building blocks reused by every domain module." ;
+        prof:hasResource [ a prof:ResourceDescriptor ;
+                dct:conformsTo sh: ;
+                dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+                prof:hasArtifact <https://shapes.socialcaredata.io/common/1.0.0> ;
+                prof:hasRole role:constraints ] ;
+        sh:shapesGraph <https://shapes.socialcaredata.io/common/1.0.0> .
+
+    ## DatatypeProperty
+    sc:email a owl:DatatypeProperty ;
+        rdfs:label "email" ;
+        rdfs:range xsd:string ;
+        skos:definition "One or more email addresses." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:telephone a owl:DatatypeProperty ;
+        rdfs:label "telephone" ;
+        rdfs:range xsd:string ;
+        skos:definition "One or more telephone numbers." ;
+        skos:inScheme sc:common .
+
+    ## Class
+    sc:Address a owl:Class ;
+        rdfs:label "Address" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:UPRN ],
+            [ a owl:Restriction ;
+                owl:allValuesFrom [ a rdfs:Datatype ;
+                        owl:intersectionOf ( xsd:string [ a rdfs:Datatype ;
+                                    owl:onDatatype xsd:string ;
+                                    owl:withRestrictions ( [ xsd:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ] ) ] ) ] ;
+                owl:onProperty sc:postcode ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:addressUse ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:line2 ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:city ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:USRN ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:postcode ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:line1 ] ;
+        skos:definition "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation." ;
+        skos:exactMatch sc:Address ;
+        skos:inScheme sc:common .
+
+    ## Class
+    sc:Any a owl:Class ;
+        rdfs:label "Any" ;
+        skos:definition "An open value whose structure is defined and validated elsewhere, not by this model. Serialised as an arbitrary JSON object." ;
+        skos:exactMatch linkml:Any ;
+        skos:inScheme sc:common .
+
+    ## Class
+    sc:AssessmentQuestion a owl:Class ;
+        rdfs:label "AssessmentQuestion" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:category ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sc:answer ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:required ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:answerType ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:questionId ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:questionText ] ;
+        skos:definition "A generic Question-and-Answer model used to represent both statutory and local, personalised questions." ;
+        skos:exactMatch sc:AssessmentQuestion ;
+        skos:inScheme sc:common .
+
+    ## Class
+    sc:Contact a owl:Class ;
+        rdfs:label "Contact" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:contactName ] ;
+        skos:definition "Contact details, such as a home, work, or other contact channel grouping." ;
+        skos:exactMatch sc:Contact ;
+        skos:inScheme sc:common .
+
+    ## Class
+    sc:Identifier a owl:Class ;
+        rdfs:label "Identifier" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:system ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:value ] ;
+        skos:definition "A single identifier for a person or entity, comprising the value and the system in whose namespace the value is unique. Aligned with FHIR Identifier and the NHS PDS UNIQUE_REFERENCE definition." ;
+        skos:exactMatch sc:Identifier ;
+        skos:inScheme sc:common .
+
+    ## Class
+    sc:Name a owl:Class ;
+        rdfs:label "Name" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sc:familyName ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:preferredName ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:nameUse ],
+            [ a owl:Restriction ;
+                owl:minCardinality 1 ;
+                owl:onProperty sc:givenName ] ;
+        skos:definition "Container for a person's name parts, aligned with FHIR HumanName. A person may have multiple names with different uses." ;
+        skos:exactMatch sc:Name ;
+        skos:inScheme sc:common .
+
+    ## Class
+    sc:Timing a owl:Class ;
+        rdfs:label "Timing" ;
+        rdfs:subClassOf [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:endDateTime ],
+            [ a owl:Restriction ;
+                owl:maxCardinality 1 ;
+                owl:onProperty sc:frequency ],
+            [ a owl:Restriction ;
+                owl:cardinality 1 ;
+                owl:onProperty sc:startDateTime ] ;
+        skos:definition "The schedule and timing information of an activity, episode or event: when it started and ended and how frequently it recurs." ;
+        skos:exactMatch sc:Timing ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:UPRN a owl:DatatypeProperty ;
+        rdfs:label "UPRN" ;
+        rdfs:range xsd:string ;
+        skos:definition "Unique Property Reference Number of the address." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:USRN a owl:DatatypeProperty ;
+        rdfs:label "USRN" ;
+        rdfs:range xsd:string ;
+        skos:definition "Unique Street Reference Number of the address." ;
+        skos:inScheme sc:common .
+
+    ## ObjectProperty
+    sc:addressUse a owl:ObjectProperty ;
+        rdfs:label "addressUse" ;
+        dct:title "use" ;
+        rdfs:range sc:address-use-code ;
+        skos:definition "How this address is used - home, work, temp, etc." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:answer a owl:DatatypeProperty ;
+        rdfs:label "answer" ;
+        rdfs:range xsd:string ;
+        skos:definition "The answer to the question." ;
+        skos:inScheme sc:common .
+
+    ## ObjectProperty
+    sc:answerType a owl:ObjectProperty ;
+        rdfs:label "answerType" ;
+        rdfs:range sc:answer-type ;
+        skos:definition "Indicates how the answer should be parsed (e.g., String, Boolean, Date, Number, Enum). Ensures data like dates or booleans aren't trapped as unparsable text." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:category a owl:DatatypeProperty ;
+        rdfs:label "category" ;
+        rdfs:range xsd:string ;
+        skos:definition "The domain/category of the question." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:city a owl:DatatypeProperty ;
+        rdfs:label "city" ;
+        rdfs:range xsd:string ;
+        skos:definition "City, town, or village." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:contactName a owl:DatatypeProperty ;
+        rdfs:label "contactName" ;
+        dct:title "name" ;
+        rdfs:range xsd:string ;
+        skos:definition "Name of the contact type (for example, \"Home\", \"Work\", \"Other\")." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:endDateTime a owl:DatatypeProperty ;
+        rdfs:label "endDateTime" ;
+        rdfs:range xsd:dateTime ;
+        skos:definition "The end of the activity, episode or event (or the last date it was performed), as an ISO 8601 date-time." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:familyName a owl:DatatypeProperty ;
+        rdfs:label "familyName" ;
+        rdfs:range xsd:string ;
+        skos:definition "The surname or family name. Multi-valued to support compound or hyphenated family names recorded as separate parts." ;
+        skos:inScheme sc:common .
+
+    ## ObjectProperty
+    sc:frequency a owl:ObjectProperty ;
+        rdfs:label "frequency" ;
+        rdfs:range sc:Any ;
+        skos:definition "How frequently the activity, episode or event recurs, expressed as a [FHIR Timing](https://build.fhir.org/datatypes.html#Timing) datatype. This model does not define or validate its structure; the value is an arbitrary JSON object conforming to FHIR Timing." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:givenName a owl:DatatypeProperty ;
+        rdfs:label "givenName" ;
+        rdfs:range xsd:string ;
+        skos:definition "The first name and any middle names." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:line1 a owl:DatatypeProperty ;
+        rdfs:label "line1" ;
+        rdfs:range xsd:string ;
+        skos:definition "Street address (e.g. \"1 High Street\") or care-of line." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:line2 a owl:DatatypeProperty ;
+        rdfs:label "line2" ;
+        rdfs:range xsd:string ;
+        skos:definition "Apartment, suite, unit, building, floor, etc." ;
+        skos:inScheme sc:common .
+
+    ## ObjectProperty
+    sc:nameUse a owl:ObjectProperty ;
+        rdfs:label "nameUse" ;
+        dct:title "use" ;
+        rdfs:range sc:name-use-code ;
+        skos:definition "The purpose of this name instance - usual, official, former, etc." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:preferredName a owl:DatatypeProperty ;
+        rdfs:label "preferredName" ;
+        rdfs:range xsd:string ;
+        skos:definition "Any preferred given or middle name used by the person - for example, \"Joe\" where their legal first name is \"Joseph\"." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:questionId a owl:DatatypeProperty ;
+        rdfs:label "questionId" ;
+        rdfs:range xsd:string ;
+        skos:definition "An ID for the question. Standards may define a dictionary of IDs for statutory or well-known questions; for personalised, local questions, this can be anything or left blank." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:questionText a owl:DatatypeProperty ;
+        rdfs:label "questionText" ;
+        rdfs:range xsd:string ;
+        skos:definition "The exact wording of the question as it appears on the form." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:required a owl:DatatypeProperty ;
+        rdfs:label "required" ;
+        rdfs:range xsd:boolean ;
+        skos:definition "Whether this question was mandatory on the form." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:startDateTime a owl:DatatypeProperty ;
+        rdfs:label "startDateTime" ;
+        rdfs:range xsd:dateTime ;
+        skos:definition "The start of the activity, episode or event (or the first date it was scheduled to be performed), as an ISO 8601 date-time." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:system a owl:DatatypeProperty ;
+        rdfs:label "system" ;
+        rdfs:range xsd:anyURI ;
+        skos:definition "The URI of the system or namespace within which the identifier is unique (e.g. https://fhir.nhs.uk/Id/nhs-number)." ;
+        skos:inScheme sc:common .
+
+    ## DatatypeProperty
+    sc:value a owl:DatatypeProperty ;
+        rdfs:label "value" ;
+        rdfs:range xsd:string ;
+        skos:definition "The identifier value, unique within the issuing system." ;
+        skos:inScheme sc:common .
+
+    ## Class
+    auc:Billing a owl:Class ;
+        rdfs:label "billing" ;
+        dct:title "Billing" ;
+        rdfs:subClassOf sc:address-use-code ;
+        skos:definition "An address to be used to send bills, invoices, receipts etc." .
+
+    ## Class
+    auc:Home a owl:Class ;
+        rdfs:label "home" ;
+        dct:title "Home" ;
+        rdfs:subClassOf sc:address-use-code ;
+        skos:definition "A communication address at a home." .
+
+    ## Class
+    auc:Old a owl:Class ;
+        rdfs:label "old" ;
+        dct:title "Old / Incorrect" ;
+        rdfs:subClassOf sc:address-use-code ;
+        skos:definition "This address is no longer in use (or was never correct but retained for records)." .
+
+    ## Class
+    auc:Temp a owl:Class ;
+        rdfs:label "temp" ;
+        dct:title "Temporary" ;
+        rdfs:subClassOf sc:address-use-code ;
+        skos:definition "A temporary address." .
+
+    ## Class
+    auc:Work a owl:Class ;
+        rdfs:label "work" ;
+        dct:title "Work" ;
+        rdfs:subClassOf sc:address-use-code ;
+        skos:definition "An office address. First choice for business-related contacts during business hours." .
+
+    ## Class
+    at:Boolean a owl:Class ;
+        rdfs:label "Boolean" ;
+        dct:title "Boolean" ;
+        rdfs:subClassOf sc:answer-type ;
+        skos:definition "True/False value." .
+
+    ## Class
+    at:Date a owl:Class ;
+        rdfs:label "Date" ;
+        dct:title "Date" ;
+        rdfs:subClassOf sc:answer-type ;
+        skos:definition "ISO date-time or date value." .
+
+    ## Class
+    at:Enum a owl:Class ;
+        rdfs:label "Enum" ;
+        dct:title "Enum" ;
+        rdfs:subClassOf sc:answer-type ;
+        skos:definition "Value from a controlled vocabulary." .
+
+    ## Class
+    at:Number a owl:Class ;
+        rdfs:label "Number" ;
+        dct:title "Number" ;
+        rdfs:subClassOf sc:answer-type ;
+        skos:definition "Numeric value." .
+
+    ## Class
+    at:String a owl:Class ;
+        rdfs:label "String" ;
+        dct:title "String" ;
+        rdfs:subClassOf sc:answer-type ;
+        skos:definition "Free-form text value." .
+
+    ## Class
+    nuc:Anonymous a owl:Class ;
+        rdfs:label "anonymous" ;
+        dct:title "Anonymous" ;
+        rdfs:subClassOf sc:name-use-code ;
+        skos:definition "A pseudonym used to protect the person's privacy." .
+
+    ## Class
+    nuc:Maiden a owl:Class ;
+        rdfs:label "maiden" ;
+        dct:title "Maiden name" ;
+        rdfs:subClassOf sc:name-use-code ;
+        skos:definition "A name used prior to marriage. Applies regardless of gender." .
+
+    ## Class
+    nuc:Nickname a owl:Class ;
+        rdfs:label "nickname" ;
+        dct:title "Nickname" ;
+        rdfs:subClassOf sc:name-use-code ;
+        skos:definition "An informal name not part of the person's formal or usual name." .
+
+    ## Class
+    nuc:Official a owl:Class ;
+        rdfs:label "official" ;
+        dct:title "Official name" ;
+        rdfs:subClassOf sc:name-use-code ;
+        skos:definition "The formal name registered in a government register." .
+
+    ## Class
+    nuc:Old a owl:Class ;
+        rdfs:label "old" ;
+        dct:title "Old name" ;
+        rdfs:subClassOf sc:name-use-code ;
+        skos:definition "A name no longer in use, retained for record-matching purposes." .
+
+    ## Class
+    nuc:Temp a owl:Class ;
+        rdfs:label "temp" ;
+        dct:title "Temporary name" ;
+        rdfs:subClassOf sc:name-use-code ;
+        skos:definition "A temporary name; assigned at birth, in emergencies, or where the full name is not yet known." .
+
+    ## Class
+    nuc:Usual a owl:Class ;
+        rdfs:label "usual" ;
+        dct:title "Usual name" ;
+        rdfs:subClassOf sc:name-use-code ;
+        skos:definition "The name commonly used by the person - what they normally go by." .
+
+    ## DatatypeProperty
+    sc:postcode a owl:DatatypeProperty ;
+        rdfs:label "postcode" ;
+        rdfs:range [ a rdfs:Datatype ;
+                owl:intersectionOf ( xsd:string [ a rdfs:Datatype ;
+                            owl:onDatatype xsd:string ;
+                            owl:withRestrictions ( [ xsd:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ] ) ] ) ] ;
+        skos:definition "UK postcode in standard format (e.g. AB1 2CD)." ;
+        skos:inScheme sc:common ;
+        sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." .
+
+    ## Class
+    sc:address-use-code a owl:Class ;
+        rdfs:label "AddressUseCode" ;
+        dct:title "Address Use Code" ;
+        owl:unionOf ( auc:Home auc:Work auc:Temp auc:Old auc:Billing ) ;
+        skos:definition "How an address is used. Aligned with the FHIR address-use value set." ;
+        skos:inScheme sc:common ;
+        linkml:permissible_values auc:Billing,
+            auc:Home,
+            auc:Old,
+            auc:Temp,
+            auc:Work .
+
+    ## Class
+    sc:answer-type a owl:Class ;
+        rdfs:label "AnswerType" ;
+        dct:title "Answer Type" ;
+        owl:unionOf ( at:String at:Boolean at:Date at:Number at:Enum ) ;
+        skos:definition "Indicates how the answer to a question should be parsed and represented." ;
+        skos:inScheme sc:common ;
+        linkml:permissible_values at:Boolean,
+            at:Date,
+            at:Enum,
+            at:Number,
+            at:String .
+
+    ## Class
+    sc:name-use-code a owl:Class ;
+        rdfs:label "NameUseCode" ;
+        dct:title "Name Use Code" ;
+        owl:unionOf ( nuc:Usual nuc:Official nuc:Temp nuc:Nickname nuc:Anonymous nuc:Old nuc:Maiden ) ;
+        skos:definition "The intended purpose of a person's name. Aligned with the FHIR name-use value set." ;
+        skos:inScheme sc:common ;
+        linkml:permissible_values nuc:Anonymous,
+            nuc:Maiden,
+            nuc:Nickname,
+            nuc:Official,
+            nuc:Old,
+            nuc:Temp,
+            nuc:Usual .
+}

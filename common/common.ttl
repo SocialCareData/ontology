@@ -5,8 +5,10 @@
 @prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pav: <http://purl.org/pav/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
 @prefix sc: <https://ns.socialcaredata.io/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -431,5 +433,12 @@ sc:common a owl:Ontology ;
     dct:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
     dct:title "Social Care MAIS - Common Objects" ;
     pav:version "1.0.0" ;
-    skos:definition "The shared, cross-cutting objects of the Social Care MAIS ontology: the building blocks reused by every domain module." .
+    owl:versionIRI <https://ns.socialcaredata.io/common/1.0.0> ;
+    skos:definition "The shared, cross-cutting objects of the Social Care MAIS ontology: the building blocks reused by every domain module." ;
+    prof:hasResource [ a prof:ResourceDescriptor ;
+            dct:conformsTo sh: ;
+            dct:format <https://www.iana.org/assignments/media-types/text/turtle> ;
+            prof:hasArtifact <https://shapes.socialcaredata.io/common/1.0.0> ;
+            prof:hasRole role:constraints ] ;
+    sh:shapesGraph <https://shapes.socialcaredata.io/common/1.0.0> .
 

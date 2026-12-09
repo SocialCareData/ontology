@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/subject-of-care/valid-subject-of-care.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ec: <https://ns.socialcaredata.io/ethnicity-code#> .
+@prefix ex: <https://id.example.org/> .
+@prefix gc: <https://ns.socialcaredata.io/gender-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to person-subject-of-care-shape.ttl
+<https://example.socialcaredata.io/person-subject-of-care-valid-subject-of-care/0.1.0> {
+    ## Person
+    ex:person-9001234567 a p:Person ;
+        p:address [ a p:Address ;
+                p:city "Anytown" ;
+                p:line1 "1 High Street" ;
+                p:postcode "AB1 2CD" ] ;
+        p:dateOfBirth [ a p:PartialDate ;
+                p:date "1985-04-12"^^xsd:date ] ;
+        p:ethnicityCode ec:WhiteOther ;
+        p:genderCode gc:Female ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9001234567" ] ;
+        p:isDeceased false ;
+        p:name [ a p:Name ;
+                p:familyName "Doe" ;
+                p:givenName "Jane" ] .
+}

@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/invalid-referral-professional-id-missing-value.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix con: <https://ns.socialcaredata.io/concern#> .
+@prefix prc: <https://ns.socialcaredata.io/person-relationship-code#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rft: <https://ns.socialcaredata.io/referrer-type#> .
+@prefix rqc: <https://ns.socialcaredata.io/referral-question-category#> .
+@prefix rt: <https://ns.socialcaredata.io/referral-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails Identifier.value (sh:minCount)
+<https://example.socialcaredata.io/referrals-invalid-referral-professional-id-missing-value/0.1.0> {
+    ## Referral
+    <https://example.org/referrals/REF-INVALID-002> a ref:Referral ;
+        ref:concern [ a ref:ConcernDetail ;
+                ref:concernDescription "Observed severe neglect concerns." ;
+                ref:concernType con:ChildNeglect ] ;
+        ref:dateCompleted "2026-10-14T09:00:00+00:00"^^xsd:dateTime ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/referrals> ;
+                ref:value "REF-2026-001" ] ;
+        ref:personalNetwork [ a ref:PersonalNetworkMember ;
+                ref:networkDescription "Maternal aunt providing child care" ;
+                ref:networkPerson [ a ref:IntakePerson ;
+                        ref:contact [ a ref:Contact ;
+                                ref:telephone "07700 900123" ] ;
+                        ref:isAwareOfReferral true ;
+                        ref:name [ a ref:Name ;
+                                ref:familyName "Smith" ;
+                                ref:givenName "Mary" ] ] ;
+                ref:networkRelationship prc:AUNT ] ;
+        ref:recipient [ a ref:Identifier ;
+                ref:system <https://example.org/organisations> ;
+                ref:value "ORG-CSC-01" ] ;
+        ref:referralAssessmentQuestion [ a ref:ReferralAssessmentQuestion ;
+                ref:answer "early-help" ;
+                ref:answerType <https://ns.socialcaredata.io/answer-type#Enum> ;
+                ref:category rqc:RequestedService ;
+                ref:questionId "suggestedPathway" ;
+                ref:questionText "What kind of support do you think would help?" ;
+                ref:required false ] ;
+        ref:referralInvolvement [ a ref:ReferralInvolvement ;
+                ref:involvementActorType rft:Self ;
+                ref:involvementDescription "Contacted emergency duty team." ] ;
+        ref:referrer [ a ref:ReferrerDetails ;
+                ref:referrerProfessionalId [ a ref:Identifier ;
+                        ref:system <https://example.org/professionals> ] ;
+                ref:referrerType rft:Professional ] ;
+        ref:subject [ a ref:IntakePerson ;
+                ref:isAwareOfReferral true ;
+                ref:name [ a ref:Name ;
+                        ref:familyName "Doe" ;
+                        ref:givenName "Jane" ] ] ;
+        ref:type rt:ChildSafeguarding .
+}

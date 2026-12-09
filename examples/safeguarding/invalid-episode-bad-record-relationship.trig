@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/safeguarding/invalid-episode-bad-record-relationship.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix eo: <https://ns.socialcaredata.io/episode-outcome#> .
+@prefix epc: <https://ns.socialcaredata.io/episode-code#> .
+@prefix ex: <https://id.example.org/> .
+@prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
+@prefix rtc: <https://ns.socialcaredata.io/record-type#> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails LinkedRecord.recordRelationship (sh:in)
+<https://example.socialcaredata.io/safeguarding-invalid-episode-bad-record-relationship/0.1.0> {
+    ## ServiceEpisode
+    ex:ep-bad-record-relationship a sg:ServiceEpisode ;
+        sg:episodeOutcome eo:Continuation ;
+        sg:episodeType epc:CinPlan ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/episode> ;
+                sg:value "EP-2026-0003" ] ;
+        sg:linkedRecord [ a sg:LinkedRecord ;
+                sg:recordId [ a sg:Identifier ;
+                        sg:system <https://example.org/Id/referral> ;
+                        sg:value "REF-2026-001" ] ;
+                sg:recordRelationship rr:trigger ;
+                sg:recordType rtc:Referral ] ;
+        sg:location "Anytown Family Centre" ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:subjectPerson [ a sg:SubjectPerson ;
+                sg:involvement "SBJ" ;
+                sg:person [ a sg:Identifier ;
+                        sg:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                        sg:value "9434765919" ] ] ;
+        sg:timeInformation [ a sg:Timing ;
+                sg:startDateTime "2026-05-01T09:30:00+00:00"^^xsd:dateTime ] .
+}

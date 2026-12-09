@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/invalid-request-bad-record-relationship.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rp: <https://ns.socialcaredata.io/request-purpose#> .
+@prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
+@prefix rtc: <https://ns.socialcaredata.io/record-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails LinkedRecord.recordRelationship (sh:in)
+<https://example.socialcaredata.io/referrals-invalid-request-bad-record-relationship/0.1.0> {
+    ## Request
+    <https://example.org/requests/REQ-INVALID-002> a ref:Request ;
+        ref:dateCompleted "2026-10-14T10:15:00+00:00"^^xsd:dateTime ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/requests> ;
+                ref:value "REQ-INVALID-002" ] ;
+        ref:linkedRecord [ a ref:LinkedRecord ;
+                ref:recordId [ a ref:Identifier ;
+                        ref:system <https://example.org/referrals> ;
+                        ref:value "REF-2026-001" ] ;
+                ref:recordRelationship rr:triggeredBy ;
+                ref:recordType rtc:Referral ] ;
+        ref:purpose rp:Service ;
+        ref:requestRecipient [ a ref:Identifier ;
+                ref:system <https://example.org/services> ;
+                ref:value "CAMHS-01" ] ;
+        ref:requestReferrer [ a ref:Identifier ;
+                ref:system <https://example.org/professionals> ;
+                ref:value "PROF-001" ] ;
+        ref:requestSubject [ a ref:Identifier ;
+                ref:system <https://example.org/people> ;
+                ref:value "PER-2026-999" ] .
+}

@@ -8,7 +8,7 @@
     "nuc": "https://ns.socialcaredata.io/name-use-code#",
     "qc": "https://ns.socialcaredata.io/question-category#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "ex": "https://example.org/assessments-and-plans/",
+    "ex": "https://id.example.org/",
     "Address": {
       "@id": "ap:Address",
       "@context": {

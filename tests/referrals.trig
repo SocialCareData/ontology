@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/expectations.json in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix con: <https://ns.socialcaredata.io/concern#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qcon: <https://ns.socialcaredata.io/qoc-concern#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rft: <https://ns.socialcaredata.io/referrer-type#> .
+@prefix rqc: <https://ns.socialcaredata.io/referral-question-category#> .
+@prefix rr: <https://ns.socialcaredata.io/record-relationship#> .
+@prefix rs: <https://ns.socialcaredata.io/response-status#> .
+@prefix sct: <https://test.socialcaredata.io/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sht: <http://www.w3.org/ns/shacl-test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: SHACL tests for the referrals examples
+<https://test.socialcaredata.io/referrals/0.1.0> {
+    ## Property
+    sct:validatorExample a rdf:Property ;
+        rdfs:label "validator example" ;
+        rdfs:comment "Whether the test's data graph is offered as an example on the Social Care Data validator page." ;
+        rdfs:range xsd:boolean .
+
+    ## Manifest
+    <https://test.socialcaredata.io/referrals> a mf:Manifest ;
+        rdfs:label "SHACL tests for the referrals examples" ;
+        dc:subject ref:referrals ;
+        mf:entries ( [ a sht:Validate ;
+                    rdfs:label "invalid-qoc-bad-concern-code.jsonld fails QocConcernDetail.concernType (sh:in)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-qoc-bad-concern-code/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-qoc-bad-concern-code" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath ref:qocConcernType ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value qcon:adult.neglect ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-qoc-missing-service.jsonld fails QualityOfCareConcern.service (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-qoc-missing-service/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-qoc-missing-service" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://example.org/concerns/QOC-INVALID-002> ;
+                                    sh:resultPath ref:qocService ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-referral-bad-concern-code.jsonld fails ConcernDetail.concernType (sh:in)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-referral-bad-concern-code/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-referral-bad-concern-code" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath ref:concernType ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value con:child.contextualRisk ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-referral-bad-question-category.jsonld fails ReferralAssessmentQuestion.category (sh:in)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-referral-bad-question-category/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-referral-bad-question-category" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath ref:category ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value rqc:PATHWAY ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-referral-missing-awareness.jsonld fails IntakePerson.isAwareOfReferral (sh:minCount)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-referral-missing-awareness/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-referral-missing-awareness" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath ref:isAwareOfReferral ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-referral-missing-subject.jsonld fails Referral.subject (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-referral-missing-subject/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-referral-missing-subject" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://example.org/referrals/REF-INVALID-001> ;
+                                    sh:resultPath ref:subject ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-referral-professional-id-missing-value.jsonld fails Identifier.value (sh:minCount)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-referral-professional-id-missing-value/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-referral-professional-id-missing-value" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath ref:value ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-referral.jsonld fails PersonalNetworkMember.person (sh:class); Referral.dateCompleted (sh:datatype); Referral.recipient (sh:minCount); Referral.subject (sh:class); ReferrerDetails.referrerType (sh:in)" ;
+                    rdfs:comment "2 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph. 2 expected result(s) have no sh:value: the value is a blank node in the data graph, or the constraint reports none." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-referral/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-referral" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath ref:networkPerson ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:ClassConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://example.org/referrals/REF-2026-001> ;
+                                    sh:resultPath ref:dateCompleted ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                                    sh:value "14/10/2026"^^xsd:dateTime ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://example.org/referrals/REF-2026-001> ;
+                                    sh:resultPath ref:recipient ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:focusNode <https://example.org/referrals/REF-2026-001> ;
+                                    sh:resultPath ref:subject ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:ClassConstraintComponent ],
+                                [ a sh:ValidationResult ;
+                                    sh:resultPath ref:referrerType ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value rft:Teacher ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "invalid-request-bad-record-relationship.jsonld fails LinkedRecord.recordRelationship (sh:in)" ;
+                    rdfs:comment "1 expected result(s) have no sh:focusNode: the focus node is a blank node in the data graph." ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-request-bad-record-relationship/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-request-bad-record-relationship" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:resultPath ref:recordRelationship ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value rr:triggeredBy ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-request-missing-purpose.jsonld fails Request.purpose (sh:minCount)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-request-missing-purpose/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-request-missing-purpose" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://example.org/requests/REQ-INVALID-001> ;
+                                    sh:resultPath ref:purpose ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "invalid-response-bad-status.jsonld fails Response.status (sh:in)" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-invalid-response-bad-status/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "invalid-response-bad-status" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms false ;
+                            sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://example.org/responses/RES-INVALID-001> ;
+                                    sh:resultPath ref:responseStatus ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:InConstraintComponent ;
+                                    sh:value rs:rejected ] ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "valid-qoc-concern-service-described.jsonld conforms to referrals-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-valid-qoc-concern-service-described/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "valid-qoc-concern-service-described" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "valid-qoc-concern.jsonld conforms to referrals-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-valid-qoc-concern/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "valid-qoc-concern" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-referral-unnamed-subject.jsonld conforms to referrals-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-valid-referral-unnamed-subject/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "valid-referral-unnamed-subject" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-referral.jsonld conforms to referrals-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-valid-referral/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "valid-referral" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-request.jsonld conforms to referrals-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-valid-request/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "valid-request" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample true ] [ a sht:Validate ;
+                    rdfs:label "valid-response-acknowledged.jsonld conforms to referrals-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-valid-response-acknowledged/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "valid-response-acknowledged" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] [ a sht:Validate ;
+                    rdfs:label "valid-response.jsonld conforms to referrals-standard-shape.ttl" ;
+                    mf:action [ sht:dataGraph <https://example.socialcaredata.io/referrals-valid-response/0.1.0> ;
+                            sht:shapesGraph <https://shapes.socialcaredata.io/referrals/1.0.0> ] ;
+                    mf:name "valid-response" ;
+                    mf:result [ a sh:ValidationReport ;
+                            sh:conforms true ] ;
+                    mf:status sht:approved ;
+                    sct:validatorExample false ] ) .
+}

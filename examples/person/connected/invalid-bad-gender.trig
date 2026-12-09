@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/person/connected/invalid-bad-gender.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix ex: <https://id.example.org/> .
+@prefix gc: <https://ns.socialcaredata.io/gender-code#> .
+@prefix nuc: <https://ns.socialcaredata.io/name-use-code#> .
+@prefix p: <https://ns.socialcaredata.io/> .
+
+
+## Graph: fails Person.genderCode (sh:in)
+<https://example.socialcaredata.io/person-connected-invalid-bad-gender/0.1.0> {
+    ## Person
+    ex:person-connected-9100000008 a p:Person ;
+        p:genderCode gc:7 ;
+        p:identifier [ a p:Identifier ;
+                p:system <https://fhir.nhs.uk/Id/nhs-number> ;
+                p:value "9100000008" ] ;
+        p:name [ a p:Name ;
+                p:familyName "Hill" ;
+                p:givenName "Alex" ;
+                p:use nuc:Official ] .
+}

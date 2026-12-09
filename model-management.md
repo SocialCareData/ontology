@@ -203,7 +203,49 @@ with:
 - `<module>/<schema>.ttl` (OWL) and `<module>/<schema>-shape.ttl` (SHACL) for every schema;
 - `social-care.ttl` at the root, which `owl:imports` each module at the version
   pinned in `manifest.yaml`;
-- `social-care-shape.ttl` at the root, with every module's shapes merged into one file.
+- `social-care-shape.ttl` at the root, which likewise `owl:imports` each of
+  those modules' shapes files;
+- a `.trig` beside each of those `.ttl` files, with the same triples in one named
+  graph, written by `build_ontology.py` from the Turtle.
+
+Every ontology and shapes file is a versioned `owl:Ontology`. A module and its
+shapes carry the module's version; the release and its shapes carry
+`ontology_version`.
+
+The TriG puts the whole release in two named graphs, so loading it into a quad
+store gives one ontology graph and one shapes graph. The release is
+`social-care.yaml` and every schema it imports, directly or not.
+`person-connected` is not part of it, so it gets graphs of its own: its
+`Person` shape conflicts with `person-subject-of-care`'s, and in one graph both
+would apply to every person.
+
+| File | Ontology | Version IRI | TriG graph |
+|---|---|---|---|
+| `placements/placements-standard.ttl` | `https://ns.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://ns.socialcaredata.io/0.1.0` |
+| `placements/placements-standard-shape.ttl` | `https://shapes.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://shapes.socialcaredata.io/0.1.0` |
+| `social-care.ttl` | `https://ns.socialcaredata.io/` | `…/0.1.0` | `https://ns.socialcaredata.io/0.1.0` |
+| `social-care-shape.ttl` | `https://shapes.socialcaredata.io/` | `…/0.1.0` | `https://shapes.socialcaredata.io/0.1.0` |
+| `person/person-connected.ttl` | `https://ns.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://ns.socialcaredata.io/person-connected/0.1.0` |
+| `person/person-connected-shape.ttl` | `https://shapes.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://shapes.socialcaredata.io/person-connected/0.1.0` |
+
+Each module's shapes are still meant to be used on their own, as the validator
+does: validating against the whole shared shapes graph gives different results,
+because several modules have shapes for the same class (each has its own
+`AddressShape`, for example), and all of them apply.
+
+Each module's shapes are named below its shapes ontology, e.g.
+`https://shapes.socialcaredata.io/placements/AddressShape` (written
+`shapes:AddressShape` in `placements-standard-shape.ttl`). That keeps each
+module's copy separate in the shared graph, so one standard's shapes can be
+queried out of it.
+A shapes file does not `owl:imports` its ontology, because data-standard-validator
+refuses shapes that do (`social-care-shape.ttl`, which only imports, is the
+exception: the validator is never pointed at it). Each ontology points to its
+shapes' version IRI with `sh:shapesGraph`, and lists them and its
+SHACL test manifest (see [Validation](#validation)) as
+[`prof:hasResource`](https://www.w3.org/TR/dx-prof/) with the roles
+`role:constraints` and `role:validation`. The release links to
+`social-care-shape.ttl` and to every test manifest.
 
 To cut a release, update the module versions and `ontology_version` in
 `manifest.yaml`. `social-care.yaml` declares no version: the build gives it
@@ -237,7 +279,11 @@ generated shape.
 The [examples](https://github.com/SocialCareData/standard/tree/main/src/_data/model/examples)
 are organised as `examples/<module>[/<profile>]/`. `valid-*.jsonld` must conform
 and `invalid-*.jsonld` must not, and each folder's `expectations.json` pins the
-violations every invalid record must produce. CI checks them on every pull
+violations every invalid record must produce - focus node, path, value and
+constraint. It is also published as that folder's SHACL test manifest,
+`tests/<folder>.trig`, named `https://test.socialcaredata.io/<folder>/<ontology_version>`,
+whose entries point at the examples' TriG graphs and the module's shapes graph.
+CI checks them on every pull
 request, against shapes built from that commit's schemas:
 
 ```bash

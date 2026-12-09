@@ -1,5 +1,5 @@
 {
-  "@context": "https://github.com/SocialCareData/ontology/releases/latest/download/context.jsonld",
+  "@context": "../../../person/context.jsonld",
   "@id": "ex:person-9013456789",
   "@type": "Person",
 

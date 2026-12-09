@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from social-care-shape.ttl - itself generated from the LinkML schemas in
+# SocialCareData/standard by build_ontology.py - do not edit.
+
+## Namespaces
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix shapes: <https://shapes.socialcaredata.io/> .
+
+
+## Graph: Social Care Ontology - SHACL shapes 0.1.0
+<https://shapes.socialcaredata.io/0.1.0> {
+    ## Ontology
+    shapes: a owl:Ontology ;
+        dcterms:license "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ;
+        dcterms:title "Social Care Ontology - SHACL shapes" ;
+        pav:version "0.1.0" ;
+        owl:imports <https://raw.githubusercontent.com/SocialCareData/ontology/main/assessments-and-plans/assessments-and-plans-standard-shape.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/common/common-shape.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/person/person-subject-of-care-shape.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/placements/placements-standard-shape.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/referrals/referrals-standard-shape.ttl>,
+            <https://raw.githubusercontent.com/SocialCareData/ontology/main/safeguarding/safeguarding-standard-shape.ttl> ;
+        owl:versionIRI shapes:0.1.0 .
+}

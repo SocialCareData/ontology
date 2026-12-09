@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/valid-referral-unnamed-subject.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix con: <https://ns.socialcaredata.io/concern#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rft: <https://ns.socialcaredata.io/referrer-type#> .
+@prefix rt: <https://ns.socialcaredata.io/referral-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: conforms to referrals-standard-shape.ttl
+<https://example.socialcaredata.io/referrals-valid-referral-unnamed-subject/0.1.0> {
+    ## Referral
+    <https://example.org/referrals/REF-2026-002> a ref:Referral ;
+        ref:concern [ a ref:ConcernDetail ;
+                ref:concernDescription "Officers attended a reported domestic disturbance. Raised voices and breaking glass heard from the street; a man and a woman at the property were both intoxicated. A young child was in the living room throughout and appeared frightened." ;
+                ref:concernType con:Unassigned ] ;
+        ref:dateCompleted "2026-10-15T23:40:00+00:00"^^xsd:dateTime ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/referrals> ;
+                ref:value "REF-2026-002" ] ;
+        ref:recipient [ a ref:Identifier ;
+                ref:system <https://example.org/organisations> ;
+                ref:value "ORG-CSC-01" ] ;
+        ref:referrer [ a ref:ReferrerDetails ;
+                ref:referrerProfessionalId [ a ref:Identifier ;
+                        ref:system <https://example.org/police/officers> ;
+                        ref:value "PC-4471" ] ;
+                ref:referrerType rft:Professional ] ;
+        ref:subject [ a ref:IntakePerson ;
+                ref:address [ a ref:Address ;
+                        ref:city "Exampletown" ;
+                        ref:line1 "14 Example Road" ;
+                        ref:postcode "AB1 2CD" ] ;
+                ref:intakeNotes "Child of about 5 or 6 seen at the property while officers attended a reported domestic disturbance. Name not known. The family were not told about the referral, as officers believed it could put the child at greater risk." ;
+                ref:isAwareOfReferral false ] ;
+        ref:type rt:ChildSafeguarding .
+}
