@@ -43,7 +43,7 @@ sc:Address a owl:Class ;
             owl:onProperty sc:USRN ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty sc:addressUse ],
+            owl:onProperty sc:addressUseCode ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty sc:line2 ],
@@ -118,7 +118,7 @@ sc:Name a owl:Class ;
             owl:onProperty sc:givenName ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty sc:nameUse ],
+            owl:onProperty sc:nameUseCode ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty sc:preferredName ] ;
@@ -153,9 +153,8 @@ sc:USRN a owl:DatatypeProperty ;
     skos:definition "Unique Street Reference Number of the address." ;
     skos:inScheme sc:common .
 
-sc:addressUse a owl:ObjectProperty ;
-    rdfs:label "addressUse" ;
-    dct:title "use" ;
+sc:addressUseCode a owl:ObjectProperty ;
+    rdfs:label "addressUseCode" ;
     rdfs:range sc:address-use-code ;
     skos:definition "How this address is used - home, work, temp, etc." ;
     skos:inScheme sc:common .
@@ -227,9 +226,8 @@ sc:line2 a owl:DatatypeProperty ;
     skos:definition "Apartment, suite, unit, building, floor, etc." ;
     skos:inScheme sc:common .
 
-sc:nameUse a owl:ObjectProperty ;
-    rdfs:label "nameUse" ;
-    dct:title "use" ;
+sc:nameUseCode a owl:ObjectProperty ;
+    rdfs:label "nameUseCode" ;
     rdfs:range sc:name-use-code ;
     skos:definition "The purpose of this name instance - usual, official, former, etc." ;
     skos:inScheme sc:common .
@@ -276,36 +274,6 @@ sc:value a owl:DatatypeProperty ;
     skos:definition "The identifier value, unique within the issuing system." ;
     skos:inScheme sc:common .
 
-auc:Billing a owl:Class ;
-    rdfs:label "billing" ;
-    dct:title "Billing" ;
-    rdfs:subClassOf sc:address-use-code ;
-    skos:definition "An address to be used to send bills, invoices, receipts etc." .
-
-auc:Home a owl:Class ;
-    rdfs:label "home" ;
-    dct:title "Home" ;
-    rdfs:subClassOf sc:address-use-code ;
-    skos:definition "A communication address at a home." .
-
-auc:Old a owl:Class ;
-    rdfs:label "old" ;
-    dct:title "Old / Incorrect" ;
-    rdfs:subClassOf sc:address-use-code ;
-    skos:definition "This address is no longer in use (or was never correct but retained for records)." .
-
-auc:Temp a owl:Class ;
-    rdfs:label "temp" ;
-    dct:title "Temporary" ;
-    rdfs:subClassOf sc:address-use-code ;
-    skos:definition "A temporary address." .
-
-auc:Work a owl:Class ;
-    rdfs:label "work" ;
-    dct:title "Work" ;
-    rdfs:subClassOf sc:address-use-code ;
-    skos:definition "An office address. First choice for business-related contacts during business hours." .
-
 at:Boolean a owl:Class ;
     rdfs:label "Boolean" ;
     dct:title "Boolean" ;
@@ -336,48 +304,6 @@ at:String a owl:Class ;
     rdfs:subClassOf sc:answer-type ;
     skos:definition "Free-form text value." .
 
-nuc:Anonymous a owl:Class ;
-    rdfs:label "anonymous" ;
-    dct:title "Anonymous" ;
-    rdfs:subClassOf sc:name-use-code ;
-    skos:definition "A pseudonym used to protect the person's privacy." .
-
-nuc:Maiden a owl:Class ;
-    rdfs:label "maiden" ;
-    dct:title "Maiden name" ;
-    rdfs:subClassOf sc:name-use-code ;
-    skos:definition "A name used prior to marriage. Applies regardless of gender." .
-
-nuc:Nickname a owl:Class ;
-    rdfs:label "nickname" ;
-    dct:title "Nickname" ;
-    rdfs:subClassOf sc:name-use-code ;
-    skos:definition "An informal name not part of the person's formal or usual name." .
-
-nuc:Official a owl:Class ;
-    rdfs:label "official" ;
-    dct:title "Official name" ;
-    rdfs:subClassOf sc:name-use-code ;
-    skos:definition "The formal name registered in a government register." .
-
-nuc:Old a owl:Class ;
-    rdfs:label "old" ;
-    dct:title "Old name" ;
-    rdfs:subClassOf sc:name-use-code ;
-    skos:definition "A name no longer in use, retained for record-matching purposes." .
-
-nuc:Temp a owl:Class ;
-    rdfs:label "temp" ;
-    dct:title "Temporary name" ;
-    rdfs:subClassOf sc:name-use-code ;
-    skos:definition "A temporary name; assigned at birth, in emergencies, or where the full name is not yet known." .
-
-nuc:Usual a owl:Class ;
-    rdfs:label "usual" ;
-    dct:title "Usual name" ;
-    rdfs:subClassOf sc:name-use-code ;
-    skos:definition "The name commonly used by the person - what they normally go by." .
-
 sc:postcode a owl:DatatypeProperty ;
     rdfs:label "postcode" ;
     rdfs:range [ a rdfs:Datatype ;
@@ -388,17 +314,137 @@ sc:postcode a owl:DatatypeProperty ;
     skos:inScheme sc:common ;
     sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." .
 
-sc:address-use-code a owl:Class ;
-    rdfs:label "AddressUseCode" ;
-    dct:title "Address Use Code" ;
-    owl:unionOf ( auc:Home auc:Work auc:Temp auc:Old auc:Billing ) ;
-    skos:definition "How an address is used. Aligned with the FHIR address-use value set." ;
-    skos:inScheme sc:common ;
-    linkml:permissible_values auc:Billing,
-        auc:Home,
-        auc:Old,
-        auc:Temp,
-        auc:Work .
+auc:Billing a owl:NamedIndividual,
+        skos:Concept,
+        sc:address-use-code ;
+    rdfs:label "billing" ;
+    dct:title "Billing" ;
+    skos:definition "An address to be used to send bills, invoices, receipts etc." ;
+    skos:inScheme sc:address-use-code ;
+    skos:notation "billing" ;
+    skos:prefLabel "Billing" ;
+    skos:topConceptOf sc:address-use-code .
+
+auc:Home a owl:NamedIndividual,
+        skos:Concept,
+        sc:address-use-code ;
+    rdfs:label "home" ;
+    dct:title "Home" ;
+    skos:definition "A communication address at a home." ;
+    skos:inScheme sc:address-use-code ;
+    skos:notation "home" ;
+    skos:prefLabel "Home" ;
+    skos:topConceptOf sc:address-use-code .
+
+auc:Old a owl:NamedIndividual,
+        skos:Concept,
+        sc:address-use-code ;
+    rdfs:label "old" ;
+    dct:title "Old / Incorrect" ;
+    skos:definition "This address is no longer in use (or was never correct but retained for records)." ;
+    skos:inScheme sc:address-use-code ;
+    skos:notation "old" ;
+    skos:prefLabel "Old / Incorrect" ;
+    skos:topConceptOf sc:address-use-code .
+
+auc:Temp a owl:NamedIndividual,
+        skos:Concept,
+        sc:address-use-code ;
+    rdfs:label "temp" ;
+    dct:title "Temporary" ;
+    skos:definition "A temporary address." ;
+    skos:inScheme sc:address-use-code ;
+    skos:notation "temp" ;
+    skos:prefLabel "Temporary" ;
+    skos:topConceptOf sc:address-use-code .
+
+auc:Work a owl:NamedIndividual,
+        skos:Concept,
+        sc:address-use-code ;
+    rdfs:label "work" ;
+    dct:title "Work" ;
+    skos:definition "An office address. First choice for business-related contacts during business hours." ;
+    skos:inScheme sc:address-use-code ;
+    skos:notation "work" ;
+    skos:prefLabel "Work" ;
+    skos:topConceptOf sc:address-use-code .
+
+nuc:Anonymous a owl:NamedIndividual,
+        skos:Concept,
+        sc:name-use-code ;
+    rdfs:label "anonymous" ;
+    dct:title "Anonymous" ;
+    skos:definition "A pseudonym used to protect the person's privacy." ;
+    skos:inScheme sc:name-use-code ;
+    skos:notation "anonymous" ;
+    skos:prefLabel "Anonymous" ;
+    skos:topConceptOf sc:name-use-code .
+
+nuc:Maiden a owl:NamedIndividual,
+        skos:Concept,
+        sc:name-use-code ;
+    rdfs:label "maiden" ;
+    dct:title "Maiden name" ;
+    skos:definition "A name used prior to marriage. Applies regardless of gender." ;
+    skos:inScheme sc:name-use-code ;
+    skos:notation "maiden" ;
+    skos:prefLabel "Maiden name" ;
+    skos:topConceptOf sc:name-use-code .
+
+nuc:Nickname a owl:NamedIndividual,
+        skos:Concept,
+        sc:name-use-code ;
+    rdfs:label "nickname" ;
+    dct:title "Nickname" ;
+    skos:definition "An informal name not part of the person's formal or usual name." ;
+    skos:inScheme sc:name-use-code ;
+    skos:notation "nickname" ;
+    skos:prefLabel "Nickname" ;
+    skos:topConceptOf sc:name-use-code .
+
+nuc:Official a owl:NamedIndividual,
+        skos:Concept,
+        sc:name-use-code ;
+    rdfs:label "official" ;
+    dct:title "Official name" ;
+    skos:definition "The formal name registered in a government register." ;
+    skos:inScheme sc:name-use-code ;
+    skos:notation "official" ;
+    skos:prefLabel "Official name" ;
+    skos:topConceptOf sc:name-use-code .
+
+nuc:Old a owl:NamedIndividual,
+        skos:Concept,
+        sc:name-use-code ;
+    rdfs:label "old" ;
+    dct:title "Old name" ;
+    skos:definition "A name no longer in use, retained for record-matching purposes." ;
+    skos:inScheme sc:name-use-code ;
+    skos:notation "old" ;
+    skos:prefLabel "Old name" ;
+    skos:topConceptOf sc:name-use-code .
+
+nuc:Temp a owl:NamedIndividual,
+        skos:Concept,
+        sc:name-use-code ;
+    rdfs:label "temp" ;
+    dct:title "Temporary name" ;
+    skos:definition "A temporary name; assigned at birth, in emergencies, or where the full name is not yet known." ;
+    skos:inScheme sc:name-use-code ;
+    skos:notation "temp" ;
+    skos:prefLabel "Temporary name" ;
+    skos:topConceptOf sc:name-use-code .
+
+nuc:Usual a owl:NamedIndividual,
+        skos:Concept,
+        sc:name-use-code ;
+    rdfs:label "usual" ;
+    dct:title "Usual name" ;
+    skos:definition "The name commonly used by the person - what they normally go by." ;
+    skos:inScheme sc:name-use-code ;
+    skos:notation "usual" ;
+    skos:prefLabel "Usual name" ;
+    skos:topConceptOf sc:name-use-code .
 
 sc:answer-type a owl:Class ;
     rdfs:label "AnswerType" ;
@@ -412,12 +458,40 @@ sc:answer-type a owl:Class ;
         at:Number,
         at:String .
 
-sc:name-use-code a owl:Class ;
+sc:address-use-code a owl:Class,
+        skos:ConceptScheme ;
+    rdfs:label "AddressUseCode" ;
+    dct:title "Address Use Code" ;
+    rdfs:isDefinedBy sc:common ;
+    owl:oneOf ( auc:Home auc:Work auc:Temp auc:Old auc:Billing ) ;
+    skos:definition "How an address is used. Aligned with the FHIR address-use value set." ;
+    skos:hasTopConcept auc:Billing,
+        auc:Home,
+        auc:Old,
+        auc:Temp,
+        auc:Work ;
+    skos:prefLabel "Address Use Code" ;
+    linkml:permissible_values auc:Billing,
+        auc:Home,
+        auc:Old,
+        auc:Temp,
+        auc:Work .
+
+sc:name-use-code a owl:Class,
+        skos:ConceptScheme ;
     rdfs:label "NameUseCode" ;
     dct:title "Name Use Code" ;
-    owl:unionOf ( nuc:Usual nuc:Official nuc:Temp nuc:Nickname nuc:Anonymous nuc:Old nuc:Maiden ) ;
+    rdfs:isDefinedBy sc:common ;
+    owl:oneOf ( nuc:Usual nuc:Official nuc:Temp nuc:Nickname nuc:Anonymous nuc:Old nuc:Maiden ) ;
     skos:definition "The intended purpose of a person's name. Aligned with the FHIR name-use value set." ;
-    skos:inScheme sc:common ;
+    skos:hasTopConcept nuc:Anonymous,
+        nuc:Maiden,
+        nuc:Nickname,
+        nuc:Official,
+        nuc:Old,
+        nuc:Temp,
+        nuc:Usual ;
+    skos:prefLabel "Name Use Code" ;
     linkml:permissible_values nuc:Anonymous,
         nuc:Maiden,
         nuc:Nickname,

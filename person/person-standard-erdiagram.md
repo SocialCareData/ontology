@@ -10,7 +10,7 @@ erDiagram
 Address {
     string UPRN  
     string USRN  
-    AddressUseCode addressUse  
+    AddressUseCode addressUseCode  
     string city  
     string line1  
     string line2  
@@ -35,21 +35,21 @@ Language {
 Name {
     stringList familyName  
     stringList givenName  
-    NameUseCode nameUse  
+    NameUseCode nameUseCode  
     string preferredName  
 }
 PartialDate {
-    string accuracyIndicator  
     date date  
+    DateAccuracyIndicatorCode dateAccuracyIndicatorCode  
 }
 Person {
     EthnicityCode ethnicityCode  
     GenderCode genderCode  
     boolean isDeceased  
-    PhenotypicSexCode sexCode  
+    PhenotypicSexCode phenotypicSexCode  
 }
 PersonRelationship {
-    PersonRelationshipCodeList relationship  
+    PersonRelationshipCodeList personRelationshipCode  
 }
 
 Communication ||--}o Language : "language"

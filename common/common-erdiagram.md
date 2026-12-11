@@ -10,7 +10,7 @@ erDiagram
 Address {
     string UPRN  
     string USRN  
-    AddressUseCode addressUse  
+    AddressUseCode addressUseCode  
     string city  
     string line1  
     string line2  
@@ -39,7 +39,7 @@ Identifier {
 Name {
     stringList familyName  
     stringList givenName  
-    NameUseCode nameUse  
+    NameUseCode nameUseCode  
     string preferredName  
 }
 Timing {

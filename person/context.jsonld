@@ -9,24 +9,7 @@
     "psc": "https://ns.socialcaredata.io/phenotypic-sex-code#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ex": "https://example.org/person/",
-    "Address": {
-      "@id": "p:Address",
-      "@context": {
-        "use": {
-          "@id": "p:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/address-use-code#",
-            "Temporary": "auc:Temp",
-            "billing": "auc:Billing",
-            "home": "auc:Home",
-            "old": "auc:Old",
-            "temp": "auc:Temp",
-            "work": "auc:Work"
-          }
-        }
-      }
-    },
+    "Address": "p:Address",
     "AssessmentQuestion": "p:AssessmentQuestion",
     "Communication": "p:Communication",
     "Contact": {
@@ -37,30 +20,7 @@
     },
     "Identifier": "p:Identifier",
     "Language": "p:Language",
-    "Name": {
-      "@id": "p:Name",
-      "@context": {
-        "use": {
-          "@id": "p:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/name-use-code#",
-            "Maiden name": "nuc:Maiden",
-            "Official name": "nuc:Official",
-            "Old name": "nuc:Old",
-            "Temporary name": "nuc:Temp",
-            "Usual name": "nuc:Usual",
-            "anonymous": "nuc:Anonymous",
-            "maiden": "nuc:Maiden",
-            "nickname": "nuc:Nickname",
-            "official": "nuc:Official",
-            "old": "nuc:Old",
-            "temp": "nuc:Temp",
-            "usual": "nuc:Usual"
-          }
-        }
-      }
-    },
+    "Name": "p:Name",
     "PartialDate": "p:PartialDate",
     "Person": {
       "@id": "p:Person",
@@ -93,14 +53,13 @@
       "@id": "p:aboutMe",
       "@type": "@id"
     },
-    "accuracyIndicator": "p:accuracyIndicator",
     "address": {
       "@id": "p:address",
       "@type": "@id",
       "@container": "@set"
     },
-    "addressUse": {
-      "@id": "p:use",
+    "addressUseCode": {
+      "@id": "p:addressUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/address-use-code#",
@@ -139,6 +98,13 @@
     "date": {
       "@id": "p:date",
       "@type": "xsd:date"
+    },
+    "dateAccuracyIndicatorCode": {
+      "@id": "p:dateAccuracyIndicatorCode",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
+      }
     },
     "dateOfBirth": {
       "@id": "p:dateOfBirth",
@@ -225,8 +191,8 @@
       "@type": "@id",
       "@container": "@set"
     },
-    "nameUse": {
-      "@id": "p:use",
+    "nameUseCode": {
+      "@id": "p:nameUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/name-use-code#",
@@ -244,23 +210,8 @@
         "usual": "nuc:Usual"
       }
     },
-    "postcode": "p:postcode",
-    "preferredName": "p:preferredName",
-    "primaryContactProfessional": {
-      "@id": "p:primaryContactProfessional",
-      "@type": "@id",
-      "@container": "@set"
-    },
-    "proficiencyLevel": "p:proficiencyLevel",
-    "questionId": "p:questionId",
-    "questionText": "p:questionText",
-    "relatedPerson": {
-      "@id": "p:relatedPerson",
-      "@type": "@id",
-      "@container": "@set"
-    },
-    "relationship": {
-      "@id": "p:relationship",
+    "personRelationshipCode": {
+      "@id": "p:personRelationshipCode",
       "@type": "@vocab",
       "@container": "@set",
       "@context": {
@@ -373,12 +324,8 @@
         "Wife": "prc:WIFE"
       }
     },
-    "required": {
-      "@id": "p:required",
-      "@type": "xsd:boolean"
-    },
-    "sexCode": {
-      "@id": "p:sexCode",
+    "phenotypicSexCode": {
+      "@id": "p:phenotypicSexCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/phenotypic-sex-code#",
@@ -388,6 +335,25 @@
         "Not Known": "psc:NotKnown",
         "X": "psc:NotKnown"
       }
+    },
+    "postcode": "p:postcode",
+    "preferredName": "p:preferredName",
+    "primaryContactProfessional": {
+      "@id": "p:primaryContactProfessional",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "proficiencyLevel": "p:proficiencyLevel",
+    "questionId": "p:questionId",
+    "questionText": "p:questionText",
+    "relatedPerson": {
+      "@id": "p:relatedPerson",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "required": {
+      "@id": "p:required",
+      "@type": "xsd:boolean"
     },
     "specialCommunicationNeeds": "p:specialCommunicationNeeds",
     "startDateTime": {

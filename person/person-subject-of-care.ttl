@@ -10,7 +10,7 @@ p:Person a owl:Class ;
     rdfs:label "Person" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty p:sexCode ],
+            owl:onProperty p:phenotypicSexCode ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty p:isDeceased ],

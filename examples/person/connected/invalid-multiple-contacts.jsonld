@@ -8,7 +8,7 @@
   ],
 
   "name": [
-    { "@type": "Name", "familyName": ["Brown"], "givenName": ["Sam"], "use": "official" }
+    { "@type": "Name", "familyName": ["Brown"], "givenName": ["Sam"], "nameUseCode": "official" }
   ],
 
   "contact": [

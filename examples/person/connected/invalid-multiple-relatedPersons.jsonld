@@ -8,19 +8,19 @@
   ],
 
   "name": [
-    { "@type": "Name", "familyName": ["Green"], "givenName": ["Lee"], "use": "official" }
+    { "@type": "Name", "familyName": ["Green"], "givenName": ["Lee"], "nameUseCode": "official" }
   ],
 
   "relatedPerson": [
     {
       "@type": "PersonRelationship",
       "identifier": { "@type": "Identifier", "value": "9100099998", "system": "https://fhir.nhs.uk/Id/nhs-number" },
-      "relationship": ["SIB"]
+      "personRelationshipCode": ["SIB"]
     },
     {
       "@type": "PersonRelationship",
       "identifier": { "@type": "Identifier", "value": "9100099997", "system": "https://fhir.nhs.uk/Id/nhs-number" },
-      "relationship": ["FRND"]
+      "personRelationshipCode": ["FRND"]
     }
   ]
 }

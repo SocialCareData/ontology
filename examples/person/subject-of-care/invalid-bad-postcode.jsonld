@@ -4,8 +4,8 @@
   "@type": "Person",
 
   "identifier":    [ { "@type": "Identifier", "value": "9012345678", "system": "https://fhir.nhs.uk/Id/nhs-number" } ],
-  "name":          [ { "@type": "Name", "familyName": ["Roe"], "givenName": ["Pat"], "use": "official" } ],
-  "dateOfBirth":   { "@type": "PartialDate", "date": "1990-06-01", "accuracyIndicator": "AAA" },
+  "name":          [ { "@type": "Name", "familyName": ["Roe"], "givenName": ["Pat"], "nameUseCode": "official" } ],
+  "dateOfBirth":   { "@type": "PartialDate", "date": "1990-06-01", "dateAccuracyIndicatorCode": "AAA" },
   "isDeceased":    false,
   "address":       [ { "@type": "Address", "line1": "5 Bad Street", "city": "Nowhere", "postcode": "NOT A POSTCODE" } ],
   "genderCode":    "1",
