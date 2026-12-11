@@ -27,24 +27,7 @@
     "svc": "https://ns.socialcaredata.io/service-code#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ex": "https://example.org/referrals/",
-    "Address": {
-      "@id": "ref:Address",
-      "@context": {
-        "use": {
-          "@id": "ref:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/address-use-code#",
-            "Temporary": "auc:Temp",
-            "billing": "auc:Billing",
-            "home": "auc:Home",
-            "old": "auc:Old",
-            "temp": "auc:Temp",
-            "work": "auc:Work"
-          }
-        }
-      }
-    },
+    "Address": "ref:Address",
     "AssessmentQuestion": {
       "@id": "ref:AssessmentQuestion",
       "@context": {
@@ -196,30 +179,7 @@
         }
       }
     },
-    "Name": {
-      "@id": "ref:Name",
-      "@context": {
-        "use": {
-          "@id": "ref:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/name-use-code#",
-            "Maiden name": "nuc:Maiden",
-            "Official name": "nuc:Official",
-            "Old name": "nuc:Old",
-            "Temporary name": "nuc:Temp",
-            "Usual name": "nuc:Usual",
-            "anonymous": "nuc:Anonymous",
-            "maiden": "nuc:Maiden",
-            "nickname": "nuc:Nickname",
-            "official": "nuc:Official",
-            "old": "nuc:Old",
-            "temp": "nuc:Temp",
-            "usual": "nuc:Usual"
-          }
-        }
-      }
-    },
+    "Name": "ref:Name",
     "Observation": {
       "@id": "ref:Observation",
       "@context": {
@@ -263,120 +223,6 @@
         "identifier": {
           "@id": "ref:identifier",
           "@type": "@id"
-        },
-        "relationship": {
-          "@id": "ref:relationship",
-          "@type": "@vocab",
-          "@container": "@set",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/person-relationship-code#",
-            "Adopted child": "prc:CHLDADOPT",
-            "Adopted daughter": "prc:DAUADOPT",
-            "Adopted son": "prc:SONADOPT",
-            "Adoptive father": "prc:ADOPTF",
-            "Adoptive mother": "prc:ADOPTM",
-            "Adoptive parent": "prc:ADOPTP",
-            "Aunt": "prc:AUNT",
-            "Brother": "prc:BRO",
-            "Brother-in-law": "prc:BROINLAW",
-            "Child": "prc:CHILD",
-            "Child-in-law": "prc:CHLDINLAW",
-            "Cousin": "prc:COUSN",
-            "Daughter": "prc:DAUC",
-            "Daughter-in-law": "prc:DAUINLAW",
-            "Domestic partner": "prc:DOMPART",
-            "Extended family member": "prc:EXT",
-            "Family member": "prc:FAMMEMB",
-            "Father": "prc:FTH",
-            "Father-in-law": "prc:FTHINLAW",
-            "Former spouse": "prc:FMRSPS",
-            "Foster child": "prc:CHLDFOST",
-            "Foster daughter": "prc:DAUFOST",
-            "Foster father": "prc:FTHFOST",
-            "Foster mother": "prc:MTHFOST",
-            "Foster parent": "prc:PRNFOST",
-            "Foster son": "prc:SONFOST",
-            "Fraternal twin": "prc:FTWIN",
-            "Fraternal twin brother": "prc:FTWINBRO",
-            "Fraternal twin sister": "prc:FTWINSIS",
-            "Friend": "prc:FRND",
-            "Gestational mother": "prc:GESTM",
-            "Grandchild": "prc:GRNDCHILD",
-            "Granddaughter": "prc:GRNDDAU",
-            "Grandfather": "prc:GRFTH",
-            "Grandmother": "prc:GRMTH",
-            "Grandparent": "prc:GRPRN",
-            "Grandson": "prc:GRNDSON",
-            "Great-grandfather": "prc:GGRFTH",
-            "Great-grandmother": "prc:GGRMTH",
-            "Great-grandparent": "prc:GGRPRN",
-            "Half-brother": "prc:HBRO",
-            "Half-sibling": "prc:HSIB",
-            "Half-sister": "prc:HSIS",
-            "Husband": "prc:HUSB",
-            "Identical twin": "prc:ITWIN",
-            "Identical twin brother": "prc:ITWINBRO",
-            "Identical twin sister": "prc:ITWINSIS",
-            "In-law": "prc:INLAW",
-            "Maternal aunt": "prc:MAUNT",
-            "Maternal cousin": "prc:MCOUSN",
-            "Maternal grandfather": "prc:MGRFTH",
-            "Maternal grandmother": "prc:MGRMTH",
-            "Maternal grandparent": "prc:MGRPRN",
-            "Maternal great-grandfather": "prc:MGGRFTH",
-            "Maternal great-grandmother": "prc:MGGRMTH",
-            "Maternal great-grandparent": "prc:MGGRPRN",
-            "Maternal uncle": "prc:MUNCLE",
-            "Mother": "prc:MTH",
-            "Mother-in-law": "prc:MTHINLAW",
-            "Natural brother": "prc:NBRO",
-            "Natural child": "prc:NCHILD",
-            "Natural daughter": "prc:DAU",
-            "Natural father": "prc:NFTH",
-            "Natural mother": "prc:NMTH",
-            "Natural parent": "prc:NPRN",
-            "Natural sibling": "prc:NSIB",
-            "Natural sister": "prc:NSIS",
-            "Natural son": "prc:SON",
-            "Neighbour": "prc:NBOR",
-            "Nephew": "prc:NEPHEW",
-            "Niece": "prc:NIECE",
-            "Parent": "prc:PRN",
-            "Parent-in-law": "prc:PRNINLAW",
-            "Paternal aunt": "prc:PAUNT",
-            "Paternal cousin": "prc:PCOUSN",
-            "Paternal grandfather": "prc:PGRFTH",
-            "Paternal grandmother": "prc:PGRMTH",
-            "Paternal grandparent": "prc:PGRPRN",
-            "Paternal great-grandfather": "prc:PGGRFTH",
-            "Paternal great-grandmother": "prc:PGGRMTH",
-            "Paternal great-grandparent": "prc:PGGRPRN",
-            "Paternal uncle": "prc:PUNCLE",
-            "Roommate": "prc:ROOM",
-            "Self": "prc:ONESELF",
-            "Sibling": "prc:SIB",
-            "Sibling-in-law": "prc:SIBINLAW",
-            "Significant other": "prc:SIGOTHR",
-            "Sister": "prc:SIS",
-            "Sister-in-law": "prc:SISINLAW",
-            "Son": "prc:SONC",
-            "Son-in-law": "prc:SONINLAW",
-            "Spouse": "prc:SPS",
-            "Stepbrother": "prc:STPBRO",
-            "Stepchild": "prc:STPCHLD",
-            "Stepdaughter": "prc:STPDAU",
-            "Stepfather": "prc:STPFTH",
-            "Stepmother": "prc:STPMTH",
-            "Stepparent": "prc:STPPRN",
-            "Stepsibling": "prc:STPSIB",
-            "Stepsister": "prc:STPSIS",
-            "Stepson": "prc:STPSON",
-            "Twin": "prc:TWIN",
-            "Twin brother": "prc:TWINBRO",
-            "Twin sister": "prc:TWINSIS",
-            "Uncle": "prc:UNCLE",
-            "Wife": "prc:WIFE"
-          }
         }
       }
     },
@@ -1095,7 +941,6 @@
       "@id": "ref:aboutMe",
       "@type": "@id"
     },
-    "accuracyIndicator": "ref:accuracyIndicator",
     "active": {
       "@id": "ref:active",
       "@type": "xsd:boolean"
@@ -1120,8 +965,8 @@
       "@type": "@id",
       "@container": "@set"
     },
-    "addressUse": {
-      "@id": "ref:use",
+    "addressUseCode": {
+      "@id": "ref:addressUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/address-use-code#",
@@ -1204,6 +1049,13 @@
     "date": {
       "@id": "ref:date",
       "@type": "xsd:date"
+    },
+    "dateAccuracyIndicatorCode": {
+      "@id": "ref:dateAccuracyIndicatorCode",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
+      }
     },
     "dateCompleted": {
       "@id": "ref:dateCompleted",
@@ -1563,8 +1415,8 @@
       "@type": "xsd:decimal"
     },
     "mimeType": "ref:documentMimeType",
-    "nameUse": {
-      "@id": "ref:use",
+    "nameUseCode": {
+      "@id": "ref:nameUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/name-use-code#",
@@ -1770,10 +1622,136 @@
         "request": "eo:Request"
       }
     },
+    "personRelationshipCode": {
+      "@id": "ref:personRelationshipCode",
+      "@type": "@vocab",
+      "@container": "@set",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/person-relationship-code#",
+        "Adopted child": "prc:CHLDADOPT",
+        "Adopted daughter": "prc:DAUADOPT",
+        "Adopted son": "prc:SONADOPT",
+        "Adoptive father": "prc:ADOPTF",
+        "Adoptive mother": "prc:ADOPTM",
+        "Adoptive parent": "prc:ADOPTP",
+        "Aunt": "prc:AUNT",
+        "Brother": "prc:BRO",
+        "Brother-in-law": "prc:BROINLAW",
+        "Child": "prc:CHILD",
+        "Child-in-law": "prc:CHLDINLAW",
+        "Cousin": "prc:COUSN",
+        "Daughter": "prc:DAUC",
+        "Daughter-in-law": "prc:DAUINLAW",
+        "Domestic partner": "prc:DOMPART",
+        "Extended family member": "prc:EXT",
+        "Family member": "prc:FAMMEMB",
+        "Father": "prc:FTH",
+        "Father-in-law": "prc:FTHINLAW",
+        "Former spouse": "prc:FMRSPS",
+        "Foster child": "prc:CHLDFOST",
+        "Foster daughter": "prc:DAUFOST",
+        "Foster father": "prc:FTHFOST",
+        "Foster mother": "prc:MTHFOST",
+        "Foster parent": "prc:PRNFOST",
+        "Foster son": "prc:SONFOST",
+        "Fraternal twin": "prc:FTWIN",
+        "Fraternal twin brother": "prc:FTWINBRO",
+        "Fraternal twin sister": "prc:FTWINSIS",
+        "Friend": "prc:FRND",
+        "Gestational mother": "prc:GESTM",
+        "Grandchild": "prc:GRNDCHILD",
+        "Granddaughter": "prc:GRNDDAU",
+        "Grandfather": "prc:GRFTH",
+        "Grandmother": "prc:GRMTH",
+        "Grandparent": "prc:GRPRN",
+        "Grandson": "prc:GRNDSON",
+        "Great-grandfather": "prc:GGRFTH",
+        "Great-grandmother": "prc:GGRMTH",
+        "Great-grandparent": "prc:GGRPRN",
+        "Half-brother": "prc:HBRO",
+        "Half-sibling": "prc:HSIB",
+        "Half-sister": "prc:HSIS",
+        "Husband": "prc:HUSB",
+        "Identical twin": "prc:ITWIN",
+        "Identical twin brother": "prc:ITWINBRO",
+        "Identical twin sister": "prc:ITWINSIS",
+        "In-law": "prc:INLAW",
+        "Maternal aunt": "prc:MAUNT",
+        "Maternal cousin": "prc:MCOUSN",
+        "Maternal grandfather": "prc:MGRFTH",
+        "Maternal grandmother": "prc:MGRMTH",
+        "Maternal grandparent": "prc:MGRPRN",
+        "Maternal great-grandfather": "prc:MGGRFTH",
+        "Maternal great-grandmother": "prc:MGGRMTH",
+        "Maternal great-grandparent": "prc:MGGRPRN",
+        "Maternal uncle": "prc:MUNCLE",
+        "Mother": "prc:MTH",
+        "Mother-in-law": "prc:MTHINLAW",
+        "Natural brother": "prc:NBRO",
+        "Natural child": "prc:NCHILD",
+        "Natural daughter": "prc:DAU",
+        "Natural father": "prc:NFTH",
+        "Natural mother": "prc:NMTH",
+        "Natural parent": "prc:NPRN",
+        "Natural sibling": "prc:NSIB",
+        "Natural sister": "prc:NSIS",
+        "Natural son": "prc:SON",
+        "Neighbour": "prc:NBOR",
+        "Nephew": "prc:NEPHEW",
+        "Niece": "prc:NIECE",
+        "Parent": "prc:PRN",
+        "Parent-in-law": "prc:PRNINLAW",
+        "Paternal aunt": "prc:PAUNT",
+        "Paternal cousin": "prc:PCOUSN",
+        "Paternal grandfather": "prc:PGRFTH",
+        "Paternal grandmother": "prc:PGRMTH",
+        "Paternal grandparent": "prc:PGRPRN",
+        "Paternal great-grandfather": "prc:PGGRFTH",
+        "Paternal great-grandmother": "prc:PGGRMTH",
+        "Paternal great-grandparent": "prc:PGGRPRN",
+        "Paternal uncle": "prc:PUNCLE",
+        "Roommate": "prc:ROOM",
+        "Self": "prc:ONESELF",
+        "Sibling": "prc:SIB",
+        "Sibling-in-law": "prc:SIBINLAW",
+        "Significant other": "prc:SIGOTHR",
+        "Sister": "prc:SIS",
+        "Sister-in-law": "prc:SISINLAW",
+        "Son": "prc:SONC",
+        "Son-in-law": "prc:SONINLAW",
+        "Spouse": "prc:SPS",
+        "Stepbrother": "prc:STPBRO",
+        "Stepchild": "prc:STPCHLD",
+        "Stepdaughter": "prc:STPDAU",
+        "Stepfather": "prc:STPFTH",
+        "Stepmother": "prc:STPMTH",
+        "Stepparent": "prc:STPPRN",
+        "Stepsibling": "prc:STPSIB",
+        "Stepsister": "prc:STPSIS",
+        "Stepson": "prc:STPSON",
+        "Twin": "prc:TWIN",
+        "Twin brother": "prc:TWINBRO",
+        "Twin sister": "prc:TWINSIS",
+        "Uncle": "prc:UNCLE",
+        "Wife": "prc:WIFE"
+      }
+    },
     "personalNetwork": {
       "@id": "ref:personalNetwork",
       "@type": "@id",
       "@container": "@set"
+    },
+    "phenotypicSexCode": {
+      "@id": "ref:phenotypicSexCode",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/phenotypic-sex-code#",
+        "1": "psc:Male",
+        "2": "psc:Female",
+        "9": "psc:Indeterminate",
+        "Not Known": "psc:NotKnown",
+        "X": "psc:NotKnown"
+      }
     },
     "postcode": "ref:postcode",
     "preferredName": "ref:preferredName",
@@ -2336,18 +2314,6 @@
         "telecare": "svc:Telecare",
         "transport": "svc:Transport",
         "youth-offending": "svc:YouthOffending"
-      }
-    },
-    "sexCode": {
-      "@id": "ref:sexCode",
-      "@type": "@vocab",
-      "@context": {
-        "@vocab": "https://ns.socialcaredata.io/phenotypic-sex-code#",
-        "1": "psc:Male",
-        "2": "psc:Female",
-        "9": "psc:Indeterminate",
-        "Not Known": "psc:NotKnown",
-        "X": "psc:NotKnown"
       }
     },
     "sgAddress": {

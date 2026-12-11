@@ -12,18 +12,17 @@ sc:AddressShape a sh:NodeShape ;
     rdfs:comment "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:description "How this address is used - home, work, temp, etc." ;
-            sh:in ( auc:Home auc:Work auc:Temp auc:Old auc:Billing ) ;
-            sh:maxCount 1 ;
-            sh:name "use" ;
-            sh:order 6 ;
-            sh:path sc:use ],
-        [ sh:datatype xsd:string ;
+    sh:property [ sh:datatype xsd:string ;
             sh:description "Unique Property Reference Number of the address." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 4 ;
             sh:path sc:UPRN ],
+        [ sh:description "How this address is used - home, work, temp, etc." ;
+            sh:in ( auc:Home auc:Work auc:Temp auc:Old auc:Billing ) ;
+            sh:maxCount 1 ;
+            sh:order 6 ;
+            sh:path sc:addressUseCode ],
         [ sh:datatype xsd:string ;
             sh:description "Apartment, suite, unit, building, floor, etc." ;
             sh:maxCount 1 ;
@@ -53,7 +52,7 @@ sc:AddressShape a sh:NodeShape ;
         [ sh:datatype xsd:string ;
             sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
             sh:maxCount 1 ;
-            sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`."^^xsd:string ;
+            sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 3 ;
@@ -161,9 +160,8 @@ sc:NameShape a sh:NodeShape ;
         [ sh:description "The purpose of this name instance - usual, official, former, etc." ;
             sh:in ( nuc:Usual nuc:Official nuc:Temp nuc:Nickname nuc:Anonymous nuc:Old nuc:Maiden ) ;
             sh:maxCount 1 ;
-            sh:name "use" ;
             sh:order 3 ;
-            sh:path sc:use ],
+            sh:path sc:nameUseCode ],
         [ sh:datatype xsd:string ;
             sh:description "The first name and any middle names." ;
             sh:minCount 1 ;

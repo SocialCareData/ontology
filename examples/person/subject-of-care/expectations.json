@@ -2,8 +2,8 @@
   "invalid-bad-accuracy-indicator.jsonld": [
     {
       "focus": "PartialDate",
-      "path": "accuracyIndicator",
-      "constraint": "sh:pattern"
+      "path": "dateAccuracyIndicatorCode",
+      "constraint": "sh:in"
     }
   ],
   "invalid-bad-gender.jsonld": [

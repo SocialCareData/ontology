@@ -12,7 +12,7 @@
       "type": ["local-authority"],
       "active": true,
       "address": [
-        { "@type": "Address", "line1": "1 High Street", "line2": "Civic Centre", "city": "Anytown", "postcode": "AB1 2CD", "UPRN": "100012345678", "USRN": "12345678", "use": "work" }
+        { "@type": "Address", "line1": "1 High Street", "line2": "Civic Centre", "city": "Anytown", "postcode": "AB1 2CD", "UPRN": "100012345678", "USRN": "12345678", "addressUseCode": "work" }
       ],
       "contact": [
         { "@type": "Contact", "name": "Main", "email": ["contact@example.org"], "telephone": ["+44 7946 0000"] }
@@ -35,7 +35,7 @@
       "type": ["social-worker-support"],
       "active": true,
       "address": [
-        { "@type": "Address", "line1": "2 High Street", "city": "Anytown", "postcode": "AB1 2CE", "use": "work" }
+        { "@type": "Address", "line1": "2 High Street", "city": "Anytown", "postcode": "AB1 2CE", "addressUseCode": "work" }
       ],
       "contact": [
         { "@type": "Contact", "name": "Duty Desk", "email": ["contact@example.org"], "telephone": ["+44 7946 0000"] }
@@ -60,7 +60,7 @@
         "familyName": ["Doe"],
         "givenName": ["Jane", "Elizabeth"],
         "preferredName": "Janie",
-        "use": "official"
+        "nameUseCode": "official"
       },
       "role": ["Social Worker", "Team Lead - Referral & Assessment"],
       "workingStatus": true,

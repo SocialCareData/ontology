@@ -7,5 +7,5 @@
     { "@type": "Identifier", "value": "9100000004", "system": "https://fhir.nhs.uk/Id/nhs-number" }
   ],
 
-  "dateOfBirth": { "@type": "PartialDate", "date": "1990-06-01", "accuracyIndicator": "AAA" }
+  "dateOfBirth": { "@type": "PartialDate", "date": "1990-06-01", "dateAccuracyIndicatorCode": "AAA" }
 }

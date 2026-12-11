@@ -13,13 +13,7 @@ ap:AddressShape a sh:NodeShape ;
     rdfs:comment "A postal address. Aligned with FHIR Address. UPRN and USRN support property- and street-level disambiguation." ;
     sh:closed false ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:description "How this address is used - home, work, temp, etc." ;
-            sh:in ( <https://ns.socialcaredata.io/address-use-code#Home> <https://ns.socialcaredata.io/address-use-code#Work> <https://ns.socialcaredata.io/address-use-code#Temp> <https://ns.socialcaredata.io/address-use-code#Old> <https://ns.socialcaredata.io/address-use-code#Billing> ) ;
-            sh:maxCount 1 ;
-            sh:name "use" ;
-            sh:order 6 ;
-            sh:path ap:use ],
-        [ sh:datatype xsd:string ;
+    sh:property [ sh:datatype xsd:string ;
             sh:description "Unique Property Reference Number of the address." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
@@ -31,6 +25,11 @@ ap:AddressShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 1 ;
             sh:path ap:line2 ],
+        [ sh:description "How this address is used - home, work, temp, etc." ;
+            sh:in ( <https://ns.socialcaredata.io/address-use-code#Home> <https://ns.socialcaredata.io/address-use-code#Work> <https://ns.socialcaredata.io/address-use-code#Temp> <https://ns.socialcaredata.io/address-use-code#Old> <https://ns.socialcaredata.io/address-use-code#Billing> ) ;
+            sh:maxCount 1 ;
+            sh:order 6 ;
+            sh:path ap:addressUseCode ],
         [ sh:datatype xsd:string ;
             sh:description "Unique Street Reference Number of the address." ;
             sh:maxCount 1 ;
@@ -54,7 +53,7 @@ ap:AddressShape a sh:NodeShape ;
         [ sh:datatype xsd:string ;
             sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
             sh:maxCount 1 ;
-            sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`."^^xsd:string ;
+            sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 3 ;
@@ -510,18 +509,17 @@ ap:NameShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 2 ;
             sh:path ap:preferredName ],
+        [ sh:description "The purpose of this name instance - usual, official, former, etc." ;
+            sh:in ( <https://ns.socialcaredata.io/name-use-code#Usual> <https://ns.socialcaredata.io/name-use-code#Official> <https://ns.socialcaredata.io/name-use-code#Temp> <https://ns.socialcaredata.io/name-use-code#Nickname> <https://ns.socialcaredata.io/name-use-code#Anonymous> <https://ns.socialcaredata.io/name-use-code#Old> <https://ns.socialcaredata.io/name-use-code#Maiden> ) ;
+            sh:maxCount 1 ;
+            sh:order 3 ;
+            sh:path ap:nameUseCode ],
         [ sh:datatype xsd:string ;
             sh:description "The first name and any middle names." ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 1 ;
             sh:path ap:givenName ],
-        [ sh:description "The purpose of this name instance - usual, official, former, etc." ;
-            sh:in ( <https://ns.socialcaredata.io/name-use-code#Usual> <https://ns.socialcaredata.io/name-use-code#Official> <https://ns.socialcaredata.io/name-use-code#Temp> <https://ns.socialcaredata.io/name-use-code#Nickname> <https://ns.socialcaredata.io/name-use-code#Anonymous> <https://ns.socialcaredata.io/name-use-code#Old> <https://ns.socialcaredata.io/name-use-code#Maiden> ) ;
-            sh:maxCount 1 ;
-            sh:name "use" ;
-            sh:order 3 ;
-            sh:path ap:use ],
         [ sh:datatype xsd:string ;
             sh:description "The surname or family name. Multi-valued to support compound or hyphenated family names recorded as separate parts." ;
             sh:minCount 1 ;

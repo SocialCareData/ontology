@@ -16,24 +16,7 @@
     "svc": "https://ns.socialcaredata.io/service-code#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ex": "https://example.org/safeguarding/",
-    "Address": {
-      "@id": "sg:Address",
-      "@context": {
-        "use": {
-          "@id": "sg:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/address-use-code#",
-            "Temporary": "auc:Temp",
-            "billing": "auc:Billing",
-            "home": "auc:Home",
-            "old": "auc:Old",
-            "temp": "auc:Temp",
-            "work": "auc:Work"
-          }
-        }
-      }
-    },
+    "Address": "sg:Address",
     "AssessmentQuestion": "sg:AssessmentQuestion",
     "Contact": {
       "@id": "sg:Contact",
@@ -116,30 +99,7 @@
         }
       }
     },
-    "Name": {
-      "@id": "sg:Name",
-      "@context": {
-        "use": {
-          "@id": "sg:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/name-use-code#",
-            "Maiden name": "nuc:Maiden",
-            "Official name": "nuc:Official",
-            "Old name": "nuc:Old",
-            "Temporary name": "nuc:Temp",
-            "Usual name": "nuc:Usual",
-            "anonymous": "nuc:Anonymous",
-            "maiden": "nuc:Maiden",
-            "nickname": "nuc:Nickname",
-            "official": "nuc:Official",
-            "old": "nuc:Old",
-            "temp": "nuc:Temp",
-            "usual": "nuc:Usual"
-          }
-        }
-      }
-    },
+    "Name": "sg:Name",
     "Observation": {
       "@id": "sg:Observation",
       "@context": {
@@ -378,8 +338,8 @@
       "@type": "@id",
       "@container": "@set"
     },
-    "addressUse": {
-      "@id": "sg:use",
+    "addressUseCode": {
+      "@id": "sg:addressUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/address-use-code#",
@@ -693,8 +653,8 @@
       "@type": "xsd:decimal"
     },
     "name": "sg:entityName",
-    "nameUse": {
-      "@id": "sg:use",
+    "nameUseCode": {
+      "@id": "sg:nameUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/name-use-code#",

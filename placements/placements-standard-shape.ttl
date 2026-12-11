@@ -62,15 +62,6 @@ pl:ActualPlacementShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 5 ;
             sh:path pl:isLocationPreferred ],
-        [ sh:datatype xsd:string ;
-            sh:description "First 3-4 characters of the postcode (UK outward code) for the actual placement location." ;
-            sh:maxCount 1 ;
-            sh:message "Use the first part of a UK postcode (the outward code) in upper case - for example `AB1`."^^xsd:string ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path pl:placementLocation ;
-            sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]?$" ],
         [ sh:description "The reason the placement was not found in the preferred location. Use 'Not applicable' when the placement was in the preferred location." ;
             sh:in ( nplr:CYPParentalPreference nplr:SafeguardingRequirement nplr:ProvisionWithinDistanceNotAvailable nplr:ProvisionWithinDistanceDoesNotExist nplr:CarerMovingOutOfArea nplr:LegalReasons nplr:NotApplicable ) ;
             sh:maxCount 1 ;
@@ -84,6 +75,15 @@ pl:ActualPlacementShape a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 3 ;
             sh:path pl:providerURN ],
+        [ sh:datatype xsd:string ;
+            sh:description "First 3-4 characters of the postcode (UK outward code) for the actual placement location." ;
+            sh:maxCount 1 ;
+            sh:message "Use the first part of a UK postcode (the outward code) in upper case - for example `AB1`." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path pl:placementLocation ;
+            sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]?$" ],
         [ sh:datatype xsd:decimal ;
             sh:description "Total weekly fee paid for the placement, excluding VAT. Expected to be between £100 and £100,000." ;
             sh:maxCount 1 ;

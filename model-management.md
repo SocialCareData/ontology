@@ -80,6 +80,24 @@ To accept another spelling as well, list it under `aliases`:
 Codes and aliases must be unique within the enum, and must not contain `:` or `/`
 (JSON-LD would read them as IRIs).
 
+To publish a code list as a SKOS concept scheme, list both of these under the
+enum's `implements` (the schema must declare the `owl` and `skos` prefixes):
+
+```yaml
+  GenderCode:
+    enum_uri: p:gender-code
+    implements:
+      - owl:NamedIndividual             # gen-owl: values are individuals, not subclasses
+      - skos:ConceptScheme              # build_ontology.py: adds the SKOS description
+```
+
+The enum becomes a `skos:ConceptScheme` with a `skos:prefLabel` (its `title`),
+and each value a `skos:Concept` in it, with the code as `skos:notation` and the
+`title` as `skos:prefLabel`. The OWL description stays alongside: the enum is
+still a class, enumerating its values with `owl:oneOf`. SHACL, the JSON-LD
+contexts and the data are unchanged. Every code list in the Person Standard is
+published this way.
+
 ### Pattern messages
 
 A failed `pattern` is hard to explain from the regex alone. Give the slot an

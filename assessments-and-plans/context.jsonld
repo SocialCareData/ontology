@@ -9,24 +9,7 @@
     "qc": "https://ns.socialcaredata.io/question-category#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ex": "https://example.org/assessments-and-plans/",
-    "Address": {
-      "@id": "ap:Address",
-      "@context": {
-        "use": {
-          "@id": "ap:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/address-use-code#",
-            "Temporary": "auc:Temp",
-            "billing": "auc:Billing",
-            "home": "auc:Home",
-            "old": "auc:Old",
-            "temp": "auc:Temp",
-            "work": "auc:Work"
-          }
-        }
-      }
-    },
+    "Address": "ap:Address",
     "AssessmentQuestion": {
       "@id": "ap:AssessmentQuestion",
       "@context": {
@@ -66,30 +49,7 @@
     "Contact": "ap:Contact",
     "FoundationalInformation": "ap:FoundationalInformation",
     "Identifier": "ap:Identifier",
-    "Name": {
-      "@id": "ap:Name",
-      "@context": {
-        "use": {
-          "@id": "ap:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/name-use-code#",
-            "Maiden name": "nuc:Maiden",
-            "Official name": "nuc:Official",
-            "Old name": "nuc:Old",
-            "Temporary name": "nuc:Temp",
-            "Usual name": "nuc:Usual",
-            "anonymous": "nuc:Anonymous",
-            "maiden": "nuc:Maiden",
-            "nickname": "nuc:Nickname",
-            "official": "nuc:Official",
-            "old": "nuc:Old",
-            "temp": "nuc:Temp",
-            "usual": "nuc:Usual"
-          }
-        }
-      }
-    },
+    "Name": "ap:Name",
     "Review": "ap:Review",
     "Timing": "ap:Timing",
     "UPRN": "ap:UPRN",
@@ -119,8 +79,8 @@
         "Professional services": "act:ProfessionalServices"
       }
     },
-    "addressUse": {
-      "@id": "ap:use",
+    "addressUseCode": {
+      "@id": "ap:addressUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/address-use-code#",
@@ -214,8 +174,8 @@
     "line1": "ap:line1",
     "line2": "ap:line2",
     "name": "ap:contactName",
-    "nameUse": {
-      "@id": "ap:use",
+    "nameUseCode": {
+      "@id": "ap:nameUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/name-use-code#",
