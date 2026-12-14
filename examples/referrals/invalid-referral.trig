@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/invalid-referral.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix con: <https://ns.socialcaredata.io/concern#> .
+@prefix prc: <https://ns.socialcaredata.io/person-relationship-code#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rft: <https://ns.socialcaredata.io/referrer-type#> .
+@prefix rt: <https://ns.socialcaredata.io/referral-type#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails PersonalNetworkMember.person (sh:class); Referral.dateCompleted (sh:datatype); Referral.recipient (sh:minCount); Referral.subject (sh:class); ReferrerDetails.referrerType (sh:in)
+<https://example.socialcaredata.io/referrals-invalid-referral/0.1.0> {
+    ## Referral
+    <https://example.org/referrals/REF-2026-001> a ref:Referral ;
+        ref:concern [ a ref:ConcernDetail ;
+                ref:concernDescription "Observed severe neglect concerns." ;
+                ref:concernType con:ChildNeglect ] ;
+        ref:dateCompleted "14/10/2026"^^xsd:dateTime ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/referrals> ;
+                ref:value "REF-2026-001" ] ;
+        ref:personalNetwork [ a ref:PersonalNetworkMember ;
+                ref:networkDescription "Maternal aunt providing child care" ;
+                ref:networkPerson [ a ref:Person ;
+                        ref:name [ a ref:Name ;
+                                ref:familyName "Smith" ;
+                                ref:givenName "Mary" ] ] ;
+                ref:networkRelationship prc:AUNT ] ;
+        ref:referralInvolvement [ a ref:ReferralInvolvement ;
+                ref:involvementActorType rft:Self ;
+                ref:involvementDescription "Contacted emergency duty team." ] ;
+        ref:referrer [ a ref:ReferrerDetails ;
+                ref:referrerProfessionalId [ a ref:Identifier ;
+                        ref:system <https://example.org/professionals> ;
+                        ref:value "PROF-001" ] ;
+                ref:referrerType rft:Teacher ] ;
+        ref:subject [ a ref:Person ;
+                ref:name [ a ref:Name ;
+                        ref:familyName "Doe" ;
+                        ref:givenName "Jane" ] ] ;
+        ref:type rt:ChildSafeguarding .
+}

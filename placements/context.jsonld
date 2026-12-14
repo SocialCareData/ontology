@@ -15,7 +15,7 @@
     "uasc": "https://ns.socialcaredata.io/uasc-status#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "yns": "https://ns.socialcaredata.io/presence-status#",
-    "ex": "https://example.org/placement/",
+    "ex": "https://id.example.org/",
     "ActualPlacement": "pl:ActualPlacement",
     "Placement": "pl:Placement",
     "PlacementAvailability": "pl:PlacementAvailability",

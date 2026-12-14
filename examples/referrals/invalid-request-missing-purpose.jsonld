@@ -1,5 +1,5 @@
 {
-  "@context": "../../../_data/model/referrals/context.jsonld",
+  "@context": "../../referrals/context.jsonld",
   "@id": "https://example.org/requests/REQ-INVALID-001",
   "@type": "Request",
   "identifier": {

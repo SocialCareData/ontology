@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/invalid-qoc-missing-service.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix qcon: <https://ns.socialcaredata.io/qoc-concern#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails QualityOfCareConcern.service (sh:minCount)
+<https://example.socialcaredata.io/referrals-invalid-qoc-missing-service/0.1.0> {
+    ## QualityOfCareConcern
+    <https://example.org/concerns/QOC-INVALID-002> a ref:QualityOfCareConcern ;
+        ref:dateCompleted "2026-10-14T11:00:00+00:00"^^xsd:dateTime ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/concerns> ;
+                ref:value "QOC-INVALID-002" ] ;
+        ref:qocConcern [ a ref:QocConcernDetail ;
+                ref:qocConcernDescription "On three afternoon visits this week, residents in the ground-floor lounge had empty water jugs left out of reach. Staff said they were too short-handed to do regular drinks rounds." ;
+                ref:qocConcernType qcon:Unassigned ] ;
+        ref:qocRecipient [ a ref:Identifier ;
+                ref:system <https://example.org/organisations> ;
+                ref:value "ORG-ASC-01" ] ;
+        ref:qocSubject [ a ref:IntakePerson ;
+                ref:intakeNotes "Resident in the ground-floor lounge, seen without water for several hours." ;
+                ref:isAwareOfReferral false ] .
+}

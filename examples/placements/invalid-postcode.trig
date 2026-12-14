@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/placements/invalid-postcode.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix ex: <https://id.example.org/> .
+@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
+@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
+@prefix nplr: <https://ns.socialcaredata.io/non-preferred-location-reason#> .
+@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix pl: <https://ns.socialcaredata.io/> .
+@prefix psr: <https://ns.socialcaredata.io/placement-source#> .
+@prefix pt: <https://ns.socialcaredata.io/placement-type#> .
+@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
+@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
+@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
+@prefix uasc: <https://ns.socialcaredata.io/uasc-status#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
+
+
+## Graph: fails ActualPlacement.placementLocation (sh:pattern)
+<https://example.socialcaredata.io/placements-invalid-postcode/0.1.0> {
+    ## Placement
+    ex:INVALID-003 a pl:Placement ;
+        pl:actualPlacement <https://id.example.org/INVALID-003/actual> ;
+        pl:childId "INVALID003" ;
+        pl:placementAvailability <https://id.example.org/INVALID-003/availability> ;
+        pl:placementRecommendation <https://id.example.org/INVALID-003/recommendation> ;
+        pl:placementRequirements <https://id.example.org/INVALID-003/requirements> ;
+        pl:qualityAssurance <https://id.example.org/INVALID-003/qa> ;
+        pl:riskAssessment <https://id.example.org/INVALID-003/risk> .
+
+    ## ActualPlacement
+    <https://id.example.org/INVALID-003/actual> a pl:ActualPlacement ;
+        pl:costIncludesAdditionalPackages false ;
+        pl:isEducationContinuous true ;
+        pl:isLocationPreferred true ;
+        pl:nonPreferredLocationReason nplr:NotApplicable ;
+        pl:placementLocation "NOT A POSTCODE" ;
+        pl:placementSource psr:RCCContract ;
+        pl:placementStartDate "2024-03-21"^^xsd:date ;
+        pl:placementType pt:Foster ;
+        pl:providerURN "URN-2030" ;
+        pl:siblingsPlacedTogether "0"^^xsd:nonNegativeInteger ;
+        pl:totalWeeklyCost 1500.00 .
+
+    ## PlacementAvailability
+    <https://id.example.org/INVALID-003/availability> a pl:PlacementAvailability ;
+        pl:neededBy pu:MoreThanFiveDays ;
+        pl:placementId "PLC-INVALID-003" ;
+        pl:uascStatus uasc:No .
+
+    ## QualityAssurance
+    <https://id.example.org/INVALID-003/qa> a pl:QualityAssurance ;
+        pl:costDate "2024-03-25"^^xsd:date ;
+        pl:placementDateAdmin "2024-03-21"^^xsd:date ;
+        pl:placementOfficerName "Beth Green" ;
+        pl:referralDate "2024-02-12"^^xsd:date .
+
+    ## PlacementRecommendation
+    <https://id.example.org/INVALID-003/recommendation> a pl:PlacementRecommendation ;
+        pl:fosterCareSuitability sl:Preferred ;
+        pl:residentialCareSuitability sl:NotSpecified ;
+        pl:supportedAccommodationSuitability sl:NotSpecified .
+
+    ## PlacementRequirements
+    <https://id.example.org/INVALID-003/requirements> a pl:PlacementRequirements ;
+        pl:communicationNeeds yns:No ;
+        pl:culturalNeeds cln:NotRequired ;
+        pl:homeAdaptationRequired false ;
+        pl:livingCompanions la:NoPreference ;
+        pl:needsAssessmentMethod nam:BERRI ;
+        pl:pets pa:YesCan ;
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#None> .
+
+    ## RiskAssessment
+    <https://id.example.org/INVALID-003/risk> a pl:RiskAssessment ;
+        pl:riskCriminalExploitation rl:NoKnownRisk ;
+        pl:riskDrugAlcohol rl:NoKnownRisk ;
+        pl:riskEatingDisorder rl:NoKnownRisk ;
+        pl:riskMissing rl:NoKnownRisk ;
+        pl:riskSelfHarm rl:NoKnownRisk ;
+        pl:riskSexualExploitation rl:NoKnownRisk ;
+        pl:riskToOthersAnimals rl:NoKnownRisk ;
+        pl:riskToOthersCriminal rl:NoKnownRisk ;
+        pl:riskToOthersFire rl:NoKnownRisk ;
+        pl:riskToOthersPhysical rl:NoKnownRisk ;
+        pl:riskToOthersSexual rl:NoKnownRisk .
+}

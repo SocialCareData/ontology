@@ -1,5 +1,5 @@
 {
-  "@context": "https://github.com/SocialCareData/ontology/releases/latest/download/context.jsonld",
+  "@context": "../../safeguarding/context.jsonld",
   "@id": "ex:ep-bad-record-relationship",
   "@type": "ServiceEpisode",
 

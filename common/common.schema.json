@@ -18,7 +18,7 @@
                         "null"
                     ]
                 },
-                "addressUse": {
+                "addressUseCode": {
                     "$ref": "#/$defs/AddressUseCode",
                     "description": "How this address is used - home, work, temp, etc."
                 },
@@ -206,7 +206,7 @@
                     },
                     "type": "array"
                 },
-                "nameUse": {
+                "nameUseCode": {
                     "$ref": "#/$defs/NameUseCode",
                     "description": "The purpose of this name instance - usual, official, former, etc."
                 },
@@ -281,6 +281,6 @@
     "metamodel_version": "1.11.0",
     "title": "common",
     "type": "object",
-    "version": "1.0.0"
+    "version": "0.1.0"
 }
 
