@@ -1,5 +1,5 @@
 {
-  "@context": "https://github.com/SocialCareData/ontology/releases/latest/download/context.jsonld",
+  "@context": "../../../person/context.jsonld",
   "@id": "ex:person-connected-9100000004",
   "@type": "Person",
 
@@ -7,5 +7,5 @@
     { "@type": "Identifier", "value": "9100000004", "system": "https://fhir.nhs.uk/Id/nhs-number" }
   ],
 
-  "dateOfBirth": { "@type": "PartialDate", "date": "1990-06-01", "accuracyIndicator": "AAA" }
+  "dateOfBirth": { "@type": "PartialDate", "date": "1990-06-01", "dateAccuracyIndicatorCode": "AAA" }
 }

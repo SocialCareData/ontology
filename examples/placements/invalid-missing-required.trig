@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/placements/invalid-missing-required.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix ex: <https://id.example.org/> .
+@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
+@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix pl: <https://ns.socialcaredata.io/> .
+@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
+@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
+
+
+## Graph: fails Placement.riskAssessment (sh:minCount); PlacementAvailability.uascStatus (sh:minCount); PlacementRequirements.needsAssessmentMethod (sh:minCount)
+<https://example.socialcaredata.io/placements-invalid-missing-required/0.1.0> {
+    ## Placement
+    ex:INVALID-001 a pl:Placement ;
+        pl:childId "INVALID001" ;
+        pl:placementAvailability <https://id.example.org/INVALID-001/availability> ;
+        pl:placementRecommendation <https://id.example.org/INVALID-001/recommendation> ;
+        pl:placementRequirements <https://id.example.org/INVALID-001/requirements> ;
+        pl:qualityAssurance <https://id.example.org/INVALID-001/qa> .
+
+    ## PlacementAvailability
+    <https://id.example.org/INVALID-001/availability> a pl:PlacementAvailability ;
+        pl:neededBy pu:Today ;
+        pl:placementId "PLC-INVALID-001" .
+
+    ## QualityAssurance
+    <https://id.example.org/INVALID-001/qa> a pl:QualityAssurance ;
+        pl:costDate "2024-03-25"^^xsd:date ;
+        pl:placementDateAdmin "2024-03-21"^^xsd:date ;
+        pl:placementOfficerName "Beth Green" ;
+        pl:referralDate "2024-02-12"^^xsd:date .
+
+    ## PlacementRecommendation
+    <https://id.example.org/INVALID-001/recommendation> a pl:PlacementRecommendation ;
+        pl:fosterCareSuitability sl:Preferred ;
+        pl:residentialCareSuitability sl:NotSpecified ;
+        pl:supportedAccommodationSuitability sl:NotSpecified .
+
+    ## PlacementRequirements
+    <https://id.example.org/INVALID-001/requirements> a pl:PlacementRequirements ;
+        pl:communicationNeeds yns:No ;
+        pl:culturalNeeds cln:NotRequired ;
+        pl:homeAdaptationRequired false ;
+        pl:livingCompanions la:NoPreference ;
+        pl:pets pa:NotKnown ;
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#None> .
+}

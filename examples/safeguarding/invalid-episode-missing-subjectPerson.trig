@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/safeguarding/invalid-episode-missing-subjectPerson.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix epc: <https://ns.socialcaredata.io/episode-code#> .
+@prefix ex: <https://id.example.org/> .
+@prefix sg: <https://ns.socialcaredata.io/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+## Graph: fails ServiceEpisode.subjectPerson (sh:minCount)
+<https://example.socialcaredata.io/safeguarding-invalid-episode-missing-subjectPerson/0.1.0> {
+    ## ServiceEpisode
+    ex:ep-no-subject a sg:ServiceEpisode ;
+        sg:episodeType epc:CinPlan ;
+        sg:identifier [ a sg:Identifier ;
+                sg:system <https://example.org/Id/episode> ;
+                sg:value "EP-2026-0003" ] ;
+        sg:location "Anytown Family Centre" ;
+        sg:relatedService [ a sg:Identifier ;
+                sg:system <https://example.org/Id/service> ;
+                sg:value "SVC-001" ] ;
+        sg:timeInformation [ a sg:Timing ;
+                sg:startDateTime "2026-05-01T09:30:00+00:00"^^xsd:dateTime ] .
+}

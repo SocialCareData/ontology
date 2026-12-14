@@ -18,7 +18,7 @@
                         "null"
                     ]
                 },
-                "addressUse": {
+                "addressUseCode": {
                     "$ref": "#/$defs/AddressUseCode",
                     "description": "How this address is used - home, work, temp, etc."
                 },
@@ -239,6 +239,23 @@
             },
             "title": "Contact",
             "type": "object"
+        },
+        "DateAccuracyIndicatorCode": {
+            "description": "How accurate each part of a date is, as three letters in day-month-year order: A (accurate), E (estimated) or U (unknown). A part is never more accurate than the parts to its right, so an accurate day implies an accurate month and year. Aligned with the FHIR date-accuracy-indicator extension pattern.",
+            "enum": [
+                "AAA",
+                "EAA",
+                "EEA",
+                "EEE",
+                "UAA",
+                "UEA",
+                "UEE",
+                "UUA",
+                "UUE",
+                "UUU"
+            ],
+            "title": "DateAccuracyIndicatorCode",
+            "type": "string"
         },
         "DocumentReference": {
             "additionalProperties": false,
@@ -598,6 +615,10 @@
                         "null"
                     ]
                 },
+                "phenotypicSexCode": {
+                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "description": "Observed phenotypic sex, where recorded."
+                },
                 "primaryContactProfessional": {
                     "description": "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value).",
                     "items": {
@@ -617,10 +638,6 @@
                         "array",
                         "null"
                     ]
-                },
-                "sexCode": {
-                    "$ref": "#/$defs/PhenotypicSexCode",
-                    "description": "Observed phenotypic sex, where recorded."
                 }
             },
             "required": [
@@ -822,7 +839,7 @@
                     },
                     "type": "array"
                 },
-                "nameUse": {
+                "nameUseCode": {
                     "$ref": "#/$defs/NameUseCode",
                     "description": "The purpose of this name instance - usual, official, former, etc."
                 },
@@ -1097,18 +1114,14 @@
             "additionalProperties": false,
             "description": "Container for a date that may not be fully known or precise, extended with an accuracy indicator. Used for dates of birth and dates of death.",
             "properties": {
-                "accuracyIndicator": {
-                    "description": "A three-character code in day-month-year order indicating which parts of the date are accurate (A), estimated (E), or unknown (U).",
-                    "pattern": "^[AEU]{3}$",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
                 "date": {
                     "description": "ISO 8601-formatted date (YYYY-MM-DD).",
                     "format": "date",
                     "type": "string"
+                },
+                "dateAccuracyIndicatorCode": {
+                    "$ref": "#/$defs/DateAccuracyIndicatorCode",
+                    "description": "A three-letter code in day-month-year order indicating which parts of the date are accurate (A), estimated (E), or unknown (U)."
                 }
             },
             "required": [
@@ -1226,6 +1239,10 @@
                     },
                     "type": "array"
                 },
+                "phenotypicSexCode": {
+                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "description": "Observed phenotypic sex, where recorded."
+                },
                 "primaryContactProfessional": {
                     "description": "References to the primary professionals related to this person (e.g. care coordinators or a GP). Until the Professional standard is published, recorded using the Identifier structure (system + value).",
                     "items": {
@@ -1245,10 +1262,6 @@
                         "array",
                         "null"
                     ]
-                },
-                "sexCode": {
-                    "$ref": "#/$defs/PhenotypicSexCode",
-                    "description": "Observed phenotypic sex, where recorded."
                 }
             },
             "required": [
@@ -1265,7 +1278,7 @@
                     "$ref": "#/$defs/Identifier",
                     "description": "Reference to the related person's Identifier (system + value)."
                 },
-                "relationship": {
+                "personRelationshipCode": {
                     "description": "One or more codes describing the kind of relationship.",
                     "items": {
                         "$ref": "#/$defs/PersonRelationshipCode"
@@ -1275,7 +1288,7 @@
             },
             "required": [
                 "identifier",
-                "relationship"
+                "personRelationshipCode"
             ],
             "title": "PersonRelationship",
             "type": "object"
@@ -2556,5 +2569,5 @@
     "metamodel_version": "1.11.0",
     "title": "referrals",
     "type": "object",
-    "version": "1.0.0"
+    "version": "0.1.0"
 }

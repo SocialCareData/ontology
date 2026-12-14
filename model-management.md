@@ -10,7 +10,7 @@ too, but are committed here (see [JSON-LD contexts](#json-ld-contexts)).
 | Repository | Holds |
 | --- | --- |
 | this one | LinkML schemas, generated JSON-LD contexts, JSON-LD examples, release manifest |
-| [SocialCareData/ontology](https://github.com/SocialCareData/ontology) | generated OWL (`*.ttl`) and SHACL (`*-shape.ttl`), and a copy of the contexts |
+| [SocialCareData/ontology](https://github.com/SocialCareData/ontology) | generated OWL (`*.trig`) and SHACL (`*-shape.trig`), as TriG, and a copy of the contexts |
 
 Each module's own `README.md` covers what is specific to that module.
 
@@ -79,6 +79,24 @@ To accept another spelling as well, list it under `aliases`:
 
 Codes and aliases must be unique within the enum, and must not contain `:` or `/`
 (JSON-LD would read them as IRIs).
+
+To publish a code list as a SKOS concept scheme, list both of these under the
+enum's `implements` (the schema must declare the `owl` and `skos` prefixes):
+
+```yaml
+  GenderCode:
+    enum_uri: p:gender-code
+    implements:
+      - owl:NamedIndividual             # gen-owl: values are individuals, not subclasses
+      - skos:ConceptScheme              # build_ontology.py: adds the SKOS description
+```
+
+The enum becomes a `skos:ConceptScheme` with a `skos:prefLabel` (its `title`),
+and each value a `skos:Concept` in it, with the code as `skos:notation` and the
+`title` as `skos:prefLabel`. The OWL description stays alongside: the enum is
+still a class, enumerating its values with `owl:oneOf`. SHACL, the JSON-LD
+contexts and the data are unchanged. Every code list in the Person Standard is
+published this way.
 
 ### Pattern messages
 
@@ -200,10 +218,54 @@ the CSVW it supports.
 request on [SocialCareData/ontology](https://github.com/SocialCareData/ontology)
 with:
 
-- `<module>/<schema>.ttl` (OWL) and `<module>/<schema>-shape.ttl` (SHACL) for every schema;
-- `social-care.ttl` at the root, which `owl:imports` each module at the version
-  pinned in `manifest.yaml`;
-- `social-care-shape.ttl` at the root, with every module's shapes merged into one file.
+- `<module>/<schema>.trig` (OWL) and `<module>/<schema>-shape.trig` (SHACL) for every schema;
+- `social-care.trig` at the root, which `owl:imports` each module's `.trig` at
+  the version pinned in `manifest.yaml`;
+- `social-care-shape.trig` at the root, which likewise `owl:imports` each of
+  those modules' `-shape.trig` files.
+
+Each file holds its triples in one named graph. LinkML generates Turtle, so the
+build writes each file as `.ttl` first and then converts it, but only the TriG
+is published (`build_ontology.py --keep-turtle` keeps the `.ttl` locally).
+
+Every ontology and shapes file is a versioned `owl:Ontology`. A module and its
+shapes carry the module's version; the release and its shapes carry
+`ontology_version`.
+
+The TriG puts the whole release in two named graphs, so loading it into a quad
+store gives one ontology graph and one shapes graph. The release is
+`social-care.yaml` and every schema it imports, directly or not.
+`person-connected` is not part of it, so it gets graphs of its own: its
+`Person` shape conflicts with `person-subject-of-care`'s, and in one graph both
+would apply to every person.
+
+| File | Ontology | Version IRI | TriG graph |
+|---|---|---|---|
+| `placements/placements-standard.trig` | `https://ns.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://ns.socialcaredata.io/0.1.0` |
+| `placements/placements-standard-shape.trig` | `https://shapes.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://shapes.socialcaredata.io/0.1.0` |
+| `social-care.trig` | `https://ns.socialcaredata.io/` | `…/0.1.0` | `https://ns.socialcaredata.io/0.1.0` |
+| `social-care-shape.trig` | `https://shapes.socialcaredata.io/` | `…/0.1.0` | `https://shapes.socialcaredata.io/0.1.0` |
+| `person/person-connected.trig` | `https://ns.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://ns.socialcaredata.io/person-connected/0.1.0` |
+| `person/person-connected-shape.trig` | `https://shapes.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://shapes.socialcaredata.io/person-connected/0.1.0` |
+
+Each module's shapes are still meant to be used on their own, as the validator
+does: validating against the whole shared shapes graph gives different results,
+because several modules have shapes for the same class (each has its own
+`AddressShape`, for example), and all of them apply.
+
+Each module's shapes are named below its shapes ontology, e.g.
+`https://shapes.socialcaredata.io/placements/AddressShape` (written
+`shapes:AddressShape` in `placements-standard-shape.trig`). That keeps each
+module's copy separate in the shared graph, so one standard's shapes can be
+queried out of it.
+A shapes file does not `owl:imports` its ontology, because data-standard-validator
+refuses shapes that do (`social-care-shape.trig`, which only imports, is the
+exception: the validator is never pointed at it). Each ontology points to its
+shapes' version IRI with `sh:shapesGraph`, and lists them and its
+SHACL test manifest (see [Validation](#validation)) as
+[`prof:hasResource`](https://www.w3.org/TR/dx-prof/) with the roles
+`role:constraints` and `role:validation`. The release links to
+`social-care-shape.trig` and to every test manifest.
 
 To cut a release, update the module versions and `ontology_version` in
 `manifest.yaml`. `social-care.yaml` declares no version: the build gives it
@@ -237,7 +299,11 @@ generated shape.
 The [examples](https://github.com/SocialCareData/standard/tree/main/src/_data/model/examples)
 are organised as `examples/<module>[/<profile>]/`. `valid-*.jsonld` must conform
 and `invalid-*.jsonld` must not, and each folder's `expectations.json` pins the
-violations every invalid record must produce. CI checks them on every pull
+violations every invalid record must produce - focus node, path, value and
+constraint. It is also published as that folder's SHACL test manifest,
+`tests/<folder>.trig`, named `https://test.socialcaredata.io/<folder>/<ontology_version>`,
+whose entries point at the examples' TriG graphs and the module's shapes graph.
+CI checks them on every pull
 request, against shapes built from that commit's schemas:
 
 ```bash
@@ -264,7 +330,7 @@ npx @theodi/data-standard-validator -s https://raw.githubusercontent.com/SocialC
 
 The shapes for every standard are published to
 [SocialCareData/ontology](https://github.com/SocialCareData/ontology), as
-`<module>/<module>-standard-shape.ttl`.
+`<module>/<module>-standard-shape.trig`.
 
 Or use the browser version at <https://standard.socialcaredata.io/validator>.
 It fetches shapes and contexts from

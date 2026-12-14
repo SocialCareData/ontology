@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+#
+# Generated from src/_data/model/examples/referrals/invalid-referral-missing-subject.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
+
+## Namespaces
+@prefix con: <https://ns.socialcaredata.io/concern#> .
+@prefix ref: <https://ns.socialcaredata.io/> .
+@prefix rft: <https://ns.socialcaredata.io/referrer-type#> .
+@prefix rt: <https://ns.socialcaredata.io/referral-type#> .
+
+
+## Graph: fails Referral.subject (sh:minCount)
+<https://example.socialcaredata.io/referrals-invalid-referral-missing-subject/0.1.0> {
+    ## Referral
+    <https://example.org/referrals/REF-INVALID-001> a ref:Referral ;
+        ref:concern [ a ref:ConcernDetail ;
+                ref:concernType con:ChildNeglect ] ;
+        ref:identifier [ a ref:Identifier ;
+                ref:system <https://example.org/referrals> ;
+                ref:value "REF-INVALID-001" ] ;
+        ref:recipient [ a ref:Identifier ;
+                ref:system <https://example.org/organisations> ;
+                ref:value "ORG-CSC-01" ] ;
+        ref:referrer [ a ref:ReferrerDetails ;
+                ref:referrerType rft:Professional ] ;
+        ref:type rt:ChildSafeguarding .
+}

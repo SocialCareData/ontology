@@ -1,54 +1,114 @@
 {
-  "invalid-bad-gender.jsonld": [
-    {
-      "focus": "Person",
-      "path": "genderCode",
-      "constraint": "sh:in"
-    }
-  ],
-  "invalid-bad-postcode.jsonld": [
-    {
-      "focus": "Address",
-      "path": "postcode",
-      "constraint": "sh:pattern"
-    }
-  ],
-  "invalid-connected.jsonld": [
-    {
-      "focus": "Address",
-      "path": "postcode",
-      "constraint": "sh:pattern"
-    },
-    {
-      "focus": "Person",
-      "path": "genderCode",
-      "constraint": "sh:in"
-    },
-    {
-      "focus": "Person",
-      "path": "name",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-missing-name.jsonld": [
-    {
-      "focus": "Person",
-      "path": "name",
-      "constraint": "sh:minCount"
-    }
-  ],
-  "invalid-multiple-contacts.jsonld": [
-    {
-      "focus": "Person",
-      "path": "contact",
-      "constraint": "sh:maxCount"
-    }
-  ],
-  "invalid-multiple-relatedPersons.jsonld": [
-    {
-      "focus": "Person",
-      "path": "relatedPerson",
-      "constraint": "sh:maxCount"
-    }
-  ]
+  "invalid-bad-gender.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "genderCode",
+        "constraint": "sh:in",
+        "focusNode": "ex:person-connected-9100000008",
+        "resultPath": "p:genderCode",
+        "value": {
+          "@id": "gc:7"
+        }
+      }
+    ]
+  },
+  "invalid-bad-postcode.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Address",
+        "path": "postcode",
+        "constraint": "sh:pattern",
+        "resultPath": "p:postcode",
+        "value": {
+          "@value": "ZZZZZZ"
+        }
+      }
+    ]
+  },
+  "invalid-connected.jsonld": {
+    "conforms": false,
+    "validatorExample": true,
+    "violations": [
+      {
+        "focus": "Address",
+        "path": "postcode",
+        "constraint": "sh:pattern",
+        "resultPath": "p:postcode",
+        "value": {
+          "@value": "AB1"
+        }
+      },
+      {
+        "focus": "Person",
+        "path": "genderCode",
+        "constraint": "sh:in",
+        "focusNode": "ex:person-connected-9100000001",
+        "resultPath": "p:genderCode",
+        "value": {
+          "@id": "gc:7"
+        }
+      },
+      {
+        "focus": "Person",
+        "path": "name",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-connected-9100000001",
+        "resultPath": "p:name"
+      }
+    ]
+  },
+  "invalid-missing-name.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "name",
+        "constraint": "sh:minCount",
+        "focusNode": "ex:person-connected-9100000004",
+        "resultPath": "p:name"
+      }
+    ]
+  },
+  "invalid-multiple-contacts.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "contact",
+        "constraint": "sh:maxCount",
+        "focusNode": "ex:person-connected-9100000006",
+        "resultPath": "p:contact"
+      }
+    ]
+  },
+  "invalid-multiple-relatedPersons.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "Person",
+        "path": "relatedPerson",
+        "constraint": "sh:maxCount",
+        "focusNode": "ex:person-connected-9100000007",
+        "resultPath": "p:relatedPerson"
+      }
+    ]
+  },
+  "valid-connected-full.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  },
+  "valid-connected.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  }
 }
