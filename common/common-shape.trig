@@ -47,15 +47,6 @@
                 sh:order 1 ;
                 sh:path sc:line2 ],
             [ sh:datatype xsd:string ;
-                sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
-                sh:maxCount 1 ;
-                sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`."^^xsd:string ;
-                sh:minCount 1 ;
-                sh:nodeKind sh:Literal ;
-                sh:order 3 ;
-                sh:path sc:postcode ;
-                sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ],
-            [ sh:datatype xsd:string ;
                 sh:description "Street address (e.g. \"1 High Street\") or care-of line." ;
                 sh:maxCount 1 ;
                 sh:minCount 1 ;
@@ -73,6 +64,15 @@
                 sh:nodeKind sh:Literal ;
                 sh:order 5 ;
                 sh:path sc:USRN ],
+            [ sh:datatype xsd:string ;
+                sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
+                sh:maxCount 1 ;
+                sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 3 ;
+                sh:path sc:postcode ;
+                sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ],
             [ sh:datatype xsd:string ;
                 sh:description "Unique Property Reference Number of the address." ;
                 sh:maxCount 1 ;
