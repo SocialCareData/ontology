@@ -19,7 +19,14 @@
                     ]
                 },
                 "addressUseCode": {
-                    "$ref": "#/$defs/AddressUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AddressUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "How this address is used - home, work, temp, etc."
                 },
                 "city": {
@@ -309,7 +316,14 @@
                     "type": "array"
                 },
                 "nameUseCode": {
-                    "$ref": "#/$defs/NameUseCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/NameUseCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The purpose of this name instance - usual, official, former, etc."
                 },
                 "preferredName": {
@@ -351,7 +365,14 @@
                     "type": "string"
                 },
                 "dateAccuracyIndicatorCode": {
-                    "$ref": "#/$defs/DateAccuracyIndicatorCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DateAccuracyIndicatorCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "A three-letter code in day-month-year order indicating which parts of the date are accurate (A), estimated (E), or unknown (U)."
                 }
             },
@@ -455,7 +476,14 @@
                     "type": "array"
                 },
                 "phenotypicSexCode": {
-                    "$ref": "#/$defs/PhenotypicSexCode",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhenotypicSexCode"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "Observed phenotypic sex, where recorded."
                 },
                 "primaryContactProfessional": {
@@ -677,9 +705,9 @@
     },
     "$id": "https://ns.socialcaredata.io/person-subject-of-care",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
-    "additionalProperties": true,
+    "additionalProperties": false,
     "description": "A person who is the subject of care. Core identity, demographic and contact data required to deliver and coordinate care must be present.",
-    "metamodel_version": "1.11.0",
+    "metamodel_version": "1.12.0",
     "properties": {
         "aboutMe": {
             "anyOf": [
@@ -771,7 +799,14 @@
             "type": "array"
         },
         "phenotypicSexCode": {
-            "$ref": "#/$defs/PhenotypicSexCode",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/PhenotypicSexCode"
+                },
+                {
+                    "type": "null"
+                }
+            ],
             "description": "Observed phenotypic sex, where recorded."
         },
         "primaryContactProfessional": {

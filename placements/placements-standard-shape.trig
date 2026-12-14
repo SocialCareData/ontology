@@ -70,15 +70,6 @@
                 sh:nodeKind sh:Literal ;
                 sh:order 3 ;
                 sh:path pl:providerURN ],
-            [ sh:datatype xsd:string ;
-                sh:description "First 3-4 characters of the postcode (UK outward code) for the actual placement location." ;
-                sh:maxCount 1 ;
-                sh:message "Use the first part of a UK postcode (the outward code) in upper case - for example `AB1`."^^xsd:string ;
-                sh:minCount 1 ;
-                sh:nodeKind sh:Literal ;
-                sh:order 4 ;
-                sh:path pl:placementLocation ;
-                sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]?$" ],
             [ sh:datatype xsd:decimal ;
                 sh:description "Total weekly fee paid for the placement, excluding VAT. Expected to be between £100 and £100,000." ;
                 sh:maxCount 1 ;
@@ -107,6 +98,15 @@
                 sh:nodeKind sh:Literal ;
                 sh:order 10 ;
                 sh:path pl:costIncludesAdditionalPackages ],
+            [ sh:datatype xsd:string ;
+                sh:description "First 3-4 characters of the postcode (UK outward code) for the actual placement location." ;
+                sh:maxCount 1 ;
+                sh:message "Use the first part of a UK postcode (the outward code) in upper case - for example `AB1`." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 4 ;
+                sh:path pl:placementLocation ;
+                sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]?$" ],
             [ sh:datatype xsd:boolean ;
                 sh:description "Whether the child's education was continuous (i.e., not disrupted) as a result of this placement." ;
                 sh:maxCount 1 ;

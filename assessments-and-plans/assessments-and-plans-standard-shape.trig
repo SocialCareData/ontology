@@ -35,20 +35,20 @@
         sh:closed false ;
         sh:ignoredProperties ( rdf:type ) ;
         sh:property [ sh:datatype xsd:string ;
-                sh:description "Apartment, suite, unit, building, floor, etc." ;
-                sh:maxCount 1 ;
-                sh:nodeKind sh:Literal ;
-                sh:order 1 ;
-                sh:path ap:line2 ],
-            [ sh:datatype xsd:string ;
                 sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
                 sh:maxCount 1 ;
-                sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`."^^xsd:string ;
+                sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." ;
                 sh:minCount 1 ;
                 sh:nodeKind sh:Literal ;
                 sh:order 3 ;
                 sh:path ap:postcode ;
                 sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ],
+            [ sh:datatype xsd:string ;
+                sh:description "Apartment, suite, unit, building, floor, etc." ;
+                sh:maxCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 1 ;
+                sh:path ap:line2 ],
             [ sh:description "How this address is used - home, work, temp, etc." ;
                 sh:in ( <https://ns.socialcaredata.io/address-use-code#Home> <https://ns.socialcaredata.io/address-use-code#Work> <https://ns.socialcaredata.io/address-use-code#Temp> <https://ns.socialcaredata.io/address-use-code#Old> <https://ns.socialcaredata.io/address-use-code#Billing> ) ;
                 sh:maxCount 1 ;

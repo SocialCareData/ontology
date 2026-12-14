@@ -54,6 +54,15 @@
                 sh:nodeKind sh:Literal ;
                 sh:order 4 ;
                 sh:path sg:UPRN ],
+            [ sh:datatype xsd:string ;
+                sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
+                sh:maxCount 1 ;
+                sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`." ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:Literal ;
+                sh:order 3 ;
+                sh:path sg:postcode ;
+                sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ],
             [ sh:description "How this address is used - home, work, temp, etc." ;
                 sh:in ( <https://ns.socialcaredata.io/address-use-code#Home> <https://ns.socialcaredata.io/address-use-code#Work> <https://ns.socialcaredata.io/address-use-code#Temp> <https://ns.socialcaredata.io/address-use-code#Old> <https://ns.socialcaredata.io/address-use-code#Billing> ) ;
                 sh:maxCount 1 ;
@@ -71,15 +80,6 @@
                 sh:nodeKind sh:Literal ;
                 sh:order 5 ;
                 sh:path sg:USRN ],
-            [ sh:datatype xsd:string ;
-                sh:description "UK postcode in standard format (e.g. AB1 2CD)." ;
-                sh:maxCount 1 ;
-                sh:message "Use a UK postcode in upper case, with an optional space - for example `AB1 2CD`."^^xsd:string ;
-                sh:minCount 1 ;
-                sh:nodeKind sh:Literal ;
-                sh:order 3 ;
-                sh:path sg:postcode ;
-                sh:pattern "^[A-Z]{1,2}[0-9][0-9A-Z]? ?[0-9][A-Z]{2}$" ],
             [ sh:datatype xsd:string ;
                 sh:description "Street address (e.g. \"1 High Street\") or care-of line." ;
                 sh:maxCount 1 ;
