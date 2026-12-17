@@ -58,8 +58,5 @@
     "@type": "ReferralInvolvement",
     "actorType": "Self",
     "involvementDescription": "Contacted emergency duty team."
-  },
-  "pathway": [
-    "early-help"
-  ]
+  }
 }
