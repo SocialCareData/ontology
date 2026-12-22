@@ -3,21 +3,21 @@
 # Generated from src/_data/model/examples/placements/invalid-negative-cost.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
 
 ## Namespaces
-@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix cln: <https://ns.socialcaredata.io/CulturalNeed/> .
+@prefix cns: <https://ns.socialcaredata.io/CommunicationNeeds/> .
 @prefix ex: <https://id.example.org/> .
-@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
-@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
-@prefix nplr: <https://ns.socialcaredata.io/non-preferred-location-reason#> .
-@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix la: <https://ns.socialcaredata.io/LivingArrangement/> .
+@prefix nam: <https://ns.socialcaredata.io/NeedsAssessmentMethod/> .
+@prefix nplr: <https://ns.socialcaredata.io/NonPreferredLocationReason/> .
+@prefix pa: <https://ns.socialcaredata.io/PetsAllowance/> .
 @prefix pl: <https://ns.socialcaredata.io/> .
-@prefix psr: <https://ns.socialcaredata.io/placement-source#> .
-@prefix pt: <https://ns.socialcaredata.io/placement-type#> .
-@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
-@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
-@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
-@prefix uasc: <https://ns.socialcaredata.io/uasc-status#> .
+@prefix psr: <https://ns.socialcaredata.io/PlacementSource/> .
+@prefix pt: <https://ns.socialcaredata.io/PlacementType/> .
+@prefix pu: <https://ns.socialcaredata.io/PlacementUrgency/> .
+@prefix rl: <https://ns.socialcaredata.io/RiskLevel/> .
+@prefix sl: <https://ns.socialcaredata.io/SuitabilityLevel/> .
+@prefix uasc: <https://ns.socialcaredata.io/UASCStatus/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
 
 
 ## Graph: fails ActualPlacement.totalWeeklyCost (sh:minInclusive)
@@ -67,13 +67,13 @@
 
     ## PlacementRequirements
     <https://id.example.org/INVALID-005/requirements> a pl:PlacementRequirements ;
-        pl:communicationNeeds yns:No ;
+        pl:communicationNeeds cns:No ;
         pl:culturalNeeds cln:NotRequired ;
         pl:homeAdaptationRequired false ;
         pl:livingCompanions la:NoPreference ;
         pl:needsAssessmentMethod nam:BERRI ;
         pl:pets pa:YesCan ;
-        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#None> .
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/SpecificCommunicationRequirement/None> .
 
     ## RiskAssessment
     <https://id.example.org/INVALID-005/risk> a pl:RiskAssessment ;

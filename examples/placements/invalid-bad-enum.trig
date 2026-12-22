@@ -3,18 +3,18 @@
 # Generated from src/_data/model/examples/placements/invalid-bad-enum.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
 
 ## Namespaces
-@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix cln: <https://ns.socialcaredata.io/CulturalNeed/> .
+@prefix cns: <https://ns.socialcaredata.io/CommunicationNeeds/> .
 @prefix ex: <https://id.example.org/> .
-@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
-@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
-@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix la: <https://ns.socialcaredata.io/LivingArrangement/> .
+@prefix nam: <https://ns.socialcaredata.io/NeedsAssessmentMethod/> .
+@prefix pa: <https://ns.socialcaredata.io/PetsAllowance/> .
 @prefix pl: <https://ns.socialcaredata.io/> .
-@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
-@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
-@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
-@prefix uasc: <https://ns.socialcaredata.io/uasc-status#> .
+@prefix pu: <https://ns.socialcaredata.io/PlacementUrgency/> .
+@prefix rl: <https://ns.socialcaredata.io/RiskLevel/> .
+@prefix sl: <https://ns.socialcaredata.io/SuitabilityLevel/> .
+@prefix uasc: <https://ns.socialcaredata.io/UASCStatus/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
 
 
 ## Graph: fails PlacementRequirements.needsAssessmentMethod (sh:in); PlacementRequirements.pets (sh:in); PlacementRequirements.specificCommunicationRequirement (sh:in); RiskAssessment.riskSelfHarm (sh:in)
@@ -49,13 +49,13 @@
 
     ## PlacementRequirements
     <https://id.example.org/INVALID-002/requirements> a pl:PlacementRequirements ;
-        pl:communicationNeeds yns:NotSpecified ;
+        pl:communicationNeeds cns:NotSpecified ;
         pl:culturalNeeds cln:NotRequired ;
         pl:homeAdaptationRequired false ;
         pl:livingCompanions la:NoPreference ;
         pl:needsAssessmentMethod nam:BERRIxx ;
         pl:pets pa:MaybePets ;
-        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#XYZ> .
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/SpecificCommunicationRequirement/XYZ> .
 
     ## RiskAssessment
     <https://id.example.org/INVALID-002/risk> a pl:RiskAssessment ;

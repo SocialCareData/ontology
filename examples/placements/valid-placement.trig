@@ -3,22 +3,22 @@
 # Generated from src/_data/model/examples/placements/valid-placement.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
 
 ## Namespaces
-@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix cln: <https://ns.socialcaredata.io/CulturalNeed/> .
+@prefix cns: <https://ns.socialcaredata.io/CommunicationNeeds/> .
 @prefix ex: <https://id.example.org/> .
-@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
-@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
-@prefix nplr: <https://ns.socialcaredata.io/non-preferred-location-reason#> .
-@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix la: <https://ns.socialcaredata.io/LivingArrangement/> .
+@prefix nam: <https://ns.socialcaredata.io/NeedsAssessmentMethod/> .
+@prefix nplr: <https://ns.socialcaredata.io/NonPreferredLocationReason/> .
+@prefix pa: <https://ns.socialcaredata.io/PetsAllowance/> .
 @prefix pl: <https://ns.socialcaredata.io/> .
-@prefix psr: <https://ns.socialcaredata.io/placement-source#> .
-@prefix pt: <https://ns.socialcaredata.io/placement-type#> .
-@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
-@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
-@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
-@prefix st: <https://ns.socialcaredata.io/support-type#> .
-@prefix uasc: <https://ns.socialcaredata.io/uasc-status#> .
+@prefix psr: <https://ns.socialcaredata.io/PlacementSource/> .
+@prefix pt: <https://ns.socialcaredata.io/PlacementType/> .
+@prefix pu: <https://ns.socialcaredata.io/PlacementUrgency/> .
+@prefix rl: <https://ns.socialcaredata.io/RiskLevel/> .
+@prefix sl: <https://ns.socialcaredata.io/SuitabilityLevel/> .
+@prefix st: <https://ns.socialcaredata.io/SupportType/> .
+@prefix uasc: <https://ns.socialcaredata.io/UASCStatus/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
 
 
 ## Graph: conforms to https://shapes.socialcaredata.io/placements/2.0.0
@@ -71,13 +71,13 @@
     ## PlacementRequirements
     <https://id.example.org/ABCD2012-001/requirements> a pl:PlacementRequirements ;
         pl:additionalSupport st:TaxisToSchool ;
-        pl:communicationNeeds yns:NotSpecified ;
+        pl:communicationNeeds cns:NotSpecified ;
         pl:culturalNeeds cln:Required ;
         pl:deprivationOfLiberty true ;
         pl:livingCompanions la:OnlyWithYoungerChildren ;
         pl:needsAssessmentMethod nam:OtherFormalisedTool ;
         pl:pets pa:No ;
-        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#ESOL> .
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/SpecificCommunicationRequirement/ESOL> .
 
     ## RiskAssessment
     <https://id.example.org/ABCD2012-001/risk> a pl:RiskAssessment ;

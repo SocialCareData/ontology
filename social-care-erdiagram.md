@@ -179,14 +179,14 @@ PlacementRecommendation {
 }
 PlacementRequirements {
     SupportTypeList additionalSupport  
-    PresenceStatus communicationNeeds  
+    CommunicationNeeds communicationNeeds  
     CulturalNeed culturalNeeds  
     boolean deprivationOfLiberty  
     boolean homeAdaptationRequired  
     LivingArrangement livingCompanions  
     NeedsAssessmentMethod needsAssessmentMethod  
     PetsAllowance pets  
-    CommunicationNeedList specificCommunicationRequirement  
+    SpecificCommunicationRequirementList specificCommunicationRequirement  
 }
 Professional {
     stringList role  

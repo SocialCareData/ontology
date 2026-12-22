@@ -1,20 +1,20 @@
 {
   "@context": {
     "pl": "https://ns.socialcaredata.io/",
-    "cln": "https://ns.socialcaredata.io/cultural-need#",
-    "la": "https://ns.socialcaredata.io/living-arrangement#",
-    "nam": "https://ns.socialcaredata.io/needs-assessment-method#",
-    "nplr": "https://ns.socialcaredata.io/non-preferred-location-reason#",
-    "pa": "https://ns.socialcaredata.io/pets-allowance#",
-    "psr": "https://ns.socialcaredata.io/placement-source#",
-    "pt": "https://ns.socialcaredata.io/placement-type#",
-    "pu": "https://ns.socialcaredata.io/placement-urgency#",
-    "rl": "https://ns.socialcaredata.io/risk-level#",
-    "sl": "https://ns.socialcaredata.io/suitability-level#",
-    "st": "https://ns.socialcaredata.io/support-type#",
-    "uasc": "https://ns.socialcaredata.io/uasc-status#",
+    "cln": "https://ns.socialcaredata.io/CulturalNeed/",
+    "cns": "https://ns.socialcaredata.io/CommunicationNeeds/",
+    "la": "https://ns.socialcaredata.io/LivingArrangement/",
+    "nam": "https://ns.socialcaredata.io/NeedsAssessmentMethod/",
+    "nplr": "https://ns.socialcaredata.io/NonPreferredLocationReason/",
+    "pa": "https://ns.socialcaredata.io/PetsAllowance/",
+    "psr": "https://ns.socialcaredata.io/PlacementSource/",
+    "pt": "https://ns.socialcaredata.io/PlacementType/",
+    "pu": "https://ns.socialcaredata.io/PlacementUrgency/",
+    "rl": "https://ns.socialcaredata.io/RiskLevel/",
+    "sl": "https://ns.socialcaredata.io/SuitabilityLevel/",
+    "st": "https://ns.socialcaredata.io/SupportType/",
+    "uasc": "https://ns.socialcaredata.io/UASCStatus/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "yns": "https://ns.socialcaredata.io/presence-status#",
     "ex": "https://id.example.org/",
     "ActualPlacement": "pl:ActualPlacement",
     "Placement": "pl:Placement",
@@ -32,7 +32,7 @@
       "@type": "@vocab",
       "@container": "@set",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/support-type#",
+        "@vocab": "https://ns.socialcaredata.io/SupportType/",
         "A worker for respite": "st:WorkerForRespite",
         "Additional supervision": "st:AdditionalSupervision",
         "NA": "st:NotApplicable",
@@ -46,11 +46,11 @@
       "@id": "pl:communicationNeeds",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/presence-status#",
-        "False": "yns:No",
-        "Not Specified": "yns:NotSpecified",
-        "Not specified": "yns:NotSpecified",
-        "True": "yns:Yes"
+        "@vocab": "https://ns.socialcaredata.io/CommunicationNeeds/",
+        "False": "cns:No",
+        "Not Specified": "cns:NotSpecified",
+        "Not specified": "cns:NotSpecified",
+        "True": "cns:Yes"
       }
     },
     "costDate": {
@@ -66,7 +66,7 @@
       "@id": "pl:culturalNeeds",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/cultural-need#",
+        "@vocab": "https://ns.socialcaredata.io/CulturalNeed/",
         "Not Known": "cln:NotKnown",
         "Not Required": "cln:NotRequired",
         "Not known": "cln:NotKnown",
@@ -81,7 +81,7 @@
       "@id": "pl:fosterCareSuitability",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/suitability-level#",
+        "@vocab": "https://ns.socialcaredata.io/SuitabilityLevel/",
         "Not specified": "sl:NotSpecified",
         "Suitable but not preferred": "sl:SuitableButNotPreferred"
       }
@@ -102,7 +102,7 @@
       "@id": "pl:livingCompanions",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/living-arrangement#",
+        "@vocab": "https://ns.socialcaredata.io/LivingArrangement/",
         "No preference": "la:NoPreference",
         "Only With Other older children": "la:OnlyWithOlderChildren",
         "Only With Other younger children": "la:OnlyWithYoungerChildren",
@@ -117,7 +117,7 @@
       "@id": "pl:neededBy",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/placement-urgency#",
+        "@vocab": "https://ns.socialcaredata.io/PlacementUrgency/",
         "< 5 days": "pu:WithinFiveDays",
         "> 5 days": "pu:MoreThanFiveDays",
         "More than 5 days": "pu:MoreThanFiveDays",
@@ -128,7 +128,7 @@
       "@id": "pl:needsAssessmentMethod",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/needs-assessment-method#",
+        "@vocab": "https://ns.socialcaredata.io/NeedsAssessmentMethod/",
         "Other formalised need assessment tool": "nam:OtherFormalisedTool",
         "Other formalised tool": "nam:OtherFormalisedTool",
         "Other social worker assessment": "nam:OtherSocialWorkerAssessment"
@@ -138,7 +138,7 @@
       "@id": "pl:nonPreferredLocationReason",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/non-preferred-location-reason#",
+        "@vocab": "https://ns.socialcaredata.io/NonPreferredLocationReason/",
         "CYP or parental preference": "nplr:CYPParentalPreference",
         "Carer moving out of area": "nplr:CarerMovingOutOfArea",
         "Legal reasons": "nplr:LegalReasons",
@@ -152,7 +152,7 @@
       "@id": "pl:pets",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/pets-allowance#",
+        "@vocab": "https://ns.socialcaredata.io/PetsAllowance/",
         "False": "pa:No",
         "Not known": "pa:NotKnown",
         "Yes - can": "pa:YesCan",
@@ -184,7 +184,7 @@
       "@id": "pl:placementSource",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/placement-source#",
+        "@vocab": "https://ns.socialcaredata.io/PlacementSource/",
         "Block contract": "psr:BlockContract",
         "Direct award off framework": "psr:DirectAwardOffFramework",
         "Local contract or framework": "psr:LocalContractOrFramework",
@@ -201,7 +201,7 @@
       "@id": "pl:placementType",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/placement-type#",
+        "@vocab": "https://ns.socialcaredata.io/PlacementType/",
         "Supported Accommodation": "pt:SupportedAccommodation"
       }
     },
@@ -219,7 +219,7 @@
       "@id": "pl:residentialCareSuitability",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/suitability-level#",
+        "@vocab": "https://ns.socialcaredata.io/SuitabilityLevel/",
         "Not specified": "sl:NotSpecified",
         "Suitable but not preferred": "sl:SuitableButNotPreferred"
       }
@@ -232,7 +232,7 @@
       "@id": "pl:riskCriminalExploitation",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -242,7 +242,7 @@
       "@id": "pl:riskDrugAlcohol",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -252,7 +252,7 @@
       "@id": "pl:riskEatingDisorder",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -262,7 +262,7 @@
       "@id": "pl:riskMissing",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -272,7 +272,7 @@
       "@id": "pl:riskSelfHarm",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -282,7 +282,7 @@
       "@id": "pl:riskSexualExploitation",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -292,7 +292,7 @@
       "@id": "pl:riskToOthersAnimals",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -302,7 +302,7 @@
       "@id": "pl:riskToOthersCriminal",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -312,7 +312,7 @@
       "@id": "pl:riskToOthersFire",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -322,7 +322,7 @@
       "@id": "pl:riskToOthersPhysical",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -332,7 +332,7 @@
       "@id": "pl:riskToOthersSexual",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/risk-level#",
+        "@vocab": "https://ns.socialcaredata.io/RiskLevel/",
         "No known risk": "rl:NoKnownRisk",
         "Risk Present": "rl:RiskPresent",
         "Risk present": "rl:RiskPresent"
@@ -351,14 +351,14 @@
       "@type": "@vocab",
       "@container": "@set",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/communication-need#"
+        "@vocab": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/"
       }
     },
     "supportedAccommodationSuitability": {
       "@id": "pl:supportedAccommodationSuitability",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/suitability-level#",
+        "@vocab": "https://ns.socialcaredata.io/SuitabilityLevel/",
         "Not specified": "sl:NotSpecified",
         "Suitable but not preferred": "sl:SuitableButNotPreferred"
       }
@@ -371,7 +371,7 @@
       "@id": "pl:uascStatus",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/uasc-status#",
+        "@vocab": "https://ns.socialcaredata.io/UASCStatus/",
         "False": "uasc:No",
         "Not Applicable": "uasc:NotApplicable",
         "True": "uasc:Yes"
