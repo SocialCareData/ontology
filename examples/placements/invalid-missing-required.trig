@@ -3,15 +3,15 @@
 # Generated from src/_data/model/examples/placements/invalid-missing-required.jsonld in SocialCareData/standard by build_example_trig.py - do not edit.
 
 ## Namespaces
-@prefix cln: <https://ns.socialcaredata.io/cultural-need#> .
+@prefix cln: <https://ns.socialcaredata.io/CulturalNeed/> .
+@prefix cns: <https://ns.socialcaredata.io/CommunicationNeeds/> .
 @prefix ex: <https://id.example.org/> .
-@prefix la: <https://ns.socialcaredata.io/living-arrangement#> .
-@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix la: <https://ns.socialcaredata.io/LivingArrangement/> .
+@prefix pa: <https://ns.socialcaredata.io/PetsAllowance/> .
 @prefix pl: <https://ns.socialcaredata.io/> .
-@prefix pu: <https://ns.socialcaredata.io/placement-urgency#> .
-@prefix sl: <https://ns.socialcaredata.io/suitability-level#> .
+@prefix pu: <https://ns.socialcaredata.io/PlacementUrgency/> .
+@prefix sl: <https://ns.socialcaredata.io/SuitabilityLevel/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix yns: <https://ns.socialcaredata.io/presence-status#> .
 
 
 ## Graph: fails Placement.riskAssessment (sh:minCount); PlacementAvailability.uascStatus (sh:minCount); PlacementRequirements.needsAssessmentMethod (sh:minCount)
@@ -44,10 +44,10 @@
 
     ## PlacementRequirements
     <https://id.example.org/INVALID-001/requirements> a pl:PlacementRequirements ;
-        pl:communicationNeeds yns:No ;
+        pl:communicationNeeds cns:No ;
         pl:culturalNeeds cln:NotRequired ;
         pl:homeAdaptationRequired false ;
         pl:livingCompanions la:NoPreference ;
         pl:pets pa:NotKnown ;
-        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/communication-need#None> .
+        pl:specificCommunicationRequirement <https://ns.socialcaredata.io/SpecificCommunicationRequirement/None> .
 }

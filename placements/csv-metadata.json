@@ -30,11 +30,11 @@
         "propertyUrl": "https://ns.socialcaredata.io/neededBy",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/placement-urgency#Today",
+            "@id": "https://ns.socialcaredata.io/PlacementUrgency/Today",
             "skos:prefLabel": "Today"
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-urgency#WithinFiveDays",
+            "@id": "https://ns.socialcaredata.io/PlacementUrgency/WithinFiveDays",
             "skos:prefLabel": "< 5 days",
             "skos:altLabel": [
               "Within 5 days",
@@ -42,7 +42,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-urgency#MoreThanFiveDays",
+            "@id": "https://ns.socialcaredata.io/PlacementUrgency/MoreThanFiveDays",
             "skos:prefLabel": "> 5 days",
             "skos:altLabel": [
               "More than 5 days",
@@ -65,21 +65,21 @@
         "propertyUrl": "https://ns.socialcaredata.io/uascStatus",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/uasc-status#Yes",
+            "@id": "https://ns.socialcaredata.io/UASCStatus/Yes",
             "skos:prefLabel": "True",
             "skos:altLabel": [
               "Yes"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/uasc-status#No",
+            "@id": "https://ns.socialcaredata.io/UASCStatus/No",
             "skos:prefLabel": "False",
             "skos:altLabel": [
               "No"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/uasc-status#NotApplicable",
+            "@id": "https://ns.socialcaredata.io/UASCStatus/NotApplicable",
             "skos:prefLabel": "Not Applicable",
             "skos:altLabel": [
               "NotApplicable"
@@ -94,21 +94,21 @@
         "propertyUrl": "https://ns.socialcaredata.io/communicationNeeds",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/presence-status#Yes",
+            "@id": "https://ns.socialcaredata.io/CommunicationNeeds/Yes",
             "skos:prefLabel": "True",
             "skos:altLabel": [
               "Yes"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/presence-status#No",
+            "@id": "https://ns.socialcaredata.io/CommunicationNeeds/No",
             "skos:prefLabel": "False",
             "skos:altLabel": [
               "No"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/presence-status#NotSpecified",
+            "@id": "https://ns.socialcaredata.io/CommunicationNeeds/NotSpecified",
             "skos:prefLabel": "Not specified",
             "skos:altLabel": [
               "Not Specified",
@@ -124,23 +124,23 @@
         "propertyUrl": "https://ns.socialcaredata.io/specificCommunicationRequirement",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/communication-need#ESOL",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/ESOL",
             "skos:prefLabel": "ESOL"
           },
           {
-            "@id": "https://ns.socialcaredata.io/communication-need#BSL",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/BSL",
             "skos:prefLabel": "BSL"
           },
           {
-            "@id": "https://ns.socialcaredata.io/communication-need#Makaton",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/Makaton",
             "skos:prefLabel": "Makaton"
           },
           {
-            "@id": "https://ns.socialcaredata.io/communication-need#Other",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/Other",
             "skos:prefLabel": "Other"
           },
           {
-            "@id": "https://ns.socialcaredata.io/communication-need#None",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/None",
             "skos:prefLabel": "N/A",
             "skos:altLabel": [
               "None"
@@ -156,11 +156,11 @@
         "propertyUrl": "https://ns.socialcaredata.io/culturalNeeds",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/cultural-need#Required",
+            "@id": "https://ns.socialcaredata.io/CulturalNeed/Required",
             "skos:prefLabel": "Required"
           },
           {
-            "@id": "https://ns.socialcaredata.io/cultural-need#NotRequired",
+            "@id": "https://ns.socialcaredata.io/CulturalNeed/NotRequired",
             "skos:prefLabel": "Not Required",
             "skos:altLabel": [
               "Not required",
@@ -168,7 +168,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/cultural-need#NotKnown",
+            "@id": "https://ns.socialcaredata.io/CulturalNeed/NotKnown",
             "skos:prefLabel": "Not Known",
             "skos:altLabel": [
               "Not known",
@@ -176,7 +176,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/cultural-need#Other",
+            "@id": "https://ns.socialcaredata.io/CulturalNeed/Other",
             "skos:prefLabel": "Other"
           }
         ]
@@ -188,14 +188,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/livingCompanions",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/living-arrangement#SoloPlacement",
+            "@id": "https://ns.socialcaredata.io/LivingArrangement/SoloPlacement",
             "skos:prefLabel": "Solo placement recommended",
             "skos:altLabel": [
               "SoloPlacement"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/living-arrangement#WithOtherChildren",
+            "@id": "https://ns.socialcaredata.io/LivingArrangement/WithOtherChildren",
             "skos:prefLabel": "With other children recommended",
             "skos:altLabel": [
               "With Other children recommended",
@@ -203,7 +203,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/living-arrangement#OnlyWithOlderChildren",
+            "@id": "https://ns.socialcaredata.io/LivingArrangement/OnlyWithOlderChildren",
             "skos:prefLabel": "Only with other older children",
             "skos:altLabel": [
               "Only With Other older children",
@@ -211,7 +211,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/living-arrangement#OnlyWithYoungerChildren",
+            "@id": "https://ns.socialcaredata.io/LivingArrangement/OnlyWithYoungerChildren",
             "skos:prefLabel": "Only with other younger children",
             "skos:altLabel": [
               "Only With Other younger children",
@@ -219,7 +219,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/living-arrangement#NoPreference",
+            "@id": "https://ns.socialcaredata.io/LivingArrangement/NoPreference",
             "skos:prefLabel": "No preference",
             "skos:altLabel": [
               "NoPreference"
@@ -234,7 +234,7 @@
         "propertyUrl": "https://ns.socialcaredata.io/pets",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/pets-allowance#YesMust",
+            "@id": "https://ns.socialcaredata.io/PetsAllowance/YesMust",
             "skos:prefLabel": "Yes-must",
             "skos:altLabel": [
               "Yes - must",
@@ -242,7 +242,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/pets-allowance#YesCan",
+            "@id": "https://ns.socialcaredata.io/PetsAllowance/YesCan",
             "skos:prefLabel": "Yes-can",
             "skos:altLabel": [
               "Yes - can",
@@ -250,14 +250,14 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/pets-allowance#No",
+            "@id": "https://ns.socialcaredata.io/PetsAllowance/No",
             "skos:prefLabel": "False",
             "skos:altLabel": [
               "No"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/pets-allowance#NotKnown",
+            "@id": "https://ns.socialcaredata.io/PetsAllowance/NotKnown",
             "skos:prefLabel": "Not known",
             "skos:altLabel": [
               "NotKnown"
@@ -272,35 +272,35 @@
         "propertyUrl": "https://ns.socialcaredata.io/additionalSupport",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/support-type#AdditionalSupervision",
+            "@id": "https://ns.socialcaredata.io/SupportType/AdditionalSupervision",
             "skos:prefLabel": "Additional supervision",
             "skos:altLabel": [
               "AdditionalSupervision"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/support-type#TherapeuticSupport",
+            "@id": "https://ns.socialcaredata.io/SupportType/TherapeuticSupport",
             "skos:prefLabel": "Therapeutic support",
             "skos:altLabel": [
               "TherapeuticSupport"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/support-type#WorkerForRespite",
+            "@id": "https://ns.socialcaredata.io/SupportType/WorkerForRespite",
             "skos:prefLabel": "A worker for respite",
             "skos:altLabel": [
               "WorkerForRespite"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/support-type#TaxisToSchool",
+            "@id": "https://ns.socialcaredata.io/SupportType/TaxisToSchool",
             "skos:prefLabel": "Taxis to school",
             "skos:altLabel": [
               "TaxisToSchool"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/support-type#NotApplicable",
+            "@id": "https://ns.socialcaredata.io/SupportType/NotApplicable",
             "skos:prefLabel": "N/A",
             "skos:altLabel": [
               "NA",
@@ -309,7 +309,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/support-type#Other",
+            "@id": "https://ns.socialcaredata.io/SupportType/Other",
             "skos:prefLabel": "Other"
           }
         ],
@@ -342,15 +342,15 @@
         "propertyUrl": "https://ns.socialcaredata.io/needsAssessmentMethod",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/needs-assessment-method#BERRI",
+            "@id": "https://ns.socialcaredata.io/NeedsAssessmentMethod/BERRI",
             "skos:prefLabel": "BERRI"
           },
           {
-            "@id": "https://ns.socialcaredata.io/needs-assessment-method#CANS",
+            "@id": "https://ns.socialcaredata.io/NeedsAssessmentMethod/CANS",
             "skos:prefLabel": "CANS"
           },
           {
-            "@id": "https://ns.socialcaredata.io/needs-assessment-method#OtherFormalisedTool",
+            "@id": "https://ns.socialcaredata.io/NeedsAssessmentMethod/OtherFormalisedTool",
             "skos:prefLabel": "Other formalised tool",
             "skos:altLabel": [
               "Other formalised need assessment tool",
@@ -358,7 +358,7 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/needs-assessment-method#OtherSocialWorkerAssessment",
+            "@id": "https://ns.socialcaredata.io/NeedsAssessmentMethod/OtherSocialWorkerAssessment",
             "skos:prefLabel": "Other social worker assessment",
             "skos:altLabel": [
               "OtherSocialWorkerAssessment"
@@ -373,22 +373,22 @@
         "propertyUrl": "https://ns.socialcaredata.io/fosterCareSuitability",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#Preferred",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/Preferred",
             "skos:prefLabel": "Preferred"
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#SuitableButNotPreferred",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/SuitableButNotPreferred",
             "skos:prefLabel": "Suitable but not preferred",
             "skos:altLabel": [
               "SuitableButNotPreferred"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#Unsuitable",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/Unsuitable",
             "skos:prefLabel": "Unsuitable"
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#NotSpecified",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/NotSpecified",
             "skos:prefLabel": "Not specified",
             "skos:altLabel": [
               "NotSpecified"
@@ -403,22 +403,22 @@
         "propertyUrl": "https://ns.socialcaredata.io/residentialCareSuitability",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#Preferred",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/Preferred",
             "skos:prefLabel": "Preferred"
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#SuitableButNotPreferred",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/SuitableButNotPreferred",
             "skos:prefLabel": "Suitable but not preferred",
             "skos:altLabel": [
               "SuitableButNotPreferred"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#Unsuitable",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/Unsuitable",
             "skos:prefLabel": "Unsuitable"
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#NotSpecified",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/NotSpecified",
             "skos:prefLabel": "Not specified",
             "skos:altLabel": [
               "NotSpecified"
@@ -433,22 +433,22 @@
         "propertyUrl": "https://ns.socialcaredata.io/supportedAccommodationSuitability",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#Preferred",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/Preferred",
             "skos:prefLabel": "Preferred"
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#SuitableButNotPreferred",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/SuitableButNotPreferred",
             "skos:prefLabel": "Suitable but not preferred",
             "skos:altLabel": [
               "SuitableButNotPreferred"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#Unsuitable",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/Unsuitable",
             "skos:prefLabel": "Unsuitable"
           },
           {
-            "@id": "https://ns.socialcaredata.io/suitability-level#NotSpecified",
+            "@id": "https://ns.socialcaredata.io/SuitabilityLevel/NotSpecified",
             "skos:prefLabel": "Not specified",
             "skos:altLabel": [
               "NotSpecified"
@@ -463,14 +463,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskSelfHarm",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -486,14 +486,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskCriminalExploitation",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -509,14 +509,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskDrugAlcohol",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -532,14 +532,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskEatingDisorder",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -555,14 +555,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskMissing",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -578,14 +578,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskSexualExploitation",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -601,14 +601,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskToOthersPhysical",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -624,14 +624,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskToOthersSexual",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -647,14 +647,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskToOthersFire",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -670,14 +670,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskToOthersAnimals",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -693,14 +693,14 @@
         "propertyUrl": "https://ns.socialcaredata.io/riskToOthersCriminal",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#NoKnownRisk",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/NoKnownRisk",
             "skos:prefLabel": "No known risk",
             "skos:altLabel": [
               "NoKnownRisk"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/risk-level#RiskPresent",
+            "@id": "https://ns.socialcaredata.io/RiskLevel/RiskPresent",
             "skos:prefLabel": "Risk present",
             "skos:altLabel": [
               "Risk Present",
@@ -758,15 +758,15 @@
         "propertyUrl": "https://ns.socialcaredata.io/placementType",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/placement-type#Foster",
+            "@id": "https://ns.socialcaredata.io/PlacementType/Foster",
             "skos:prefLabel": "Foster"
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-type#Residential",
+            "@id": "https://ns.socialcaredata.io/PlacementType/Residential",
             "skos:prefLabel": "Residential"
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-type#SupportedAccommodation",
+            "@id": "https://ns.socialcaredata.io/PlacementType/SupportedAccommodation",
             "skos:prefLabel": "Supported Accommodation",
             "skos:altLabel": [
               "SupportedAccommodation"
@@ -788,21 +788,21 @@
         "propertyUrl": "https://ns.socialcaredata.io/placementSource",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/placement-source#RCCContract",
+            "@id": "https://ns.socialcaredata.io/PlacementSource/RCCContract",
             "skos:prefLabel": "RCC contract",
             "skos:altLabel": [
               "RCCContract"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-source#OtherRegionalContract",
+            "@id": "https://ns.socialcaredata.io/PlacementSource/OtherRegionalContract",
             "skos:prefLabel": "Other regional contract",
             "skos:altLabel": [
               "OtherRegionalContract"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-source#DirectAwardOffFramework",
+            "@id": "https://ns.socialcaredata.io/PlacementSource/DirectAwardOffFramework",
             "skos:prefLabel": "Direct award off framework",
             "skos:altLabel": [
               "Direct award / Off framework",
@@ -810,25 +810,25 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-source#LocalContractOrFramework",
+            "@id": "https://ns.socialcaredata.io/PlacementSource/LocalContractOrFramework",
             "skos:prefLabel": "Local contract or framework",
             "skos:altLabel": [
               "LocalContractOrFramework"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-source#BlockContract",
+            "@id": "https://ns.socialcaredata.io/PlacementSource/BlockContract",
             "skos:prefLabel": "Block contract",
             "skos:altLabel": [
               "BlockContract"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-source#Remand",
+            "@id": "https://ns.socialcaredata.io/PlacementSource/Remand",
             "skos:prefLabel": "Remand"
           },
           {
-            "@id": "https://ns.socialcaredata.io/placement-source#SecureWelfareHub",
+            "@id": "https://ns.socialcaredata.io/PlacementSource/SecureWelfareHub",
             "skos:prefLabel": "Secure Welfare Hub",
             "skos:altLabel": [
               "SecureWelfareHub"
@@ -867,7 +867,7 @@
         "propertyUrl": "https://ns.socialcaredata.io/nonPreferredLocationReason",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/non-preferred-location-reason#CYPParentalPreference",
+            "@id": "https://ns.socialcaredata.io/NonPreferredLocationReason/CYPParentalPreference",
             "skos:prefLabel": "CYP or parental preference",
             "skos:altLabel": [
               "CYP/parental preference",
@@ -875,42 +875,42 @@
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/non-preferred-location-reason#SafeguardingRequirement",
+            "@id": "https://ns.socialcaredata.io/NonPreferredLocationReason/SafeguardingRequirement",
             "skos:prefLabel": "Safeguarding requirement",
             "skos:altLabel": [
               "SafeguardingRequirement"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/non-preferred-location-reason#ProvisionWithinDistanceNotAvailable",
+            "@id": "https://ns.socialcaredata.io/NonPreferredLocationReason/ProvisionWithinDistanceNotAvailable",
             "skos:prefLabel": "Provision within distance exists but is not available",
             "skos:altLabel": [
               "ProvisionWithinDistanceNotAvailable"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/non-preferred-location-reason#ProvisionWithinDistanceDoesNotExist",
+            "@id": "https://ns.socialcaredata.io/NonPreferredLocationReason/ProvisionWithinDistanceDoesNotExist",
             "skos:prefLabel": "Provision within distance does not exist",
             "skos:altLabel": [
               "ProvisionWithinDistanceDoesNotExist"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/non-preferred-location-reason#CarerMovingOutOfArea",
+            "@id": "https://ns.socialcaredata.io/NonPreferredLocationReason/CarerMovingOutOfArea",
             "skos:prefLabel": "Carer moving out of area",
             "skos:altLabel": [
               "CarerMovingOutOfArea"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/non-preferred-location-reason#LegalReasons",
+            "@id": "https://ns.socialcaredata.io/NonPreferredLocationReason/LegalReasons",
             "skos:prefLabel": "Legal reasons",
             "skos:altLabel": [
               "LegalReasons"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/non-preferred-location-reason#NotApplicable",
+            "@id": "https://ns.socialcaredata.io/NonPreferredLocationReason/NotApplicable",
             "skos:prefLabel": "Not applicable",
             "skos:altLabel": [
               "NotApplicable"

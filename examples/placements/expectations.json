@@ -46,7 +46,7 @@
         "focusNode": "ex:INVALID-002/requirements",
         "resultPath": "pl:specificCommunicationRequirement",
         "value": {
-          "@id": "pl:communication-need#XYZ"
+          "@id": "pl:SpecificCommunicationRequirement/XYZ"
         }
       },
       {

@@ -6,12 +6,12 @@
 @prefix dc: <http://purl.org/dc/terms/> .
 @prefix ex: <https://id.example.org/> .
 @prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
-@prefix nam: <https://ns.socialcaredata.io/needs-assessment-method#> .
-@prefix pa: <https://ns.socialcaredata.io/pets-allowance#> .
+@prefix nam: <https://ns.socialcaredata.io/NeedsAssessmentMethod/> .
+@prefix pa: <https://ns.socialcaredata.io/PetsAllowance/> .
 @prefix pl: <https://ns.socialcaredata.io/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rl: <https://ns.socialcaredata.io/risk-level#> .
+@prefix rl: <https://ns.socialcaredata.io/RiskLevel/> .
 @prefix sct: <https://test.socialcaredata.io/ns#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix sht: <http://www.w3.org/ns/shacl-test#> .
@@ -40,10 +40,10 @@
                             sh:conforms false ;
                             sh:result [ a sh:ValidationResult ;
                                     sh:focusNode <https://id.example.org/INVALID-002/requirements> ;
-                                    sh:resultPath pl:needsAssessmentMethod ;
+                                    sh:resultPath pl:pets ;
                                     sh:resultSeverity sh:Violation ;
                                     sh:sourceConstraintComponent sh:InConstraintComponent ;
-                                    sh:value nam:BERRIxx ],
+                                    sh:value pa:MaybePets ],
                                 [ a sh:ValidationResult ;
                                     sh:focusNode <https://id.example.org/INVALID-002/risk> ;
                                     sh:resultPath pl:riskSelfHarm ;
@@ -52,16 +52,16 @@
                                     sh:value rl:Severe ],
                                 [ a sh:ValidationResult ;
                                     sh:focusNode <https://id.example.org/INVALID-002/requirements> ;
-                                    sh:resultPath pl:pets ;
+                                    sh:resultPath pl:needsAssessmentMethod ;
                                     sh:resultSeverity sh:Violation ;
                                     sh:sourceConstraintComponent sh:InConstraintComponent ;
-                                    sh:value pa:MaybePets ],
+                                    sh:value nam:BERRIxx ],
                                 [ a sh:ValidationResult ;
                                     sh:focusNode <https://id.example.org/INVALID-002/requirements> ;
                                     sh:resultPath pl:specificCommunicationRequirement ;
                                     sh:resultSeverity sh:Violation ;
                                     sh:sourceConstraintComponent sh:InConstraintComponent ;
-                                    sh:value <https://ns.socialcaredata.io/communication-need#XYZ> ] ] ;
+                                    sh:value <https://ns.socialcaredata.io/SpecificCommunicationRequirement/XYZ> ] ] ;
                     mf:status sht:approved ;
                     sct:validatorExample false ] [ a sht:Validate ;
                     rdfs:label "invalid-cost-out-of-range.jsonld fails ActualPlacement.totalWeeklyCost (sh:minInclusive)" ;
@@ -122,16 +122,16 @@
                     mf:result [ a sh:ValidationReport ;
                             sh:conforms false ;
                             sh:result [ a sh:ValidationResult ;
+                                    sh:focusNode <https://id.example.org/ABCD2012-001/availability> ;
+                                    sh:resultPath pl:uascStatus ;
+                                    sh:resultSeverity sh:Violation ;
+                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
+                                [ a sh:ValidationResult ;
                                     sh:focusNode <https://id.example.org/ABCD2012-001/requirements> ;
                                     sh:resultPath pl:pets ;
                                     sh:resultSeverity sh:Violation ;
                                     sh:sourceConstraintComponent sh:InConstraintComponent ;
                                     sh:value pa:Maybe ],
-                                [ a sh:ValidationResult ;
-                                    sh:focusNode <https://id.example.org/ABCD2012-001/availability> ;
-                                    sh:resultPath pl:uascStatus ;
-                                    sh:resultSeverity sh:Violation ;
-                                    sh:sourceConstraintComponent sh:MinCountConstraintComponent ],
                                 [ a sh:ValidationResult ;
                                     sh:focusNode <https://id.example.org/ABCD2012-001/actual> ;
                                     sh:resultPath pl:placementStartDate ;

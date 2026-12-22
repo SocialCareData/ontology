@@ -70,16 +70,14 @@
             "title": "ActualPlacement",
             "type": "object"
         },
-        "CommunicationNeed": {
-            "description": "Controlled vocabulary for specific communication and language requirements.",
+        "CommunicationNeeds": {
+            "description": "Controlled vocabulary for whether the child has any communication, language or learning needs.",
             "enum": [
-                "ESOL",
-                "BSL",
-                "Makaton",
-                "Other",
-                "None"
+                "True",
+                "False",
+                "Not specified"
             ],
-            "title": "CommunicationNeed",
+            "title": "CommunicationNeeds",
             "type": "string"
         },
         "CulturalNeed": {
@@ -273,7 +271,7 @@
                     ]
                 },
                 "communicationNeeds": {
-                    "$ref": "#/$defs/PresenceStatus",
+                    "$ref": "#/$defs/CommunicationNeeds",
                     "description": "Whether the child has any communication, language or learning needs."
                 },
                 "culturalNeeds": {
@@ -309,7 +307,7 @@
                 "specificCommunicationRequirement": {
                     "description": "Specific communication or language requirement (ESOL, BSL, Makaton, Other, None). Multi-valued: a placement may have several.",
                     "items": {
-                        "$ref": "#/$defs/CommunicationNeed"
+                        "$ref": "#/$defs/SpecificCommunicationRequirement"
                     },
                     "type": "array"
                 }
@@ -357,16 +355,6 @@
                 "> 5 days"
             ],
             "title": "PlacementUrgency",
-            "type": "string"
-        },
-        "PresenceStatus": {
-            "description": "Three-valued data presence status (affirmative, negative, unspecified).",
-            "enum": [
-                "True",
-                "False",
-                "Not specified"
-            ],
-            "title": "PresenceStatus",
             "type": "string"
         },
         "QualityAssurance": {
@@ -488,6 +476,18 @@
                 "Risk present"
             ],
             "title": "RiskLevel",
+            "type": "string"
+        },
+        "SpecificCommunicationRequirement": {
+            "description": "Controlled vocabulary for specific communication and language requirements.",
+            "enum": [
+                "ESOL",
+                "BSL",
+                "Makaton",
+                "Other",
+                "None"
+            ],
+            "title": "SpecificCommunicationRequirement",
             "type": "string"
         },
         "SuitabilityLevel": {
